@@ -7,7 +7,9 @@ import TrainingLoopCore
 struct TemplateListView: View {
     @Environment(\.modelContext) private var context
     @Environment(WorkoutController.self) private var workouts
-    @Query(sort: \Template.sortIndex) private var templates: [Template]
+    /// Two devices can give templates the same index; the older one goes first (TECH T13).
+    @Query(sort: [SortDescriptor(\Template.sortIndex), SortDescriptor(\Template.createdAt)])
+    private var templates: [Template]
     @Query private var allExercises: [Exercise]
 
     @State private var editMode = EditMode.inactive

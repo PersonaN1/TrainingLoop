@@ -11,7 +11,7 @@ struct TestStore {
 
     init() throws {
         container = try ModelContainer(for: Schema(versionedSchema: SchemaV1.self),
-                                       configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+                                       configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
     }
 
     /// A weighted exercise on reps.

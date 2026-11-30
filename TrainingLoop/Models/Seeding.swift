@@ -152,7 +152,19 @@ enum ExampleKeyMigration {
 
 /// Example template names follow the interface language: after switching to Russian, "Full Body"
 /// reads "Фулбади". A name the user typed is left alone unless it equals a default name.
+/// Runs only when this device's language changes: two devices in different languages would otherwise
+/// rename the synced examples back and forth (TECH T13).
 enum DefaultNames {
+    private static let languageKey = "defaultNamesLanguage"
+
+    @MainActor
+    static func relocalizeIfLanguageChanged(_ context: ModelContext) {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        guard UserDefaults.standard.string(forKey: languageKey) != language else { return }
+        relocalize(context)
+        UserDefaults.standard.set(language, forKey: languageKey)
+    }
+
     static var examples: ExampleTemplates.Names {
         ExampleTemplates.Names(
             fullBody: String(localized: "Full Body"),

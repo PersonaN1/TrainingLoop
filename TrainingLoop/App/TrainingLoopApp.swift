@@ -6,6 +6,7 @@ import TipKit
 struct TrainingLoopApp: App {
     @State private var settings = AppModel.settings
     @State private var workouts = AppModel.workouts
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         TipsSetup.configure()
@@ -19,6 +20,9 @@ struct TrainingLoopApp: App {
                 .preferredColorScheme(settings.theme.colorScheme)
         }
         .modelContainer(AppModel.container)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { AppModel.syncObserver?.schedule() }
+        }
     }
 }
 
@@ -26,7 +30,7 @@ struct TrainingLoopApp: App {
 /// may run before the App is built at all.
 @MainActor
 enum AppModel {
-    static let settings = AppSettings()
+    static let settings = AppSettings(cloud: storeConfigurations.isEmpty ? .default : nil)
     static let workouts = WorkoutController(settings: settings, context: container.mainContext, fileURL: workoutFileURL)
 
     private static var workoutFileURL: URL {
@@ -36,24 +40,21 @@ enum AppModel {
         return WorkoutController.defaultFileURL
     }
 
+    /// iCloud container of the private database (TECH T13).
+    static let cloudContainerID = "iCloud.io.github.personan1.trainingloop"
+
     static let container: ModelContainer = {
-        let container: ModelContainer
-        do {
-            container = try ModelContainer(for: Schema(versionedSchema: SchemaV1.self),
-                                           migrationPlan: TrainingLoopMigrationPlan.self,
-                                           configurations: storeConfigurations)
-        } catch {
-            fatalError("Can't open the store: \(error)")
-        }
+        let container = openStore()
         // Built-in exercises first: the example templates refer to them.
         BuiltinSeeder.addMissing(container.mainContext)
         MuscleMigration.runOnce(container.mainContext)
         BothSidesMigration.runOnce(container.mainContext)
         TipsSetup.classifyInstall()
+        ExampleDeletions.hadExamplesBefore = UserDefaults.standard.bool(forKey: ExampleSeeder.key)
         ExampleSeeder.seedIfNeeded(container.mainContext)
         ExampleKeyMigration.runOnce(container.mainContext)
-        Deduplication.run(container.mainContext)
-        DefaultNames.relocalize(container.mainContext)
+        SyncMaintenance.run(container.mainContext)
+        DefaultNames.relocalizeIfLanguageChanged(container.mainContext)
         RecordCounts.countOnce(container.mainContext)
         #if DEBUG
         SampleHistory.insertIfRequested(container.mainContext)
@@ -61,10 +62,35 @@ enum AppModel {
         return container
     }()
 
-    /// None is the default store.
+    /// Runs maintenance after iCloud imports; none under tests.
+    static let syncObserver: SyncObserver? = storeConfigurations.isEmpty ? SyncObserver(container: container) : nil
+
+    /// Synced with the user's private iCloud database. Without iCloud (signed out, unsigned build)
+    /// SwiftData keeps working locally; if the CloudKit store can't open at all, open it locally.
+    private static func openStore() -> ModelContainer {
+        let schema = Schema(versionedSchema: SchemaV1.self)
+        func open(_ configurations: [ModelConfiguration]) throws -> ModelContainer {
+            try ModelContainer(for: schema, migrationPlan: TrainingLoopMigrationPlan.self, configurations: configurations)
+        }
+        if !storeConfigurations.isEmpty {
+            do { return try open(storeConfigurations) } catch { fatalError("Can't open the test store: \(error)") }
+        }
+        do {
+            return try open([ModelConfiguration(schema: schema, cloudKitDatabase: .private(cloudContainerID))])
+        } catch {
+            Persistence.logger.error("iCloud store unavailable, opening locally: \(String(describing: error), privacy: .public)")
+        }
+        do {
+            return try open([ModelConfiguration(schema: schema, cloudKitDatabase: .none)])
+        } catch {
+            fatalError("Can't open the store: \(error)")
+        }
+    }
+
+    /// Empty is the default store.
     private static var storeConfigurations: [ModelConfiguration] {
         #if DEBUG
-        if TestLaunch.isTesting { return [ModelConfiguration(isStoredInMemoryOnly: true)] }
+        if TestLaunch.isTesting { return [ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)] }
         #endif
         return []
     }
