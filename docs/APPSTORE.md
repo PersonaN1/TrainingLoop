@@ -40,7 +40,7 @@
 
 **Ключевые слова:**
 
-зал,качалка,штанга,подходы,повторы,рекорды,прогресс,gym
+зал,качалка,штанга,подходы,повторы,рекорды,прогресс
 
 **Описание:**
 
@@ -57,7 +57,7 @@ TrainingLoop — дневник силовых тренировок для iPhon
 • Рядом с каждым подходом — результат прошлого раза, поля заполняются сами.
 • Отметили подход — начался отдых. Сигналы звуком, голосом и вибрацией.
 • Отдых и текущий подход на экране блокировки и в Dynamic Island.
-• Новый рекорд отмечается 🏆 прямо у подхода.
+• Новый рекорд отмечается прямо у подхода.
 • Упражнения на две стороны отмечены «Л+П»: вес указывается на одну сторону, а если руки сделали по-разному, подход делится на левую и правую.
 
 ИСТОРИЯ И ПРОГРЕСС
@@ -112,7 +112,7 @@ DURING THE WORKOUT
 • Next to every set you see last time's result; the fields fill in by themselves.
 • Tick off a set and the rest begins, with sounds, voice cues and vibration.
 • Rest and the current set on the Lock Screen and in the Dynamic Island.
-• A new record is marked 🏆 right next to the set.
+• A new record is marked right next to the set.
 • Exercises for both sides are marked L+R: enter the weight for one side, and if your sides differed, split the set into left and right.
 
 HISTORY AND PROGRESS
@@ -154,9 +154,13 @@ English, в поле App Review Information → Notes:
 > Background audio: the audio background mode plays the rest-end sounds and voice prompts while the screen is locked during a workout; without it the cues stop when the phone locks. The audio session is active only during a workout. Music from other apps keeps playing and is only lowered briefly around each cue.
 > If sounds and voice are off, or Silent Mode is not ignored, the end of rest is announced with a local notification instead; permission is asked the first time it is needed.
 
+## Заголовок страницы продукта
+
+`docs/appstore/header-3840x1646.png` — 3840×1646, PNG без альфы. Вкладка **Заголовок**. Вкладку **Результаты поиска** оставить пустой.
+
 ## Скриншоты
 
-Готовые снимки 6.9″ (1320×2868, PNG без прозрачности) лежат в `docs/appstore/en/` и `docs/appstore/ru/`; для меньших экранов App Store масштабирует их сам. Загружать в этом порядке:
+Исходные снимки 1320×2868 (PNG без прозрачности) лежат в `docs/appstore/en/` и `docs/appstore/ru/`. В App Store Connect слот «iPhone с Dynamic Island (средний дисплей)» принимает только 1206×2622 или 1179×2556, поэтому загружать копии из `docs/appstore/en-upload/` и `docs/appstore/ru-upload/` (ровно 1206×2622, PNG без альфы). В том же порядке:
 
 1. `1-templates.png` — шаблоны тренировок с суперсетами.
 2. `2-workout.png` — тренировка: прошлый раз, рекорд 🏆 у подхода, таймер отдыха.
