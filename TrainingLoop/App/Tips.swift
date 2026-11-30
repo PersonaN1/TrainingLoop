@@ -62,7 +62,7 @@ struct HistoryTip: Tip {
 /// Top of History: workouts go out as text.
 struct ShareHistoryTip: Tip {
     var id: String { TipsSetup.id("shareHistory") }
-    var title: Text { Text("Share as text") }
+    var title: Text { Text("Share workouts for a period") }
     var message: Text? {
         Text("↑ shares the workouts of a period, Select — the ones you tick. For a coach, a chat or your notes.")
     }
