@@ -103,6 +103,7 @@ struct TemplatePreviewView: View {
         .onDisappear {
             if pendingDelete {
                 pendingDelete = false
+                ExampleDeletions.noteDeleted(template)
                 context.delete(template)
                 context.saveOrReport()
             }

@@ -73,12 +73,17 @@ TrainingLoop — дневник силовых тренировок для iPhon
 • Завели своё упражнение, а потом нашли такое же в каталоге? Объедините их: история, шаблоны и рекорды соберутся в одном.
 • Килограммы или фунты, светлая и тёмная тема.
 • Подсказки при первом запуске; показать их снова можно в Настройках.
+• Синхронизация через iCloud: шаблоны, упражнения, история и настройки на всех ваших iPhone.
 
-Бесплатно и без ограничений: все функции доступны сразу — без подписок, платных дополнений, рекламы и регистрации. Тренировки хранятся только на вашем iPhone.
+Бесплатно и без ограничений: все функции доступны сразу — без подписок, платных дополнений, рекламы и регистрации. Данные хранятся на вашем iPhone и в вашем iCloud.
 
 Вопросы и предложения: t.me/setnewloop
 
-**Что нового в 1.1** (поле «Что нового»):
+**Что нового в 1.2** (поле «Что нового»):
+
+• Синхронизация iCloud. Шаблоны, упражнения, история тренировок и настройки теперь одинаковые на всех ваших устройствах с одной учётной записью iCloud. Ничего включать не нужно.
+
+**Что нового в 1.1**:
 
 • Объединение упражнений. Завели своё, а потом нашли такое же в каталоге — выберите оба в «Упражнениях» и объедините: тренировки, шаблоны и рекорды перейдут в одно.
 • Подсказки при первом запуске: как начать с примера, где спрятаны действия с шаблоном, как поделиться тренировками. Показать их снова — в Настройках.
@@ -128,10 +133,15 @@ EXERCISES AND SETTINGS
 • Made your own exercise and then found the same one in the catalog? Merge them: history, templates and records come together in one.
 • Kilograms or pounds, light and dark theme.
 • Tips on first use; bring them back any time in Settings.
+• iCloud sync: templates, exercises, history and settings on all your iPhones.
 
-Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up. Your workouts stay on your iPhone.
+Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up. Your data stays on your iPhone and in your iCloud.
 
 Questions and suggestions: t.me/setnewloop
+
+**What's New in 1.2:**
+
+• iCloud sync. Templates, exercises, workout history and settings are now the same on all your devices signed in to one iCloud account. Nothing to turn on.
 
 **What's New in 1.1:**
 
@@ -142,7 +152,7 @@ Questions and suggestions: t.me/setnewloop
 
 English, в поле App Review Information → Notes:
 
-> TrainingLoop needs no account, sign-in or network access. All data stays on the device.
+> TrainingLoop needs no account or sign-in. Data stays on the device and, if the user is signed in to iCloud, syncs through the user's private CloudKit database (templates, exercises, workout history, settings). Nothing is sent to the developer.
 >
 > How to test:
 > 1. On the Workouts tab, tap the play button next to "Full Body" (an example template). The workout screen opens with the planned sets.

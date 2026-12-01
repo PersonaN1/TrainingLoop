@@ -3,7 +3,8 @@ import Observation
 import SwiftUI
 import TrainingLoopCore
 
-/// User preferences from the Settings tab (SPEC D20, DESIGN V12), kept in UserDefaults.
+/// User preferences from the Settings tab (SPEC D20, DESIGN V12), kept in UserDefaults and mirrored to
+/// the iCloud key-value store so that every device of the user has the same settings (TECH T13).
 @MainActor
 @Observable
 final class AppSettings {
@@ -20,26 +21,30 @@ final class AppSettings {
     }
 
     // Workout
-    var weightUnit: WeightUnit { didSet { defaults.set(weightUnit.rawValue, forKey: Key.weightUnit) } }
-    var defaultRestSeconds: Int { didSet { defaults.set(defaultRestSeconds, forKey: Key.defaultRestSeconds) } }
-    var autoStartRest: Bool { didSet { defaults.set(autoStartRest, forKey: Key.autoStartRest) } }
+    var weightUnit: WeightUnit { didSet { store(weightUnit.rawValue, forKey: Key.weightUnit) } }
+    var defaultRestSeconds: Int { didSet { store(defaultRestSeconds, forKey: Key.defaultRestSeconds) } }
+    var autoStartRest: Bool { didSet { store(autoStartRest, forKey: Key.autoStartRest) } }
 
     // Sound and haptics
     /// `nil` is "Off".
-    var soundSet: SoundSet? { didSet { defaults.set(soundSet?.rawValue ?? Self.off, forKey: Key.soundSet) } }
-    var vibration: Bool { didSet { defaults.set(vibration, forKey: Key.vibration) } }
-    var voicePrompts: Bool { didSet { defaults.set(voicePrompts, forKey: Key.voicePrompts) } }
-    var ignoreSilentMode: Bool { didSet { defaults.set(ignoreSilentMode, forKey: Key.ignoreSilentMode) } }
+    var soundSet: SoundSet? { didSet { store(soundSet?.rawValue ?? Self.off, forKey: Key.soundSet) } }
+    var vibration: Bool { didSet { store(vibration, forKey: Key.vibration) } }
+    var voicePrompts: Bool { didSet { store(voicePrompts, forKey: Key.voicePrompts) } }
+    var ignoreSilentMode: Bool { didSet { store(ignoreSilentMode, forKey: Key.ignoreSilentMode) } }
 
     // Display
-    var showOnLockScreen: Bool { didSet { defaults.set(showOnLockScreen, forKey: Key.showOnLockScreen) } }
-    var keepScreenOn: Bool { didSet { defaults.set(keepScreenOn, forKey: Key.keepScreenOn) } }
-    var theme: Theme { didSet { defaults.set(theme.rawValue, forKey: Key.theme) } }
+    var showOnLockScreen: Bool { didSet { store(showOnLockScreen, forKey: Key.showOnLockScreen) } }
+    var keepScreenOn: Bool { didSet { store(keepScreenOn, forKey: Key.keepScreenOn) } }
+    var theme: Theme { didSet { store(theme.rawValue, forKey: Key.theme) } }
 
     private let defaults: UserDefaults
+    /// `nil` in tests and previews. Without iCloud the store simply keeps nothing.
+    private let cloud: NSUbiquitousKeyValueStore?
+    private var applyingCloud = false
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, cloud: NSUbiquitousKeyValueStore? = nil) {
         self.defaults = defaults
+        self.cloud = cloud
         // Defaults from SPEC D20.
         defaults.register(defaults: [
             Key.defaultRestSeconds: 90,
@@ -63,6 +68,52 @@ final class AppSettings {
         showOnLockScreen = defaults.bool(forKey: Key.showOnLockScreen)
         keepScreenOn = defaults.bool(forKey: Key.keepScreenOn)
         theme = defaults.string(forKey: Key.theme).flatMap(Theme.init) ?? .system
+        if let cloud { startCloudSync(cloud) }
+    }
+
+    private func store(_ value: Any?, forKey key: String) {
+        defaults.set(value, forKey: key)
+        // A value that just came from iCloud is not sent back.
+        if !applyingCloud { cloud?.set(value, forKey: key) }
+    }
+
+    private func startCloudSync(_ cloud: NSUbiquitousKeyValueStore) {
+        NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud, queue: .main
+        ) { [weak self] note in
+            let keys = note.userInfo?[NSUbiquitousKeyValueStoreChangedKeysKey] as? [String] ?? Key.all
+            MainActor.assumeIsolated { self?.applyCloud(keys) }
+        }
+        cloud.synchronize()
+        // First launch with sync: settings already in iCloud win; otherwise this device's go up.
+        if Key.all.contains(where: { cloud.object(forKey: $0) != nil }) {
+            applyCloud(Key.all)
+        } else {
+            for key in Key.all { cloud.set(defaults.object(forKey: key), forKey: key) }
+        }
+    }
+
+    private func applyCloud(_ keys: [String]) {
+        guard let cloud else { return }
+        applyingCloud = true
+        defer { applyingCloud = false }
+        for key in keys {
+            let value = cloud.object(forKey: key)
+            switch key {
+            case Key.weightUnit: if let v = (value as? String).flatMap(WeightUnit.init) { weightUnit = v }
+            case Key.defaultRestSeconds: if let v = (value as? NSNumber)?.intValue { defaultRestSeconds = v }
+            case Key.autoStartRest: if let v = value as? Bool { autoStartRest = v }
+            case Key.soundSet:
+                if let v = value as? String { soundSet = v == Self.off ? nil : SoundSet(rawValue: v) ?? .glass }
+            case Key.vibration: if let v = value as? Bool { vibration = v }
+            case Key.voicePrompts: if let v = value as? Bool { voicePrompts = v }
+            case Key.ignoreSilentMode: if let v = value as? Bool { ignoreSilentMode = v }
+            case Key.showOnLockScreen: if let v = value as? Bool { showOnLockScreen = v }
+            case Key.keepScreenOn: if let v = value as? Bool { keepScreenOn = v }
+            case Key.theme: if let v = (value as? String).flatMap(Theme.init) { theme = v }
+            default: break
+            }
+        }
     }
 
     private static let off = "off"
@@ -78,5 +129,8 @@ final class AppSettings {
         static let showOnLockScreen = "showOnLockScreen"
         static let keepScreenOn = "keepScreenOn"
         static let theme = "theme"
+
+        static let all = [weightUnit, defaultRestSeconds, autoStartRest, soundSet, vibration, voicePrompts,
+                          ignoreSilentMode, showOnLockScreen, keepScreenOn, theme]
     }
 }

@@ -2995,12 +2995,12 @@
         }
       }
     },
-    "Share as text" : {
+    "Share workouts for a period" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поделиться текстом"
+            "value" : "Поделиться тренировками за период"
           }
         }
       }

@@ -101,8 +101,13 @@ extension View {
 }
 
 extension ModelContext {
+    @MainActor
     func delete(ids: Set<PersistentIdentifier>) {
-        for id in ids { delete(model(for: id)) }
+        for id in ids {
+            let model = model(for: id)
+            ExampleDeletions.noteDeleted(model)
+            delete(model)
+        }
         saveOrReport()
     }
 }

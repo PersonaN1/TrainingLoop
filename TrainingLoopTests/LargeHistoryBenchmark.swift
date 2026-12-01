@@ -105,7 +105,7 @@ struct LargeHistoryBenchmark {
     }
 
     private static func container(at url: URL) throws -> ModelContainer {
-        try ModelContainer(for: Schema(versionedSchema: SchemaV1.self), configurations: ModelConfiguration(url: url))
+        try ModelContainer(for: Schema(versionedSchema: SchemaV1.self), configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
     }
 
     /// A full History over twenty exercises.
