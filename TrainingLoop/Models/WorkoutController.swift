@@ -59,8 +59,25 @@ final class WorkoutController {
 
     // MARK: Starting
 
-    func start(_ template: Template, context: ModelContext) {
-        start(template.definition, name: template.name, templateID: template.id, context: context)
+    /// Starts a template. Outside the calendar it still counts for today's open session with the same
+    /// template (SPEC D26).
+    func start(_ template: Template, context: ModelContext, calendar: Calendar = .current) {
+        let session = context.openSession(forTemplate: template.id, today: CalendarDay(.now, calendar: calendar))
+        start(template.definition, name: template.name, templateID: template.id, sessionID: session?.id,
+              context: context)
+    }
+
+    /// Starts a calendar session: its template, or a free workout under its name when it has none (or
+    /// its template is gone). Moving it to another day is confirmed by the caller (SPEC D26).
+    func start(_ session: Session, context: ModelContext) {
+        if let id = session.templateID,
+           let template = try? context.fetch(FetchDescriptor<Template>(predicate: #Predicate { $0.id == id })).first {
+            start(template.definition, name: template.name, templateID: id, sessionID: session.id, context: context)
+        } else {
+            var workout = ActiveWorkout(name: session.name, startedAt: .now)
+            workout.sessionID = session.id
+            begin(workout)
+        }
     }
 
     /// "Repeat" from History (D16): the record's exercises and sets as the plan. It keeps its template
@@ -70,12 +87,14 @@ final class WorkoutController {
             let count = (try? context.fetchCount(FetchDescriptor<Template>(predicate: #Predicate { $0.id == id }))) ?? 0
             return count > 0 ? id : nil
         }
-        start(record.definition, name: record.name, templateID: templateID, context: context)
+        start(record.definition, name: record.name, templateID: templateID, sessionID: nil, context: context)
     }
 
-    private func start(_ definition: TemplateDefinition, name: String, templateID: UUID?, context: ModelContext) {
-        let workout = ActiveWorkout(template: definition, name: name, templateID: templateID,
+    private func start(_ definition: TemplateDefinition, name: String, templateID: UUID?, sessionID: UUID?,
+                       context: ModelContext) {
+        var workout = ActiveWorkout(template: definition, name: name, templateID: templateID,
                                     startedAt: .now, previous: context.lastSets(of: definition.exerciseIDs))
+        workout.sessionID = sessionID
         begin(fitted(workout, context: context))
     }
 
@@ -317,6 +336,7 @@ final class WorkoutController {
             .union((oldest?.entries ?? []).map(\.exerciseID))
         if let oldest { context.delete(oldest) }
         let record = Workout(name: name, startedAt: active.startedAt, templateID: active.templateID)
+        record.sessionID = active.sessionID
         record.isActive = false
         record.note = note
         record.endedAt = endedAt

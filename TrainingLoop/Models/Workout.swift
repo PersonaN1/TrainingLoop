@@ -15,6 +15,8 @@ final class Workout {
     var isActive: Bool = false
     /// The template it started from, for "Update template"; nil for a free workout.
     var templateID: UUID?
+    /// The calendar session it counts for (SPEC D26); nil when none. Set on start or by hand in History.
+    var sessionID: UUID?
     // Totals cached for the history list.
     var totalVolumeKg: Double = 0
     var totalSets: Int = 0

@@ -7,6 +7,8 @@ public struct ActiveWorkout: Codable, Hashable, Sendable {
     public var name: String
     /// The template it started from; nil for a free workout.
     public var templateID: UUID?
+    /// The calendar session it counts for (SPEC D26); nil when none. Missing in files from before 1.3.
+    public var sessionID: UUID?
     public var startedAt: Date
     /// Last mark or edit: finds a forgotten workout (D19).
     public var lastActivityAt: Date
