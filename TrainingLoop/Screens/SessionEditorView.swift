@@ -18,6 +18,7 @@ struct SessionEditorView: View {
     @State private var weekdays: Set<Int> = []
     @State private var weeks = 4
     @State private var limitReached = false
+    @State private var preselected = false
     /// A past day with a workout: "Count it?" before closing (SPEC D26).
     @State private var countCandidate: (session: Session, workout: Workout)?
     private let calendar = Calendar.current
@@ -64,7 +65,12 @@ struct SessionEditorView: View {
                 }
             }
             // The first template is the likely choice; "No Template" is one tap away.
-            .onAppear { if templateID == nil && name.isEmpty { templateID = templates.first?.id } }
+            // Once: onAppear runs again on the way back from the template list.
+            .onAppear {
+                guard !preselected else { return }
+                preselected = true
+                templateID = templates.first?.id
+            }
             .navigationTitle("New Session")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
