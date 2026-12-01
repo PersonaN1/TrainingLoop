@@ -36,6 +36,7 @@ struct WorkoutRecordView: View {
                 }
             }
             .monospacedDigit()
+            SessionLinkSection(workout: workout)
             if !workout.note.isEmpty {
                 Section("Note") {
                     Text(workout.note)
@@ -115,5 +116,102 @@ struct WorkoutRecordView: View {
             SetLine(number: index + 1, set: set.planned, weighted: set.weightKg != nil, lastWeightKnown: false,
                     unit: settings.weightUnit)
         }
+    }
+}
+
+/// "Session · from Coach · moved from Fri, 4 Dec" under the totals; a tap shows the day in the
+/// Calendar. Counting by hand: "Count for a Session" (open ones within a week) and "Don't Count"
+/// (SPEC D26, DESIGN V16).
+private struct SessionLinkSection: View {
+    @Environment(\.modelContext) private var context
+    @Environment(AppRouter.self) private var router: AppRouter?
+    let workout: Workout
+    @State private var choosing = false
+
+    var body: some View {
+        let session = linkedSession
+        Section {
+            if let session {
+                Button {
+                    router?.show(session.day)
+                } label: {
+                    LabeledContent {
+                        Text(detail(session))
+                            .foregroundStyle(isMoved(session) ? Color.planPartial : Color.secondary)
+                    } label: {
+                        Text("Session: \(title(of: session))")
+                            .foregroundStyle(Color.primary)
+                    }
+                }
+                .disabled(router == nil)
+                Button("Don't Count", systemImage: "minus.circle") {
+                    workout.sessionID = nil
+                    context.saveOrReport()
+                }
+            } else if !candidates.isEmpty {
+                Button("Count for a Session", systemImage: "calendar.badge.checkmark") { choosing = true }
+            }
+        }
+        .sheet(isPresented: $choosing) {
+            NavigationStack {
+                List(candidates) { candidate in
+                    Button {
+                        workout.sessionID = candidate.id
+                        context.saveOrReport()
+                        choosing = false
+                    } label: {
+                        LabeledContent(title(of: candidate), value: CalendarFormat.day(candidate.day))
+                            .foregroundStyle(Color.primary)
+                    }
+                }
+                .navigationTitle("Count for a Session")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel", systemImage: "xmark") { choosing = false }
+                    }
+                }
+            }
+            .presentationDetents([.medium, .large])
+        }
+    }
+
+    private var day: CalendarDay { CalendarDay(workout.startedAt, calendar: .current) }
+
+    private var linkedSession: Session? {
+        guard let id = workout.sessionID else { return nil }
+        return try? context.fetch(FetchDescriptor<Session>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    /// Sessions not yet done within a week of the workout (SPEC D26).
+    private var candidates: [Session] {
+        let calendar = Calendar.current
+        let near = context.sessions(from: day.adding(days: -7, calendar: calendar),
+                                    to: day.adding(days: 7, calendar: calendar))
+        let linked = Set(near.map(\.id).filter { id in
+            ((try? context.fetchCount(FetchDescriptor<Workout>(predicate: #Predicate { $0.sessionID == id }))) ?? 0) > 0
+        })
+        let open = Schedule.linkCandidates(for: day, among: near.map { $0.scheduled(workoutDays: linked.contains($0.id) ? [$0.day] : []) },
+                                           calendar: calendar)
+        return open.compactMap { item in near.first { $0.id == item.id } }
+    }
+
+    private func title(of session: Session) -> String {
+        guard let id = session.templateID,
+              let template = try? context.fetch(FetchDescriptor<Template>(predicate: #Predicate { $0.id == id })).first
+        else { return session.name }
+        return template.name
+    }
+
+    private func isMoved(_ session: Session) -> Bool { session.day != day }
+
+    /// "from Coach · moved from Fri, 4 Dec", or the session's day when it is this one's.
+    private func detail(_ session: Session) -> String {
+        var parts: [String] = []
+        if let coach = session.coachName, !coach.isEmpty { parts.append(String(localized: "from \(coach)")) }
+        parts.append(isMoved(session)
+                     ? String(localized: "moved from \(CalendarFormat.day(session.day))")
+                     : CalendarFormat.day(session.day))
+        return parts.joined(separator: " · ")
     }
 }

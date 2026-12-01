@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Tabs: Workouts · History · Exercises · Settings (SPEC D13). A running workout opens over them and,
+/// Tabs: Workouts · Calendar · History · Exercises · Settings (SPEC D13, D26). A running workout opens over them and,
 /// when collapsed, stays as a bar above the tabs.
 struct RootView: View {
     @Environment(WorkoutController.self) private var workouts
@@ -8,20 +8,30 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// "Show Tips Again" rebuilds the tabs, so tips pick up their new IDs, and lands on Workouts.
     @AppStorage(TipsSetup.generationKey) private var tipsGeneration = 0
+    @State private var router = AppRouter()
 
     var body: some View {
         @Bindable var workouts = workouts
-        TabView {
+        TabView(selection: $router.tab) {
             TemplateListView()
                 .tabItem { Label("Workouts", systemImage: "figure.strengthtraining.traditional") }
+                .tag(AppRouter.Tab.workouts)
+            CalendarView()
+                .tabItem { Label("Calendar", systemImage: "calendar") }
+                .tag(AppRouter.Tab.calendar)
             HistoryView()
                 .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
+                .tag(AppRouter.Tab.history)
             ExercisesView()
                 .tabItem { Label("Exercises", systemImage: "dumbbell") }
+                .tag(AppRouter.Tab.exercises)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(AppRouter.Tab.settings)
         }
         .id(tipsGeneration)
+        .onChange(of: tipsGeneration) { router.tab = .workouts }
+        .environment(router)
         .runningWorkoutBar(isShown: workouts.workout != nil && !workouts.isPresented) {
             RunningWorkoutBar()
         }

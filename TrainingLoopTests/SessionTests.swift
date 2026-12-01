@@ -103,4 +103,73 @@ struct SessionTests {
         #expect(controller.workout?.items.isEmpty == true)
         #expect(planned.templateID != nil)
     }
+
+    @Test func snapshotShowsStatusesAndDots() throws {
+        let legs = template()
+        let yesterday = today.adding(days: -1, calendar: .current)
+        let done = session(legs)
+        let missed = session(legs, day: yesterday)
+        controller.start(done, context: store.context)
+        try tickAndSave()
+        let workouts = try store.context.fetch(FetchDescriptor<Workout>())
+        let snapshot = ScheduleSnapshot(sessions: [done, missed], workouts: workouts, templates: [legs])
+        #expect(snapshot.status(of: done) == .conducted)
+        #expect(snapshot.status(of: missed) == .missed)
+        #expect(snapshot.mark(on: today) == .done)
+        #expect(snapshot.mark(on: yesterday) == .missed)
+        #expect(snapshot.otherWorkouts(on: today).isEmpty)
+        #expect(snapshot.title(of: missed) == "Legs")
+    }
+
+    @Test func movedSessionShowsItsWorkoutOnTheWorkoutsDay() throws {
+        let legs = template()
+        let tomorrow = today.adding(days: 1, calendar: .current)
+        let ahead = session(legs, day: tomorrow)
+        controller.start(ahead, context: store.context)
+        try tickAndSave()
+        let workouts = try store.context.fetch(FetchDescriptor<Workout>())
+        let snapshot = ScheduleSnapshot(sessions: [ahead], workouts: workouts, templates: [legs])
+        #expect(snapshot.status(of: ahead) == .moved)
+        #expect(snapshot.workoutDay(of: ahead) == today)
+        #expect(snapshot.otherWorkouts(on: today).count == 1)
+        #expect(snapshot.mark(on: today) == .done)
+    }
+
+    @Test func deletingATemplateKeepsTheSessionsNameAndID() {
+        let legs = template()
+        let planned = session(legs, name: "")
+        #expect(store.context.sessionCount(template: legs.id) == 1)
+        store.context.delete(ids: [legs.persistentModelID])
+        #expect(planned.name == "Legs")
+        #expect(planned.templateID == legs.id)
+    }
+
+    @Test func copiesOfASessionMergeWithTheLatestEdit() throws {
+        let id = UUID()
+        let first = Session(day: today, name: "Legs")
+        first.id = id
+        first.createdAt = .now.addingTimeInterval(-100)
+        first.updatedAt = .now.addingTimeInterval(-100)
+        let second = Session(day: today.adding(days: 2, calendar: .current), name: "Legs")
+        second.id = id
+        second.updatedAt = .now
+        store.context.insert(first)
+        store.context.insert(second)
+        store.context.saveOrReport()
+        Deduplication.run(store.context)
+        let left = try store.context.fetch(FetchDescriptor<Session>())
+        #expect(left.count == 1)
+        #expect(left.first?.createdAt == first.createdAt)
+        #expect(left.first?.day == today.adding(days: 2, calendar: .current))
+    }
+
+    @Test func pastWorkoutWithoutSessionIsOfferedForCounting() throws {
+        let yesterday = today.adding(days: -1, calendar: .current)
+        let workout = Workout(name: "Run", startedAt: yesterday.date(in: .current).addingTimeInterval(3600))
+        workout.isActive = false
+        store.context.insert(workout)
+        store.context.saveOrReport()
+        #expect(store.context.unlinkedWorkouts(on: yesterday).map(\.name) == ["Run"])
+        #expect(store.context.unlinkedWorkouts(on: today).isEmpty)
+    }
 }

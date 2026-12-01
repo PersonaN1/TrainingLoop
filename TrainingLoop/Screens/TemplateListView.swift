@@ -18,6 +18,7 @@ struct TemplateListView: View {
     @State private var pendingDelete: PersistentIdentifier?
     @State private var editor: TemplateEditorTarget?
     @State private var limitReached = false
+    @State private var startRequest: Session?
     private let introTip = TemplatesIntroTip()
     private let actionsTip = TemplateActionsTip()
     /// How far "Start Free Workout" sits below the title (DESIGN V5).
@@ -29,6 +30,7 @@ struct TemplateListView: View {
         NavigationStack {
             List(selection: $selection) {
                 if !editMode.isEditing {
+                    WeekPlanSection(startRequest: $startRequest)
                     Section {
                         Button("Start Free Workout", systemImage: "play.fill") { workouts.startFree() }
                             .fontWeight(.semibold)
@@ -74,14 +76,11 @@ struct TemplateListView: View {
                     ) {
                         Button("Delete", role: .destructive) { context.delete(ids: [template.persistentModelID]) }
                     } message: {
-                        Text("Workouts in History stay.")
+                        context.templateDeleteMessage(template)
                     }
                 }
                 .onMove(perform: move)
-            }
-            .listRowSpacing(12)
-            .contentMargins(.top, editMode.isEditing ? 0 : Self.freeWorkoutShift, for: .scrollContent)
-            .overlay {
+                // In the list, not over it: the week and Free Workout sit above.
                 if templates.isEmpty {
                     ContentUnavailableView {
                         Label("No Templates", systemImage: "list.bullet.rectangle")
@@ -90,10 +89,19 @@ struct TemplateListView: View {
                     } actions: {
                         Button("New Template") { add() }
                     }
+                    .listRowBackground(Color.clear)
                 }
             }
+            .listRowSpacing(12)
+            .contentMargins(.top, editMode.isEditing ? 0 : Self.freeWorkoutShift, for: .scrollContent)
             .navigationTitle("Workouts")
             .navigationDestination(for: Template.self) { TemplatePreviewView(template: $0) }
+            .navigationDestination(for: CalendarRoute.self) { route in
+                if case .session(let id) = route, let session = context.model(for: id) as? Session, !session.isDeleted {
+                    SessionView(session: session)
+                }
+            }
+            .sessionStart($startRequest)
             .toolbar {
                 if !editMode.isEditing {
                     // iOS 26+ merges neighbouring items into one glass capsule; keep "+" on its own.

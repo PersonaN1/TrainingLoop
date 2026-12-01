@@ -106,6 +106,7 @@ extension ModelContext {
         for id in ids {
             let model = model(for: id)
             ExampleDeletions.noteDeleted(model)
+            if let template = model as? Template { keepSessionNames(of: template) }
             delete(model)
         }
         saveOrReport()

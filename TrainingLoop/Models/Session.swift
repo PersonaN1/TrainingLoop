@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import SwiftData
 import TrainingLoopCore
 
@@ -39,6 +40,23 @@ final class Session {
         }
     }
 
+    /// Changes made by the user go through here, so the latest edit wins when copies merge (TECH T13).
+    func edit(_ change: (Session) -> Void) {
+        change(self)
+        updatedAt = .now
+    }
+
+    /// Time of day for a picker: today at that minute.
+    static func date(ofMinute minute: Int, calendar: Calendar = .current) -> Date {
+        let midnight = calendar.startOfDay(for: .now)
+        return calendar.date(byAdding: .minute, value: minute, to: midnight) ?? midnight
+    }
+
+    static func minute(of date: Date, calendar: Calendar = .current) -> Int {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
+
     /// The facts the schedule rules need; `workoutDays` are the days of the saved workouts linked to it.
     func scheduled(workoutDays: [CalendarDay]) -> ScheduledSession {
         ScheduledSession(id: id, day: day, minuteOfDay: minuteOfDay, templateID: templateID,
@@ -71,5 +89,42 @@ extension ModelContext {
         let scheduled = candidates.map { $0.scheduled(workoutDays: done.contains($0.id) ? [today] : []) }
         guard let match = Schedule.session(forTemplate: templateID, among: scheduled, today: today) else { return nil }
         return candidates.first { $0.id == match.id }
+    }
+
+    func sessionCount() -> Int {
+        (try? fetchCount(FetchDescriptor<Session>())) ?? 0
+    }
+
+    /// Sessions that plan this template.
+    func sessionCount(template id: UUID) -> Int {
+        (try? fetchCount(FetchDescriptor<Session>(predicate: #Predicate { $0.templateID == id }))) ?? 0
+    }
+
+    /// Before a template is deleted: its sessions keep its name, and its ID to pick it up again (SPEC D26).
+    func keepSessionNames(of template: Template) {
+        let id = template.id
+        let planned = (try? fetch(FetchDescriptor<Session>(predicate: #Predicate { $0.templateID == id }))) ?? []
+        for session in planned where session.name != template.name {
+            session.name = template.name
+        }
+    }
+
+    /// Finished workouts of a day that count for no session, for "Count it?" on a past session.
+    func unlinkedWorkouts(on day: CalendarDay, calendar: Calendar = .current) -> [Workout] {
+        let start = day.date(in: calendar)
+        let end = day.adding(days: 1, calendar: calendar).date(in: calendar)
+        let descriptor = FetchDescriptor<Workout>(
+            predicate: #Predicate { !$0.isActive && $0.startedAt >= start && $0.startedAt < end && $0.sessionID == nil },
+            sortBy: [SortDescriptor(\.startedAt)])
+        return (try? fetch(descriptor)) ?? []
+    }
+}
+
+extension ModelContext {
+    /// Under "Delete this template?": what happens to the sessions that plan it (SPEC D26).
+    func templateDeleteMessage(_ template: Template) -> Text {
+        let count = sessionCount(template: template.id)
+        guard count > 0 else { return Text("Workouts in History stay.") }
+        return Text("Workouts in History stay. The template is in \(count) sessions — they will stay without a template.")
     }
 }
