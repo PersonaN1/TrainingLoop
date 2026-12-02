@@ -953,16 +953,6 @@
         }
       }
     },
-    "conducted" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "проведено"
-          }
-        }
-      }
-    },
     "Continue" : {
       "localizations" : {
         "ru" : {

@@ -121,11 +121,11 @@ enum CalendarFormat {
         return "\(names[day.month - 1].capitalizedFirst) \(day.year)"
     }
 
-    /// Status words under a session: "conducted", "moved → Thu, 5 Dec", "missed"; nil when planned.
+    /// Status words under a session: "done", "moved → Thu, 5 Dec", "missed"; nil when planned.
     static func status(_ status: SessionStatus, workoutDay: CalendarDay?) -> String? {
         switch status {
         case .planned: nil
-        case .conducted: String(localized: "conducted")
+        case .conducted: String(localized: "done")
         case .missed: String(localized: "missed")
         case .moved:
             if let workoutDay { String(localized: "moved → \(day(workoutDay))") } else { String(localized: "moved") }
