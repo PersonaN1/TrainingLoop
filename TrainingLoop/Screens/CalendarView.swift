@@ -208,7 +208,10 @@ struct DayCell: View {
                 Text(day.day.formatted())
                     .font(.callout.weight(isToday || isSelected ? .semibold : .regular))
                     .monospacedDigit()
-                    .foregroundStyle(isSelected ? Color.white : isToday ? Color.accentColor : Color.primary)
+                    // On the primary-colored circle the number takes the background color, so it
+                    // stays readable in dark mode too.
+                    .foregroundStyle(isSelected ? (isToday ? Color.white : Color(.systemBackground))
+                                     : isToday ? Color.accentColor : Color.primary)
                     .frame(width: 32, height: 32)
                     .background {
                         if isSelected { Circle().fill(isToday ? Color.accentColor : Color.primary.opacity(0.75)) }

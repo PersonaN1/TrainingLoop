@@ -97,6 +97,11 @@ enum CalendarFormat {
         day.date(in: calendar).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))
     }
 
+    /// Non-breaking spaces, so "Fri, 4 Dec" never wraps in the middle of a sentence.
+    static func unbroken(_ text: String) -> String {
+        text.replacingOccurrences(of: " ", with: "\u{00A0}")
+    }
+
     /// "18:00".
     static func time(_ minuteOfDay: Int, calendar: Calendar = .current) -> String {
         let midnight = calendar.startOfDay(for: .now)
@@ -309,7 +314,7 @@ private struct SessionStartModifier: ViewModifier {
                     }
                 }
             } message: { session in
-                Text("Session “\(title(of: session))” is on \(CalendarFormat.day(session.day)). If you start it now, it will be moved to today.")
+                Text("Session “\(title(of: session))” is on \(CalendarFormat.unbroken(CalendarFormat.day(session.day))). If you start it now, it will be moved to today.")
             }
     }
 
