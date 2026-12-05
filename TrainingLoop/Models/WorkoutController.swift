@@ -123,7 +123,7 @@ final class WorkoutController {
     /// The comment under an exercise (D7): saved on every keystroke, but the Live Activity doesn't show it.
     func setNote(_ note: String, of exerciseID: UUID) {
         guard var workout else { return }
-        workout.updateExercise(exerciseID) { $0.note = note }
+        workout.updateExercise(exerciseID) { $0.note = note.cappedNote }
         workout.lastActivityAt = .now
         self.workout = workout
         persist()

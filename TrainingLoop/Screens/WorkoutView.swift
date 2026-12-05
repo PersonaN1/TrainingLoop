@@ -263,6 +263,8 @@ struct WorkoutView: View {
                                                set: { workouts.setNote($0, of: exercise.id) }),
                       axis: .vertical)
                 .font(.subheadline)
+                // Grows up to six lines, then scrolls inside.
+                .lineLimit(1...6)
         }
     }
 

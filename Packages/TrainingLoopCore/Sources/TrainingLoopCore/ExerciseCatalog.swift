@@ -6,7 +6,7 @@ public enum Limits {
     public static let maxTemplates = 100
     /// Exercise, template and workout names (SPEC D15), as in SetLoop.
     public static let maxNameLength = 60
-    /// Notes and descriptions (SPEC D15).
+    /// Notes, descriptions and exercise comments (SPEC D15).
     public static let maxNoteLength = 1000
     /// Finished workouts in the history; a warning shows from `historyWarningFrom` (SPEC D16).
     public static let maxWorkouts = 3000
