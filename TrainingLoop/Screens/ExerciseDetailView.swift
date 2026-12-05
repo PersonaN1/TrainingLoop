@@ -295,7 +295,8 @@ private struct TimeRecordsView: View {
                 LabeledContent {
                     VStack(alignment: .trailing) {
                         if let set = time.best.set {
-                            Text(StatsFormat.set(set, equipment: equipment, unit: unit)).foregroundStyle(.primary)
+                            // The time is the row's title.
+                            Text(StatsFormat.repsValue(set, equipment: equipment, unit: unit)).foregroundStyle(.primary)
                         }
                         Text(StatsFormat.date(time.best.date)).font(.caption)
                     }

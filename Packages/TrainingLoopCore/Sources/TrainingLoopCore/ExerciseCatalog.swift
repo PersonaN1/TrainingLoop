@@ -153,9 +153,14 @@ public struct ExerciseSummary: Equatable, Sendable {
             best = sets.compactMap(\.seconds).max().map(Best.seconds)
         case .repsAndTime:
             let timed = sets.filter { $0.reps != nil && $0.seconds != nil }
+            // As the chart's first chip: most done, of equals the latest, then the shortest.
             let counts = Dictionary(grouping: timed) { $0.seconds ?? 0 }
-                .mapValues { Set($0.map(\.workoutStartedAt)).count }
-            guard let seconds = counts.max(by: { ($0.value, -$0.key) < ($1.value, -$1.key) })?.key else {
+                .mapValues { sets in
+                    (count: Set(sets.map(\.workoutStartedAt)).count, last: sets.map(\.workoutStartedAt).max() ?? .distantPast)
+                }
+            guard let seconds = counts.max(by: {
+                ($0.value.count, $0.value.last, -$0.key) < ($1.value.count, $1.value.last, -$1.key)
+            })?.key else {
                 best = nil
                 break
             }

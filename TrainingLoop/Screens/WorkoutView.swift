@@ -323,7 +323,15 @@ private struct SetColumnsHeader: View {
     var body: some View {
         HStack(spacing: 8) {
             Text("#", comment: "Set number column").frame(width: SetRowView.numberWidth, alignment: .leading)
-            Text("Last Time").frame(maxWidth: .infinity, alignment: .leading)
+            Group {
+                // Three fields (D27) leave the column narrow.
+                if SetRowView.isNarrow(measure: measure, weighted: weighted) {
+                    Text("Before", comment: "Short caption of the Last Time column")
+                } else {
+                    Text("Last Time")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
             if weighted {
                 Group {
                     if bothSides {
@@ -342,6 +350,9 @@ private struct SetColumnsHeader: View {
         .font(.caption.weight(.semibold))
         .foregroundStyle(.secondary)
         .textCase(.uppercase)
+        // Three fields (D27) leave "Reps" narrow: shrink, don't hyphenate.
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
     }
 }
 
@@ -352,8 +363,9 @@ private struct SetRowView: View {
     static let fieldWidth: CGFloat = 64
     /// Three fields in a row (weight, reps and time, D27) are narrower.
     static func fieldWidth(measure: Measure, weighted: Bool) -> CGFloat {
-        measure == .repsAndTime && weighted ? 54 : fieldWidth
+        isNarrow(measure: measure, weighted: weighted) ? 54 : fieldWidth
     }
+    static func isNarrow(measure: Measure, weighted: Bool) -> Bool { measure == .repsAndTime && weighted }
     static let checkWidth: CGFloat = 36
     static let numberWidth: CGFloat = 34
 
@@ -454,7 +466,7 @@ private struct SetRowView: View {
                 Text(lastTime(line))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(Self.isNarrow(measure: measure, weighted: weighted) ? 2 : 1)
                     .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -499,9 +511,10 @@ private struct SetRowView: View {
         guard let previous = row.previous.map({ values($0, line) }) else { return "–" }
         if previous.isRepsInTime, let reps = previous.reps, let seconds = previous.seconds {
             // "25/60 s" fits the column; the time is in its own field next to it.
-            let amount = "\(reps)/" + String(localized: "\(seconds) s")
-            if let weight = previous.weightKg, weighted { return "\(format(weight: weight)) × \(amount)" }
-            return amount
+            let time = String(localized: "\(seconds) s")
+            // With weight the column is narrow: "24 × 8" over "20 s".
+            if let weight = previous.weightKg, weighted { return "\(format(weight: weight)) × \(reps)\n\(time)" }
+            return "\(reps)/\(time)"
         }
         let amount = previous.reps.map { "\($0)" } ?? previous.seconds.map { String(localized: "\($0) s") } ?? ""
         if let weight = previous.weightKg, weighted { return "\(format(weight: weight)) × \(amount)" }

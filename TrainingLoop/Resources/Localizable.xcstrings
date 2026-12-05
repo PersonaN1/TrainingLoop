@@ -754,6 +754,16 @@
         }
       }
     },
+    "Before" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ранее"
+          }
+        }
+      }
+    },
     "Best" : {
       "localizations" : {
         "ru" : {

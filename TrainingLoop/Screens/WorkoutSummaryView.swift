@@ -189,9 +189,11 @@ struct WorkoutSummaryView: View {
         case .volume:
             return HistoryFormat.volume(record.volumeKg ?? 0, unit: unit)
         case .repsIn:
-            return (set.reps ?? 0).formatted()
+            // A split set: the better side holds the record.
+            return (set.sides.compactMap(\.reps).max() ?? 0).formatted()
         case .setVolumeIn:
-            return unit.weightText(set.weightKg ?? 0) + " × \(set.reps ?? 0)"
+            let side = set.sides.max { $0.volumeKg < $1.volumeKg } ?? set
+            return unit.weightText(side.weightKg ?? 0) + " × \(side.reps ?? 0)"
         }
     }
 

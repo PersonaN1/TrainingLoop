@@ -35,23 +35,24 @@ public enum RecordMetric: Hashable, Sendable {
 
     /// The values one set reaches, on its better side (D23); volume is per workout, so it isn't here.
     public static func values(of set: PlannedSet) -> [RecordMetric: Double] {
-        set.sides.reduce(into: [:]) { values, side in
+        // Reps in a set time: sets of another time don't compare, and the time is no record (D27).
+        // A split set ran for one time; a side missing a value still counts only here.
+        if set.isRepsInTime, let seconds = set.seconds {
+            return set.sides.reduce(into: [:]) { values, side in
+                guard let reps = side.reps, reps > 0 else { return }
+                let time = side.seconds ?? seconds
+                let weight = side.weightKg ?? 0
+                let metric: RecordMetric = weight > 0 ? .setVolumeIn(seconds: time) : .repsIn(seconds: time)
+                values[metric] = max(values[metric] ?? 0, weight > 0 ? weight * Double(reps) : Double(reps))
+            }
+        }
+        return set.sides.reduce(into: [:]) { values, side in
             values.merge(sideValues(of: side), uniquingKeysWith: max)
         }
     }
 
     private static func sideValues(of set: PlannedSet) -> [RecordMetric: Double] {
         var values: [RecordMetric: Double] = [:]
-        // Reps in a set time: sets of another time don't compare, and the time is no record (D27).
-        if set.isRepsInTime, let reps = set.reps, let seconds = set.seconds {
-            guard reps > 0 else { return values }
-            if let weight = set.weightKg, weight > 0 {
-                values[.setVolumeIn(seconds: seconds)] = weight * Double(reps)
-            } else {
-                values[.repsIn(seconds: seconds)] = Double(reps)
-            }
-            return values
-        }
         if let weight = set.weightKg, weight > 0 {
             values[.weight] = weight
             if let reps = set.reps {

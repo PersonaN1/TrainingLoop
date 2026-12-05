@@ -113,7 +113,9 @@ public struct ExerciseStats: Sendable {
     /// The highest Epley estimate (`OneRepMax`): a reference value, never a record. Reps in a set time
     /// aren't estimated (D27).
     public var estimatedMax: Highlight? {
-        best { set in set.isRepsInTime ? nil : set.weightKg.flatMap { weight in set.reps.flatMap { OneRepMax.estimate(weightKg: weight, reps: $0) } } }
+        best(of: { !$0.isRepsInTime }) { set in
+            set.weightKg.flatMap { weight in set.reps.flatMap { OneRepMax.estimate(weightKg: weight, reps: $0) } }
+        }
     }
 
     public var maxReps: Highlight? {
@@ -190,11 +192,12 @@ public struct ExerciseStats: Sendable {
         }
     }
 
-    /// The set side with the highest score; the earliest wins a tie.
-    private func best(_ score: (PlannedSet) -> Double?) -> Highlight? {
+    /// The set side with the highest score; the earliest wins a tie. `sets` picks whole sets: a side of a
+    /// split set alone may miss a value its set has.
+    private func best(of sets: (PlannedSet) -> Bool = { _ in true }, _ score: (PlannedSet) -> Double?) -> Highlight? {
         var result: Highlight?
         for session in sessions {
-            for set in session.sets.flatMap(\.sides) {
+            for set in session.sets.filter(sets).flatMap(\.sides) {
                 guard let value = score(set), value > (result?.value ?? -.infinity) else { continue }
                 result = Highlight(value: value, set: set, date: session.date)
             }

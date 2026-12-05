@@ -173,8 +173,27 @@ struct ExerciseChart: View {
         return times.first?.seconds
     }
 
+    /// A time done only without weight has no set volume (D27): its chart is reps.
+    private var shownMetrics: [ExerciseStats.Metric] {
+        guard timed, let shownSeconds, times.first(where: { $0.seconds == shownSeconds })?.isVolume == false else {
+            return metrics
+        }
+        return metrics.filter { $0 != .bestSetVolume }
+    }
+
+    private var shownMetric: ExerciseStats.Metric {
+        let shown = shownMetrics
+        return shown.contains(metric) ? metric : shown.first ?? metric
+    }
+
+    /// Reps in a set time chart one time; with none in the period there is nothing to chart.
+    private func allPoints() -> [ExerciseStats.Point] {
+        if timed, shownSeconds == nil { return [] }
+        return stats.points(shownMetric, seconds: shownSeconds)
+    }
+
     private var points: [ExerciseStats.Point] {
-        let all = stats.points(metric, seconds: shownSeconds)
+        let all = allPoints()
         guard let start = period.start() else { return all }
         return all.filter { $0.date >= start }
     }
@@ -183,7 +202,7 @@ struct ExerciseChart: View {
     /// against a month ago.
     private var before: ExerciseStats.Point? {
         guard let start = period.start() else { return nil }
-        return stats.points(metric, seconds: shownSeconds).last { $0.date < start }
+        return allPoints().last { $0.date < start }
     }
 
     /// The whole period through the end of today, so a month looks like a month even with two
@@ -215,13 +234,14 @@ struct ExerciseChart: View {
     var body: some View {
         let points = points
         VStack(alignment: .leading, spacing: 12) {
-            if metrics.count > 1 {
-                Picker("Chart", selection: $metric) {
-                    ForEach(metrics, id: \.self) { Text($0.title).tag($0) }
+            if shownMetrics.count > 1 {
+                Picker("Chart", selection: Binding(get: { shownMetric }, set: { metric = $0 })) {
+                    ForEach(shownMetrics, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
             }
-            if times.count > 1 { timeChips }
+            // Even one time shows its chip: "25 reps" means nothing without it.
+            if !times.isEmpty { timeChips }
             header(points)
             if points.isEmpty {
                 Text("No workouts in this period")
@@ -279,7 +299,7 @@ struct ExerciseChart: View {
     private func header(_ points: [ExerciseStats.Point]) -> some View {
         if let point = selected ?? points.last {
             VStack(alignment: .leading, spacing: 2) {
-                Text(metric.text(point.value, unit: unit))
+                Text(shownMetric.text(point.value, unit: unit))
                     .font(.system(.title, design: .rounded, weight: .semibold))
                     .monospacedDigit()
                 // A tapped point: its date and the sets behind it. Their space is kept when nothing is
@@ -301,7 +321,7 @@ struct ExerciseChart: View {
                 .accessibilityHidden(selected == nil)
                 .overlay(alignment: .topLeading) {
                     if selected == nil, let first = before ?? (points.count > 1 ? points.first : nil),
-                       let change = metric.changeText(point.value - first.value, unit: unit) {
+                       let change = shownMetric.changeText(point.value - first.value, unit: unit) {
                         Text(period.change(change))
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(point.value > first.value ? Color.rest : .secondary)
@@ -313,17 +333,17 @@ struct ExerciseChart: View {
     }
 
     private func chart(_ points: [ExerciseStats.Point]) -> some View {
-        let tonnes = (metric == .volume || metric == .bestSetVolume) && unit == .kg && points.contains { $0.value >= 1000 }
+        let tonnes = (shownMetric == .volume || shownMetric == .bestSetVolume) && unit == .kg && points.contains { $0.value >= 1000 }
         // Cups overlap on a crowded chart; the coral points still mark records.
         let showsCups = points.count <= 12
-        let axis = YAxis(points.map { metric.display($0.value, unit: unit) }, whole: metric.isCount)
+        let axis = YAxis(points.map { shownMetric.display($0.value, unit: unit) }, whole: shownMetric.isCount)
         return Chart {
             ForEach(points, id: \.session) { point in
-                let value = metric.display(point.value, unit: unit)
-                LineMark(x: .value("Date", point.date), y: .value(metric.title, value))
+                let value = shownMetric.display(point.value, unit: unit)
+                LineMark(x: .value("Date", point.date), y: .value(shownMetric.title, value))
                     .foregroundStyle(Color.accentColor)
                     .interpolationMethod(.monotone)
-                PointMark(x: .value("Date", point.date), y: .value(metric.title, value))
+                PointMark(x: .value("Date", point.date), y: .value(shownMetric.title, value))
                     .foregroundStyle(point.isRecord ? Color.record : Color.accentColor)
                     .symbolSize(point.isRecord ? 70 : 30)
                     .annotation(position: .top, spacing: 2) {
@@ -356,7 +376,7 @@ struct ExerciseChart: View {
             AxisMarks(position: .leading, values: axis.marks) { value in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let shown = value.as(Double.self) { Text(metric.axisText(shown, unit: unit, tonnes: tonnes)) }
+                    if let shown = value.as(Double.self) { Text(shownMetric.axisText(shown, unit: unit, tonnes: tonnes)) }
                 }
             }
         }
@@ -381,7 +401,7 @@ struct ExerciseChart: View {
             }
         }
         .frame(height: 200)
-        .accessibilityLabel(metric.title)
+        .accessibilityLabel(shownMetric.title)
     }
 }
 
