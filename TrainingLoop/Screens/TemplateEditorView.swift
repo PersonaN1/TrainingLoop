@@ -30,7 +30,8 @@ struct TemplateEditorView: View {
     @State private var note: String
     @State private var exerciseNotes: [UUID: String]
     @State private var editingDuration = false
-    @FocusState private var nameFocused: Bool
+    /// While any text is typed the bottom panel hides: over the keyboard it would cover the field.
+    @FocusState private var textFocused: TextFocus?
     @State private var draft: TemplateDefinition
     @State private var editMode = EditMode.inactive
     @State private var selection = Set<UUID>()
@@ -91,12 +92,13 @@ struct TemplateEditorView: View {
 
     var body: some View {
         NavigationStack {
-            List(selection: $selection) {
+            // Rows are picked only in Select mode: else a tap beside a comment picks the whole exercise.
+            List(selection: editMode.isEditing ? $selection : nil) {
                 Section {
                     // An empty name falls back to "New Workout" on save, as the prompt shows.
                     TextField("Name", text: $name, prompt: namePrompt)
                         .submitLabel(.done)
-                        .focused($nameFocused)
+                        .focused($textFocused, equals: .name)
                         .nameLimit($name)
                 }
                 if isRecord && !editMode.isEditing {
@@ -119,8 +121,8 @@ struct TemplateEditorView: View {
             }
             .environment(\.editMode, $editMode)
             .safeAreaInset(edge: .bottom) {
-                // Over the keyboard the panel would cover half the screen.
-                if !nameFocused { bottomPanel }
+                // Over the keyboard the panel would cover half the screen and the field typed in.
+                if textFocused == nil { bottomPanel }
             }
             .keyboardDismissButton()
             .navigationTitle("Workout")
@@ -181,6 +183,7 @@ struct TemplateEditorView: View {
             .tint(.primary)
             TextField("Note", text: $note, axis: .vertical)
                 .lineLimit(1...5)
+                .focused($textFocused, equals: .note)
                 .noteLimit($note)
         }
     }
@@ -277,6 +280,7 @@ struct TemplateEditorView: View {
                       axis: .vertical)
                 .font(.subheadline)
                 .lineLimit(1...6)
+                .focused($textFocused, equals: .comment(item.id))
         }
         if !inSuperset && !isRecord {
             restRow("Rest", seconds: item.restSeconds, editing: RestEditing(kind: .exercise(item.id)))
@@ -557,6 +561,11 @@ private enum PickerTarget: Identifiable {
     var mode: ExercisePickerView.Mode {
         if case .replace = self { .replace } else { .add }
     }
+}
+
+private enum TextFocus: Hashable {
+    case name, note
+    case comment(UUID)
 }
 
 private struct SetEditing: Identifiable {
