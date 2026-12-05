@@ -214,7 +214,8 @@ extension ModelContext {
     /// written anew when they changed or the start moved (they repeat it); records and "last done" follow.
     @MainActor @discardableResult
     func saveRecord(_ record: Workout?, name: String, note: String, startedAt: Date, durationSeconds: Int,
-                    contents: TemplateDefinition, original: TemplateDefinition) -> Workout {
+                    contents: TemplateDefinition, original: TemplateDefinition,
+                    exerciseNotes: [String]? = nil) -> Workout {
         let workout: Workout
         if let record {
             workout = record
@@ -232,6 +233,13 @@ extension ModelContext {
         workout.lastActivityAt = workout.endedAt ?? start
         if record == nil || contents != original || moved {
             workout.setContents(contents, context: self)
+        }
+        // One per exercise of `contents`, in its order: the entries' order too.
+        if let exerciseNotes {
+            for (entry, note) in zip(workout.orderedEntries, exerciseNotes) {
+                let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+                if entry.note != trimmed { entry.note = trimmed }
+            }
         }
         saveOrReport()
         if let templateID = workout.templateID { refreshLastPerformed(of: [templateID]) }

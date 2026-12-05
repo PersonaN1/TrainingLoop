@@ -21,11 +21,14 @@ struct TemplateEditorView: View {
     private let originalStart: Date
     private let originalDuration: Int
     private let originalNote: String
+    /// A record's exercise comments by the draft's exercise IDs (D7); empty for a template.
+    private let originalExerciseNotes: [UUID: String]
 
     @State private var name: String
     @State private var startedAt: Date
     @State private var durationSeconds: Int
     @State private var note: String
+    @State private var exerciseNotes: [UUID: String]
     @State private var editingDuration = false
     @FocusState private var nameFocused: Bool
     @State private var draft: TemplateDefinition
@@ -64,11 +67,21 @@ struct TemplateEditorView: View {
         _startedAt = State(initialValue: originalStart)
         _durationSeconds = State(initialValue: originalDuration)
         _note = State(initialValue: originalNote)
+        var notes: [UUID: String] = [:]
+        if let record {
+            // `definition` lists the exercises in the entries' order.
+            for (exercise, entry) in zip(definition.exercises, record.orderedEntries) where !entry.note.isEmpty {
+                notes[exercise.id] = entry.note
+            }
+        }
+        originalExerciseNotes = notes
+        _exerciseNotes = State(initialValue: notes)
     }
 
     private var hasChanges: Bool {
         name != originalName || draft != original || startedAt != originalStart
             || durationSeconds != originalDuration || note != originalNote
+            || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes
     }
 
     private var namePrompt: Text {
@@ -256,6 +269,14 @@ struct TemplateEditorView: View {
             draft.updateExercise(item.id) { exercise in
                 exercise.sets.append(exercise.sets.last ?? .default(for: measure(of: exercise)))
             }
+        }
+        if isRecord {
+            // As under "Add Set" during a workout (D7).
+            TextField("Comment", text: Binding(get: { exerciseNotes[item.id] ?? "" },
+                                               set: { exerciseNotes[item.id] = $0.cappedNote }),
+                      axis: .vertical)
+                .font(.subheadline)
+                .lineLimit(1...6)
         }
         if !inSuperset && !isRecord {
             restRow("Rest", seconds: item.restSeconds, editing: RestEditing(kind: .exercise(item.id)))
@@ -460,7 +481,8 @@ struct TemplateEditorView: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = trimmed.isEmpty ? (originalName.isEmpty ? String(localized: "Free Workout") : originalName) : trimmed
         context.saveRecord(record, name: finalName, note: note, startedAt: startedAt, durationSeconds: durationSeconds,
-                           contents: draft, original: original)
+                           contents: draft, original: original,
+                           exerciseNotes: draft.exercises.map { exerciseNotes[$0.id] ?? "" })
         dismiss()
     }
 }
