@@ -36,7 +36,7 @@
 
 **Промотекст** (можно менять без ревью):
 
-Составляйте шаблоны или импровизируйте на ходу. Добавляйте забытые тренировки, следите за прогрессом и делитесь тренировками. Бесплатно, без подписок и рекламы.
+Планируйте занятия в календаре, засекайте подходы на время и следите за прогрессом по графикам и рекордам. Бесплатно, без подписок и рекламы.
 
 **Ключевые слова:**
 
@@ -44,7 +44,7 @@
 
 **Описание:**
 
-TrainingLoop — дневник силовых тренировок для iPhone. Составляйте шаблоны тренировок или импровизируйте на ходу. В зале просто отмечайте подходы. Сохраняйте выполненные тренировки и добавляйте забытые. Следите за прогрессом тренировок и каждого упражнения по графикам и рекордам, обновляйте шаблоны и делитесь тренировками с кем угодно.
+TrainingLoop — дневник силовых тренировок для iPhone. Составляйте шаблоны тренировок или импровизируйте на ходу. В зале просто отмечайте подходы. Сохраняйте выполненные тренировки и добавляйте забытые. Планируйте занятия в календаре. Следите за прогрессом тренировок и каждого упражнения по графикам и рекордам, обновляйте шаблоны и делитесь тренировками с кем угодно.
 
 ШАБЛОНЫ
 • Расставляйте упражнения в нужном порядке.
@@ -59,9 +59,18 @@ TrainingLoop — дневник силовых тренировок для iPhon
 • Отдых и текущий подход на экране блокировки и в Dynamic Island.
 • Новый рекорд отмечается прямо у подхода.
 • Упражнения на две стороны отмечены «Л+П»: вес указывается на одну сторону, а если руки сделали по-разному, подход делится на левую и правую.
+• Таймер подхода для упражнений на время: ▶ у подхода запускает отсчёт, время записывается само.
+• Тип «Повторы и время» — например, отжимания за минуту: таймер отсчитывает время, потом вы вводите повторы.
+• Комментарий к упражнению: техника, самочувствие, настройка тренажёра.
+
+КАЛЕНДАРЬ
+• Ставьте занятия на нужные дни — по шаблону или без него, со временем или без.
+• Повтор по дням недели на срок до 12 недель.
+• Видно, что проведено, что пропущено и что перенесено на другой день.
+• Неделя с отметками — вверху вкладки «Тренировки», её можно убрать в Настройках.
 
 ИСТОРИЯ И ПРОГРЕСС
-• Личные рекорды: максимальный вес, лучший вес на 1, 3, 5, 8 и 10 повторов, повторы, время и тоннаж.
+• Личные рекорды: максимальный вес, лучший вес на 1, 3, 5, 8 и 10 повторов, повторы, время, повторы за заданное время и тоннаж.
 • График по каждому упражнению: лучший вес, тоннаж, повторы или время — за неделю, месяц, три месяца, год или всё время.
 • Сводка за неделю, месяц и год: тренировки, время, тоннаж, подходы по группам мышц и серия недель.
 • Забыли записать тренировку — добавьте её задним числом или исправьте прошлую: рекорды и графики пересчитаются.
@@ -73,13 +82,23 @@ TrainingLoop — дневник силовых тренировок для iPhon
 • Завели своё упражнение, а потом нашли такое же в каталоге? Объедините их: история, шаблоны и рекорды соберутся в одном.
 • Килограммы или фунты, светлая и тёмная тема.
 • Подсказки при первом запуске; показать их снова можно в Настройках.
-• Синхронизация через iCloud: шаблоны, упражнения, история и настройки на всех ваших iPhone.
+• Синхронизация через iCloud: шаблоны, упражнения, календарь, история и настройки на всех ваших iPhone.
 
 Бесплатно и без ограничений: все функции доступны сразу — без подписок, платных дополнений, рекламы и регистрации. Данные хранятся на вашем iPhone и в вашем iCloud.
 
 Вопросы и предложения: t.me/setnewloop
 
-**Что нового в 1.2** (поле «Что нового»):
+**Что нового в 1.3** (поле «Что нового»):
+
+• Календарь. Планируйте занятия по дням — по шаблону или свободные, с повтором по дням недели. Видно, что проведено, пропущено или перенесено. Неделя с отметками — вверху вкладки «Тренировки».
+• Таймер подхода. У упражнений на время ▶ у подхода запускает отсчёт, время записывается само.
+• Новый тип упражнения «Повторы и время» — например, отжимания за минуту: таймер отсчитывает время, потом вы вводите повторы. Рекорды и график — для каждого времени отдельно.
+• Комментарий к упражнению в тренировке.
+• Соседние суперсеты в списке больше не сливаются в один.
+
+Если на другом iPhone с той же учётной записью iCloud стоит прежняя версия, обновите и её: там упражнения «Повторы и время» показываются без времени.
+
+**Что нового в 1.2**:
 
 • Синхронизация iCloud. Шаблоны, упражнения, история тренировок и настройки теперь одинаковые на всех ваших устройствах с одной учётной записью iCloud. Ничего включать не нужно.
 
@@ -96,7 +115,7 @@ TrainingLoop — дневник силовых тренировок для iPhon
 
 **Promotional text:**
 
-Plan templates or improvise as you go. Add workouts you forgot to log, follow your progress and share your workouts. Free, no subscriptions, no ads.
+Plan sessions in a calendar, time your sets and follow your progress with charts and records. Free, no subscriptions, no ads.
 
 **Keywords:**
 
@@ -104,7 +123,7 @@ gym,tracker,lifting,weightlifting,bodybuilding,sets,reps,progress,records,planne
 
 **Description:**
 
-TrainingLoop is a strength training log for iPhone. Plan workout templates or improvise as you go. At the gym, simply tick off your sets. Save finished workouts and add the ones you forgot to log. Follow the progress of your workouts and of every exercise with charts and records, update your templates and share your workouts with anyone.
+TrainingLoop is a strength training log for iPhone. Plan workout templates or improvise as you go. At the gym, simply tick off your sets. Save finished workouts and add the ones you forgot to log. Plan sessions in a calendar. Follow the progress of your workouts and of every exercise with charts and records, update your templates and share your workouts with anyone.
 
 TEMPLATES
 • Arrange exercises in the order you want.
@@ -119,9 +138,18 @@ DURING THE WORKOUT
 • Rest and the current set on the Lock Screen and in the Dynamic Island.
 • A new record is marked right next to the set.
 • Exercises for both sides are marked L+R: enter the weight for one side, and if your sides differed, split the set into left and right.
+• A set timer for timed exercises: tap ▶ on a set to start the countdown, and the time is recorded for you.
+• Reps and Time exercises, such as push-ups in a minute: the timer counts down, then you enter your reps.
+• A comment on each exercise: technique, how it felt, machine settings.
+
+CALENDAR
+• Put sessions on the days you want — from a template or without one, with or without a time.
+• Repeat on chosen weekdays for up to 12 weeks.
+• See what was done, what was missed and what moved to another day.
+• The week with its dots sits at the top of the Workouts tab; hide it in Settings.
 
 HISTORY AND PROGRESS
-• Personal records: heaviest weight, best weight for 1, 3, 5, 8 and 10 reps, reps, time and volume.
+• Personal records: heaviest weight, best weight for 1, 3, 5, 8 and 10 reps, reps, time, reps in a set time and volume.
 • A chart for every exercise: best weight, volume, reps or time over a week, a month, three months, a year or all time.
 • Weekly, monthly and yearly summaries: workouts, time, volume, sets by muscle group and your week streak.
 • Forgot to log a workout? Add it afterwards or correct a past one — records and charts are recalculated.
@@ -133,11 +161,21 @@ EXERCISES AND SETTINGS
 • Made your own exercise and then found the same one in the catalog? Merge them: history, templates and records come together in one.
 • Kilograms or pounds, light and dark theme.
 • Tips on first use; bring them back any time in Settings.
-• iCloud sync: templates, exercises, history and settings on all your iPhones.
+• iCloud sync: templates, exercises, calendar, history and settings on all your iPhones.
 
 Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up. Your data stays on your iPhone and in your iCloud.
 
 Questions and suggestions: t.me/setnewloop
+
+**What's New in 1.3:**
+
+• Calendar. Plan sessions by day — from a template or free, repeating on chosen weekdays. See what was done, missed or moved. The week with its dots sits at the top of the Workouts tab.
+• Set timer. For timed exercises, tap ▶ on a set to start the countdown; the time is recorded for you.
+• New exercise type, Reps and Time — such as push-ups in a minute: the timer counts down, then you enter your reps. Records and charts are kept for each time separately.
+• A comment on each exercise in a workout.
+• Neighbouring supersets no longer look like one in the list.
+
+If another iPhone on the same iCloud account still has the previous version, update it too: there, Reps and Time exercises show without their time.
 
 **What's New in 1.2:**
 
@@ -152,7 +190,7 @@ Questions and suggestions: t.me/setnewloop
 
 English, в поле App Review Information → Notes:
 
-> TrainingLoop needs no account or sign-in. Data stays on the device and, if the user is signed in to iCloud, syncs through the user's private CloudKit database (templates, exercises, workout history, settings). Nothing is sent to the developer.
+> TrainingLoop needs no account or sign-in. Data stays on the device and, if the user is signed in to iCloud, syncs through the user's private CloudKit database (templates, exercises, calendar sessions, workout history, settings). Nothing is sent to the developer.
 >
 > How to test:
 > 1. On the Workouts tab, tap the play button next to "Full Body" (an example template). The workout screen opens with the planned sets.
@@ -160,6 +198,8 @@ English, в поле App Review Information → Notes:
 > 3. Lock the phone. The rest countdown appears on the Lock Screen (Live Activity) and in the Dynamic Island, with +10 and Skip. When the rest ends, the card shows the next set with a Done button that marks it from the Lock Screen.
 > 4. Tap Finish to see the summary and save the workout to History. Open Exercises → Barbell Back Squat to see its chart and records (they appear from the second workout with the exercise).
 > 5. To merge two exercises (for example, a custom one and the same one from the catalog), open Exercises, tap Select, tick two exercises and tap Merge.
+> 6. Calendar: open the Calendar tab, pick a day, tap Add Session and choose a template (optionally Repeat on weekdays). Start it from the day; once the workout is saved, the session shows as done.
+> 7. Set timer: in a free workout add Plank (a timed exercise) and tap the play button on its set. The countdown runs in the sea-blue panel and on the Lock Screen; Stop records the time and starts the rest.
 >
 > Background audio: the audio background mode plays the rest-end sounds and voice prompts while the screen is locked during a workout; without it the cues stop when the phone locks. The audio session is active only during a workout. Music from other apps keeps playing and is only lowered briefly around each cue.
 > If sounds and voice are off, or Silent Mode is not ignored, the end of rest is announced with a local notification instead; permission is asked the first time it is needed.
