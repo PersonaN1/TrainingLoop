@@ -488,6 +488,16 @@
         }
       }
     },
+    "Add" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить"
+          }
+        }
+      }
+    },
     "Add (%lld)" : {
       "localizations" : {
         "ru" : {
@@ -538,6 +548,16 @@
         }
       }
     },
+    "Add Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить занятие"
+          }
+        }
+      }
+    },
     "Add Set" : {
       "localizations" : {
         "ru" : {
@@ -574,6 +594,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приводящие"
+          }
+        }
+      }
+    },
+    "All sessions done, or a workout on a day without sessions." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все занятия проведены или была тренировка в день без занятий."
           }
         }
       }
@@ -724,6 +754,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Собственный вес"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь"
+          }
+        }
+      }
+    },
+    "Calendar here or not" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь здесь — по желанию"
+          }
+        }
+      }
+    },
+    "Calendar on Workouts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь в «Тренировках»"
           }
         }
       }
@@ -893,12 +953,32 @@
         }
       }
     },
+    "Close" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть"
+          }
+        }
+      }
+    },
     "Collapse" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Свернуть"
+          }
+        }
+      }
+    },
+    "Comment" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Комментарий"
           }
         }
       }
@@ -919,6 +999,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось сохранить тренировку"
+          }
+        }
+      }
+    },
+    "Count" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Засчитать"
+          }
+        }
+      }
+    },
+    "Count for a Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Засчитать за занятие"
+          }
+        }
+      }
+    },
+    "Count the workout for this session?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Засчитать тренировку за это занятие?"
           }
         }
       }
@@ -989,6 +1099,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить"
+          }
+        }
+      }
+    },
+    "Delete %lld sessions?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld session?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld sessions?"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld занятие?"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld занятия?"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld занятий?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld занятия?"
+                }
+              }
+            }
           }
         }
       }
@@ -1117,6 +1279,16 @@
         }
       }
     },
+    "Delete Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить занятие"
+          }
+        }
+      }
+    },
     "Delete Set" : {
       "localizations" : {
         "ru" : {
@@ -1127,12 +1299,32 @@
         }
       }
     },
+    "Delete This and Following" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить это и следующие такие же"
+          }
+        }
+      }
+    },
     "Delete this exercise?" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить это упражнение?"
+          }
+        }
+      }
+    },
+    "Delete this session?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить это занятие?"
           }
         }
       }
@@ -1217,6 +1409,16 @@
         }
       }
     },
+    "Don't Count" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не засчитывать"
+          }
+        }
+      }
+    },
     "Don't Save" : {
       "localizations" : {
         "ru" : {
@@ -1243,6 +1445,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        }
+      }
+    },
+    "done" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "проведено"
+          }
+        }
+      }
+    },
+    "done in part" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "частично"
+          }
+        }
+      }
+    },
+    "Done in part, or a session was moved." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проведено частично или занятие перенесено."
+          }
+        }
+      }
+    },
+    "Dots in the Calendar" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точки в календаре"
+          }
+        }
+      }
+    },
+    "Dots show how a day went" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точки показывают, как прошёл день"
           }
         }
       }
@@ -1407,6 +1659,16 @@
         }
       }
     },
+    "Exercises · ~%lld min" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Состав · ~%lld мин"
+          }
+        }
+      }
+    },
     "Exercises, sets, supersets and totals as plain text: for a coach, a chat or notes." : {
       "localizations" : {
         "ru" : {
@@ -1513,6 +1775,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "С"
+          }
+        }
+      }
+    },
+    "from %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "от %@"
           }
         }
       }
@@ -2115,6 +2387,16 @@
         }
       }
     },
+    "missed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "пропущено"
+          }
+        }
+      }
+    },
     "Month" : {
       "localizations" : {
         "ru" : {
@@ -2141,6 +2423,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ещё действия"
+          }
+        }
+      }
+    },
+    "Move to today?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенести на сегодня?"
+          }
+        }
+      }
+    },
+    "moved" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "перенесено"
+          }
+        }
+      }
+    },
+    "moved from %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "перенесено с %@"
+          }
+        }
+      }
+    },
+    "Moved session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенесённое занятие"
+          }
+        }
+      }
+    },
+    "moved → %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "перенесено → %@"
           }
         }
       }
@@ -2195,6 +2527,16 @@
         }
       }
     },
+    "New Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое занятие"
+          }
+        }
+      }
+    },
     "New Template" : {
       "localizations" : {
         "ru" : {
@@ -2211,6 +2553,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новая тренировка"
+          }
+        }
+      }
+    },
+    "Next Month" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий месяц"
+          }
+        }
+      }
+    },
+    "Next Week" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая неделя"
           }
         }
       }
@@ -2236,6 +2598,16 @@
       }
     },
     "No Exercises" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет упражнений"
+          }
+        }
+      }
+    },
+    "No exercises" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -2315,6 +2687,26 @@
         }
       }
     },
+    "No Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без шаблона"
+          }
+        }
+      }
+    },
+    "no template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без шаблона"
+          }
+        }
+      }
+    },
     "No Templates" : {
       "localizations" : {
         "ru" : {
@@ -2341,6 +2733,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "За этот период тренировок нет"
+          }
+        }
+      }
+    },
+    "No workouts this day." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этот день тренировок не было."
           }
         }
       }
@@ -2375,6 +2777,16 @@
         }
       }
     },
+    "Not Now" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не сейчас"
+          }
+        }
+      }
+    },
     "Note" : {
       "localizations" : {
         "ru" : {
@@ -2401,6 +2813,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ничего не потеряно: тренировка осталась открытой. Попробуйте ещё раз."
+          }
+        }
+      }
+    },
+    "Nothing planned." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не запланировано."
           }
         }
       }
@@ -2525,6 +2947,16 @@
         }
       }
     },
+    "planned" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "запланировано"
+          }
+        }
+      }
+    },
     "Plus 10 seconds" : {
       "localizations" : {
         "ru" : {
@@ -2541,6 +2973,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Фунты"
+          }
+        }
+      }
+    },
+    "Previous Month" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущий месяц"
+          }
+        }
+      }
+    },
+    "Previous Week" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущая неделя"
           }
         }
       }
@@ -2671,6 +3123,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Убрать из суперсета"
+          }
+        }
+      }
+    },
+    "Repeat" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторять"
           }
         }
       }
@@ -2921,6 +3383,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите два упражнения"
+          }
+        }
+      }
+    },
+    "Session limit reached" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достигнут предел занятий"
+          }
+        }
+      }
+    },
+    "Session “%@” is on %@. If you start it now, it will be moved to today." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятие «%1$@» стоит на %2$@ — если начать сейчас, оно будет перенесено на сегодня."
+          }
+        }
+      }
+    },
+    "Session: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятие: %@"
+          }
+        }
+      }
+    },
+    "Sessions ahead. Today keeps the ring until the day ends." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятия впереди. Сегодня кружок держится до конца дня."
           }
         }
       }
@@ -3232,6 +3734,16 @@
         }
       }
     },
+    "Start Time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начало"
+          }
+        }
+      }
+    },
     "Start with an example" : {
       "localizations" : {
         "ru" : {
@@ -3414,6 +3926,36 @@
         }
       }
     },
+    "Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон"
+          }
+        }
+      }
+    },
+    "Template deleted" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон удалён"
+          }
+        }
+      }
+    },
+    "template deleted" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "шаблон удалён"
+          }
+        }
+      }
+    },
     "Template limit reached" : {
       "localizations" : {
         "ru" : {
@@ -3451,12 +3993,32 @@
         }
       }
     },
+    "The day passed and no session was done." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "День прошёл, ни одно занятие не проведено."
+          }
+        }
+      }
+    },
     "The exercises or sets differ from “%@”. Changed weights and reps don't count." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Упражнения или подходы отличаются от «%@». Изменения веса и повторов не учитываются."
+          }
+        }
+      }
+    },
+    "The template was deleted. Start begins a free workout under this name; the session gets its template back when it returns." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон удалён. «Старт» начнёт свободную тренировку с этим названием; если шаблон вернётся, занятие снова привяжется к нему."
           }
         }
       }
@@ -3481,6 +4043,16 @@
         }
       }
     },
+    "The week at the top of the Workouts tab. The Calendar tab stays either way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделя вверху вкладки «Тренировки». Вкладка «Календарь» остаётся в любом случае."
+          }
+        }
+      }
+    },
     "Theme" : {
       "localizations" : {
         "ru" : {
@@ -3501,12 +4073,32 @@
         }
       }
     },
+    "There will be %lld sessions, until %@. Each can be changed on its own." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждое занятие правится отдельно. Всего: %1$lld, последнее — %2$@"
+          }
+        }
+      }
+    },
     "These exercises already form a superset." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эти упражнения уже составляют суперсет."
+          }
+        }
+      }
+    },
+    "This one and the next ones on %@ with the same template. Workouts in History stay." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это и следующие занятия (%@, тот же шаблон). Тренировки в Истории останутся."
           }
         }
       }
@@ -3577,6 +4169,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Трицепс"
+          }
+        }
+      }
+    },
+    "Turn the week on this tab on or off in Settings → Calendar on Workouts. The Calendar tab stays." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделю на этой вкладке можно включить или выключить: Настройки → Календарь в «Тренировках». Вкладка «Календарь» останется."
           }
         }
       }
@@ -3741,6 +4343,16 @@
         }
       }
     },
+    "Weeks" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недель"
+          }
+        }
+      }
+    },
     "Weight" : {
       "localizations" : {
         "ru" : {
@@ -3771,6 +4383,16 @@
         }
       }
     },
+    "What the Dots Mean" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что значат точки"
+          }
+        }
+      }
+    },
     "What to Record in a Set" : {
       "localizations" : {
         "ru" : {
@@ -3787,6 +4409,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "С отягощением"
+          }
+        }
+      }
+    },
+    "Without a template, Start begins a free workout under this name." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без шаблона «Старт» начнёт свободную тренировку с этим названием."
           }
         }
       }
@@ -3811,6 +4443,16 @@
         }
       }
     },
+    "Workout without a session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировка без занятия"
+          }
+        }
+      }
+    },
     "Workouts" : {
       "localizations" : {
         "ru" : {
@@ -3827,6 +4469,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренировки в Истории останутся."
+          }
+        }
+      }
+    },
+    "Workouts in History stay. The template is in %lld sessions — they will stay without a template." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Workouts in History stay. The template is in %lld session — it will stay without a template."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Workouts in History stay. The template is in %lld sessions — they will stay without a template."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Тренировки в Истории останутся. Шаблон есть в %lld занятии — оно останется без шаблона."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Тренировки в Истории останутся. Шаблон есть в %lld занятиях — они останутся без шаблона."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Тренировки в Истории останутся. Шаблон есть в %lld занятиях — они останутся без шаблона."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Тренировки в Истории останутся. Шаблон есть в %lld занятия — они останутся без шаблона."
+                }
+              }
+            }
           }
         }
       }
@@ -3891,6 +4585,16 @@
         }
       }
     },
+    "You can keep up to %lld sessions. Delete old ones to add new ones." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно хранить до %lld занятий. Удалите старые, чтобы добавить новые."
+          }
+        }
+      }
+    },
     "You can keep up to %lld templates. Delete old ones to add a new one." : {
       "localizations" : {
         "ru" : {
@@ -3921,6 +4625,16 @@
         }
       }
     },
+    "“%@” was done that day." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этот день была тренировка «%@»."
+          }
+        }
+      }
+    },
     "…%lld more" : {
       "localizations" : {
         "ru" : {
@@ -3947,6 +4661,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "−10"
+          }
+        }
+      }
+    },
+    "ⓘ explains the colors." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ⓘ объясняет цвета."
           }
         }
       }

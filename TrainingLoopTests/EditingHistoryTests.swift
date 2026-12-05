@@ -39,6 +39,33 @@ struct EditingHistoryTests {
         #expect(stats.workoutCount == 2)
     }
 
+    /// The record editor has no comments: an exercise keeps the one typed during the workout.
+    @Test func editingKeepsExerciseComment() async {
+        let workout = await store.addWorkout(on: 1, squat.id, weightKg: 60)
+        workout.orderedEntries.first?.note = "Knee fine"
+
+        await store.edit(workout, squat.id, weightKg: 65, sets: 2)
+
+        #expect(workout.orderedEntries.map(\.note) == ["Knee fine"])
+        #expect(workout.exported.exerciseNotes == ["Knee fine"])
+    }
+
+    /// The record editor sends one comment per exercise: it writes, changes and clears them (D7).
+    @Test func editorChangesExerciseComment() async {
+        let workout = await store.addWorkout(on: 1, squat.id, weightKg: 60)
+        let definition = workout.definition
+        store.context.saveRecord(workout, name: workout.name, note: workout.note, startedAt: workout.startedAt,
+                                 durationSeconds: workout.durationSeconds, contents: definition, original: definition,
+                                 exerciseNotes: ["  Knee fine \n"])
+        #expect(workout.orderedEntries.map(\.note) == ["Knee fine"])
+
+        store.context.saveRecord(workout, name: workout.name, note: workout.note, startedAt: workout.startedAt,
+                                 durationSeconds: workout.durationSeconds, contents: definition, original: definition,
+                                 exerciseNotes: [""])
+        #expect(workout.orderedEntries.map(\.note) == [""])
+        await RecordRecount.finish()
+    }
+
     @Test func editingLaterWorkoutGivesItRecords() async {
         await store.addWorkout(on: 1, squat.id, weightKg: 60)
         let second = await store.addWorkout(on: 3, squat.id, weightKg: 55)

@@ -21,13 +21,17 @@ struct TemplateEditorView: View {
     private let originalStart: Date
     private let originalDuration: Int
     private let originalNote: String
+    /// A record's exercise comments by the draft's exercise IDs (D7); empty for a template.
+    private let originalExerciseNotes: [UUID: String]
 
     @State private var name: String
     @State private var startedAt: Date
     @State private var durationSeconds: Int
     @State private var note: String
+    @State private var exerciseNotes: [UUID: String]
     @State private var editingDuration = false
-    @FocusState private var nameFocused: Bool
+    /// While any text is typed the bottom panel hides: over the keyboard it would cover the field.
+    @FocusState private var textFocused: TextFocus?
     @State private var draft: TemplateDefinition
     @State private var editMode = EditMode.inactive
     @State private var selection = Set<UUID>()
@@ -64,11 +68,21 @@ struct TemplateEditorView: View {
         _startedAt = State(initialValue: originalStart)
         _durationSeconds = State(initialValue: originalDuration)
         _note = State(initialValue: originalNote)
+        var notes: [UUID: String] = [:]
+        if let record {
+            // `definition` lists the exercises in the entries' order.
+            for (exercise, entry) in zip(definition.exercises, record.orderedEntries) where !entry.note.isEmpty {
+                notes[exercise.id] = entry.note
+            }
+        }
+        originalExerciseNotes = notes
+        _exerciseNotes = State(initialValue: notes)
     }
 
     private var hasChanges: Bool {
         name != originalName || draft != original || startedAt != originalStart
             || durationSeconds != originalDuration || note != originalNote
+            || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes
     }
 
     private var namePrompt: Text {
@@ -78,12 +92,13 @@ struct TemplateEditorView: View {
 
     var body: some View {
         NavigationStack {
-            List(selection: $selection) {
+            // Rows are picked only in Select mode: else a tap beside a comment picks the whole exercise.
+            List(selection: editMode.isEditing ? $selection : nil) {
                 Section {
                     // An empty name falls back to "New Workout" on save, as the prompt shows.
                     TextField("Name", text: $name, prompt: namePrompt)
                         .submitLabel(.done)
-                        .focused($nameFocused)
+                        .focused($textFocused, equals: .name)
                         .nameLimit($name)
                 }
                 if isRecord && !editMode.isEditing {
@@ -106,8 +121,8 @@ struct TemplateEditorView: View {
             }
             .environment(\.editMode, $editMode)
             .safeAreaInset(edge: .bottom) {
-                // Over the keyboard the panel would cover half the screen.
-                if !nameFocused { bottomPanel }
+                // Over the keyboard the panel would cover half the screen and the field typed in.
+                if textFocused == nil { bottomPanel }
             }
             .keyboardDismissButton()
             .navigationTitle("Workout")
@@ -168,6 +183,7 @@ struct TemplateEditorView: View {
             .tint(.primary)
             TextField("Note", text: $note, axis: .vertical)
                 .lineLimit(1...5)
+                .focused($textFocused, equals: .note)
                 .noteLimit($note)
         }
     }
@@ -256,6 +272,15 @@ struct TemplateEditorView: View {
             draft.updateExercise(item.id) { exercise in
                 exercise.sets.append(exercise.sets.last ?? .default(for: measure(of: exercise)))
             }
+        }
+        if isRecord {
+            // As under "Add Set" during a workout (D7).
+            TextField("Comment", text: Binding(get: { exerciseNotes[item.id] ?? "" },
+                                               set: { exerciseNotes[item.id] = $0.cappedNote }),
+                      axis: .vertical)
+                .font(.subheadline)
+                .lineLimit(1...6)
+                .focused($textFocused, equals: .comment(item.id))
         }
         if !inSuperset && !isRecord {
             restRow("Rest", seconds: item.restSeconds, editing: RestEditing(kind: .exercise(item.id)))
@@ -460,7 +485,8 @@ struct TemplateEditorView: View {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = trimmed.isEmpty ? (originalName.isEmpty ? String(localized: "Free Workout") : originalName) : trimmed
         context.saveRecord(record, name: finalName, note: note, startedAt: startedAt, durationSeconds: durationSeconds,
-                           contents: draft, original: original)
+                           contents: draft, original: original,
+                           exerciseNotes: draft.exercises.map { exerciseNotes[$0.id] ?? "" })
         dismiss()
     }
 }
@@ -535,6 +561,11 @@ private enum PickerTarget: Identifiable {
     var mode: ExercisePickerView.Mode {
         if case .replace = self { .replace } else { .add }
     }
+}
+
+private enum TextFocus: Hashable {
+    case name, note
+    case comment(UUID)
 }
 
 private struct SetEditing: Identifiable {

@@ -58,6 +58,7 @@ enum AppModel {
         RecordCounts.countOnce(container.mainContext)
         #if DEBUG
         SampleHistory.insertIfRequested(container.mainContext)
+        SampleSchedule.insertIfRequested(container.mainContext)
         #endif
         return container
     }()

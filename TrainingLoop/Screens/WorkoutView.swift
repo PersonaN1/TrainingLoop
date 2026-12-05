@@ -16,6 +16,8 @@ struct WorkoutView: View {
     @State private var confirmingFinish = false
     @State private var reordering = false
     @State private var restExpanded = false
+    /// The exercise whose comment is being typed: the rest panel steps aside so it doesn't cover it.
+    @FocusState private var commentFocused: UUID?
 
     private enum PickerTarget: Identifiable {
         case add
@@ -38,7 +40,7 @@ struct WorkoutView: View {
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { toolbar(workout) }
                     .safeAreaInset(edge: .bottom, spacing: 0) {
-                        if let rest = workouts.rest {
+                        if let rest = workouts.rest, commentFocused == nil {
                             RestPanel(rest: rest, next: nextText(workout)) { restExpanded = true }
                         }
                     }
@@ -259,6 +261,13 @@ struct WorkoutView: View {
             }
             Button("Add Set", systemImage: "plus") { workouts.change { $0.addSet(to: exercise.id) } }
                 .font(.subheadline)
+            TextField("Comment", text: Binding(get: { exercise.note },
+                                               set: { workouts.setNote($0, of: exercise.id) }),
+                      axis: .vertical)
+                .font(.subheadline)
+                // Grows up to six lines, then scrolls inside.
+                .lineLimit(1...6)
+                .focused($commentFocused, equals: exercise.id)
         }
     }
 

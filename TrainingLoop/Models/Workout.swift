@@ -15,6 +15,8 @@ final class Workout {
     var isActive: Bool = false
     /// The template it started from, for "Update template"; nil for a free workout.
     var templateID: UUID?
+    /// The calendar session it counts for (SPEC D26); nil when none. Set on start or by hand in History.
+    var sessionID: UUID?
     // Totals cached for the history list.
     var totalVolumeKg: Double = 0
     var totalSets: Int = 0
@@ -46,6 +48,8 @@ final class WorkoutEntry {
     /// Records this exercise set in the workout, as on its summary (DESIGN V9); kept by
     /// `refreshRecords`. An exercise done twice in a workout keeps its count on the first entry.
     var recordCount: Int = 0
+    /// The comment typed under the exercise's sets during the workout (SPEC D7); empty for none.
+    var note: String = ""
 
     @Relationship(deleteRule: .cascade, inverse: \WorkoutSet.entry)
     var sets: [WorkoutSet]? = []

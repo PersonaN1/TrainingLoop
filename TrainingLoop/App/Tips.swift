@@ -32,6 +32,19 @@ struct TemplateActionsTip: Tip {
     }
 }
 
+/// Workouts tab, after the intro: the week strip there can be turned off (SPEC D26).
+struct WeekToggleTip: Tip {
+    var id: String { TipsSetup.id("weekToggle") }
+    var title: Text { Text("Calendar here or not") }
+    var message: Text? {
+        Text("Turn the week on this tab on or off in Settings → Calendar on Workouts. The Calendar tab stays.")
+    }
+    var image: Image? { Image(systemName: "calendar") }
+    var rules: [Rule] {
+        #Rule(TemplateActionsTip.$introDone) { $0 }
+    }
+}
+
 /// On the template preview's Start button.
 struct StartTip: Tip {
     var id: String { TipsSetup.id("start") }

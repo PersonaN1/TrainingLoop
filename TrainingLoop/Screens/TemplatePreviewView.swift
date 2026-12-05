@@ -92,7 +92,7 @@ struct TemplatePreviewView: View {
                         dismiss()
                     }
                 } message: {
-                    Text("Workouts in History stay.")
+                    context.templateDeleteMessage(template)
                 }
             }
         }
@@ -104,6 +104,7 @@ struct TemplatePreviewView: View {
             if pendingDelete {
                 pendingDelete = false
                 ExampleDeletions.noteDeleted(template)
+                context.keepSessionNames(of: template)
                 context.delete(template)
                 context.saveOrReport()
             }

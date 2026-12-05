@@ -55,6 +55,9 @@ extension Workout {
     /// Replaces the exercises and sets with edited ones (D16) and updates the totals.
     /// Records are counted afresh by `refreshRecords` once saved.
     func setContents(_ definition: TemplateDefinition, context: ModelContext) {
+        // The editor knows nothing of exercise comments: each goes back to the same exercise, in order.
+        var notes: [UUID: [String]] = [:]
+        for entry in orderedEntries { notes[entry.exerciseID, default: []].append(entry.note) }
         for entry in entries ?? [] { context.delete(entry) }
         entries = []
         let completedAt = endedAt ?? startedAt
@@ -66,6 +69,10 @@ extension Workout {
                 entry.supersetGroup = superset == nil ? nil : group
                 entry.restWithinSeconds = superset?.restWithinSeconds
                 entry.restAfterSeconds = superset?.restAfterSeconds
+                if var queue = notes[exercise.exerciseID], !queue.isEmpty {
+                    entry.note = queue.removeFirst()
+                    notes[exercise.exerciseID] = queue
+                }
                 entries?.append(entry)
                 for (index, set) in exercise.sets.enumerated() {
                     let row = WorkoutSet(order: index, set, exerciseID: exercise.exerciseID, workoutStartedAt: startedAt)
@@ -207,7 +214,8 @@ extension ModelContext {
     /// written anew when they changed or the start moved (they repeat it); records and "last done" follow.
     @MainActor @discardableResult
     func saveRecord(_ record: Workout?, name: String, note: String, startedAt: Date, durationSeconds: Int,
-                    contents: TemplateDefinition, original: TemplateDefinition) -> Workout {
+                    contents: TemplateDefinition, original: TemplateDefinition,
+                    exerciseNotes: [String]? = nil) -> Workout {
         let workout: Workout
         if let record {
             workout = record
@@ -225,6 +233,13 @@ extension ModelContext {
         workout.lastActivityAt = workout.endedAt ?? start
         if record == nil || contents != original || moved {
             workout.setContents(contents, context: self)
+        }
+        // One per exercise of `contents`, in its order: the entries' order too.
+        if let exerciseNotes {
+            for (entry, note) in zip(workout.orderedEntries, exerciseNotes) {
+                let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
+                if entry.note != trimmed { entry.note = trimmed }
+            }
         }
         saveOrReport()
         if let templateID = workout.templateID { refreshLastPerformed(of: [templateID]) }

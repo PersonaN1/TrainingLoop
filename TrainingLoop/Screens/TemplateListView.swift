@@ -7,6 +7,7 @@ import TrainingLoopCore
 struct TemplateListView: View {
     @Environment(\.modelContext) private var context
     @Environment(WorkoutController.self) private var workouts
+    @Environment(AppSettings.self) private var settings
     /// Two devices can give templates the same index; the older one goes first (TECH T13).
     @Query(sort: [SortDescriptor(\Template.sortIndex), SortDescriptor(\Template.createdAt)])
     private var templates: [Template]
@@ -20,6 +21,7 @@ struct TemplateListView: View {
     @State private var limitReached = false
     private let introTip = TemplatesIntroTip()
     private let actionsTip = TemplateActionsTip()
+    private let weekTip = WeekToggleTip()
     /// How far "Start Free Workout" sits below the title (DESIGN V5).
     private static let freeWorkoutShift: CGFloat = 10
 
@@ -29,6 +31,9 @@ struct TemplateListView: View {
         NavigationStack {
             List(selection: $selection) {
                 if !editMode.isEditing {
+                    if settings.showWeekOnWorkouts {
+                        WeekPlanSection()
+                    }
                     Section {
                         Button("Start Free Workout", systemImage: "play.fill") { workouts.startFree() }
                             .fontWeight(.semibold)
@@ -39,6 +44,7 @@ struct TemplateListView: View {
                         Section {
                             TipView(introTip).tipRow()
                             TipView(actionsTip).tipRow()
+                            TipView(weekTip).tipRow()
                         }
                     }
                 }
@@ -74,14 +80,11 @@ struct TemplateListView: View {
                     ) {
                         Button("Delete", role: .destructive) { context.delete(ids: [template.persistentModelID]) }
                     } message: {
-                        Text("Workouts in History stay.")
+                        context.templateDeleteMessage(template)
                     }
                 }
                 .onMove(perform: move)
-            }
-            .listRowSpacing(12)
-            .contentMargins(.top, editMode.isEditing ? 0 : Self.freeWorkoutShift, for: .scrollContent)
-            .overlay {
+                // In the list, not over it: the week and Free Workout sit above.
                 if templates.isEmpty {
                     ContentUnavailableView {
                         Label("No Templates", systemImage: "list.bullet.rectangle")
@@ -90,8 +93,11 @@ struct TemplateListView: View {
                     } actions: {
                         Button("New Template") { add() }
                     }
+                    .listRowBackground(Color.clear)
                 }
             }
+            .listRowSpacing(12)
+            .contentMargins(.top, editMode.isEditing ? 0 : Self.freeWorkoutShift, for: .scrollContent)
             .navigationTitle("Workouts")
             .navigationDestination(for: Template.self) { TemplatePreviewView(template: $0) }
             .toolbar {

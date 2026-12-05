@@ -15,8 +15,37 @@ enum Deduplication {
     static func run(_ context: ModelContext) {
         mergeExercises(context)
         mergeExampleTemplates(context)
+        mergeSessions(context)
         renameClashingCustoms(context)
         if context.hasChanges { context.saveOrReport() }
+    }
+
+    // MARK: Sessions
+
+    /// One coach plan accepted on two devices: rows with one `id` (SPEC D26). The oldest row stays and
+    /// takes the fields of the latest edit; workouts refer to the session by `id`, so nothing else moves.
+    @MainActor
+    private static func mergeSessions(_ context: ModelContext) {
+        let sessions: [Session]
+        do {
+            sessions = try context.fetch(FetchDescriptor<Session>())
+        } catch {
+            Persistence.report("Fetching sessions for merging failed", error)
+            return
+        }
+        for copies in Dictionary(grouping: sessions, by: \.id).values where copies.count > 1 {
+            let kept = copies.min { ($0.createdAt, $0.dayKey) < ($1.createdAt, $1.dayKey) }!
+            let latest = copies.max { ($0.updatedAt, $0.dayKey) < ($1.updatedAt, $1.dayKey) }!
+            if latest !== kept {
+                kept.dayKey = latest.dayKey
+                kept.minuteOfDay = latest.minuteOfDay
+                kept.name = latest.name
+                kept.templateID = latest.templateID
+                kept.coachName = latest.coachName
+                kept.updatedAt = latest.updatedAt
+            }
+            for copy in copies where copy !== kept { context.delete(copy) }
+        }
     }
 
     // MARK: Exercises

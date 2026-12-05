@@ -74,6 +74,20 @@ struct SavingWorkoutTests {
         #expect(record.recordCount == 0)
     }
 
+    /// An exercise's comment is kept to its limit and saved trimmed with the record (D7).
+    @Test func exerciseCommentIsCappedAndSaved() throws {
+        let squat = store.exercise()
+        controller.start(template(squat.id, weightKg: 60), context: store.context)
+        let exerciseID = try #require(controller.workout).items[0].exercises[0].id
+        controller.setNote(" " + String(repeating: "a", count: Limits.maxNoteLength + 50), of: exerciseID)
+        #expect(try #require(controller.workout).items[0].exercises[0].note.count == Limits.maxNoteLength)
+
+        try tickAndSave(1)
+
+        let record = try #require(try store.context.fetch(FetchDescriptor<Workout>()).first)
+        #expect(record.orderedEntries.first?.note == String(repeating: "a", count: Limits.maxNoteLength - 1))
+    }
+
     @Test func heavierWorkoutCountsRecords() async throws {
         let squat = store.exercise()
         controller.start(template(squat.id, weightKg: 60), context: store.context)

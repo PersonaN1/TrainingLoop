@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 import TrainingLoopCore
 
 /// Groups: Workout / Sound and Haptics / Display / Exercises / About (SPEC D20, DESIGN V12).
@@ -51,7 +52,7 @@ struct SettingsView: View {
                     Text("Signals don't play during a call. With sounds off or Silent Mode followed, the end of rest comes as a notification.")
                 }
 
-                Section("Display") {
+                Section {
                     Toggle("Show on Lock Screen", isOn: $settings.showOnLockScreen)
                     Toggle("Keep Screen On", isOn: $settings.keepScreenOn)
                     Picker("Theme", selection: $settings.theme) {
@@ -59,6 +60,14 @@ struct SettingsView: View {
                             Text(theme.title).tag(theme)
                         }
                     }
+                    Toggle("Calendar on Workouts", isOn: $settings.showWeekOnWorkouts)
+                        .onChange(of: settings.showWeekOnWorkouts) {
+                            WeekToggleTip().invalidate(reason: .actionPerformed)
+                        }
+                } header: {
+                    Text("Display")
+                } footer: {
+                    Text("The week at the top of the Workouts tab. The Calendar tab stays either way.")
                 }
 
                 Section("Exercises") {

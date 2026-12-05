@@ -22,13 +22,17 @@ public struct TextExport {
         public var durationSeconds: Int
         public var note: String
         public var definition: TemplateDefinition
+        /// Comments of the exercises in `definition.exercises` order; empty for none.
+        public var exerciseNotes: [String]
 
-        public init(name: String, startedAt: Date, durationSeconds: Int, note: String, definition: TemplateDefinition) {
+        public init(name: String, startedAt: Date, durationSeconds: Int, note: String, definition: TemplateDefinition,
+                    exerciseNotes: [String] = []) {
             self.name = name
             self.startedAt = startedAt
             self.durationSeconds = durationSeconds
             self.note = note
             self.definition = definition
+            self.exerciseNotes = exerciseNotes
         }
     }
 
@@ -104,12 +108,20 @@ public struct TextExport {
                                                                  locale: locale, calendar: calendar,
                                                                  timeZone: calendar.timeZone)),
                     duration(workout.durationSeconds)]
+        var index = 0
+        /// The exercise's line, then its comment, if any, on the next line.
+        func line(_ exercise: TemplateExercise) -> String {
+            defer { index += 1 }
+            let note = index < workout.exerciseNotes.count
+                ? workout.exerciseNotes[index].trimmingCharacters(in: .whitespacesAndNewlines) : ""
+            return exerciseLine(exercise, planned: false) + (note.isEmpty ? "" : "\n  " + note)
+        }
         let blocks = definition.items.map { item -> String in
             switch item {
             case .exercise(let exercise):
-                return exerciseLine(exercise, planned: false)
+                return line(exercise)
             case .superset(let superset):
-                return ([localized("Superset")] + superset.exercises.map { "– " + exerciseLine($0, planned: false) })
+                return ([localized("Superset")] + superset.exercises.map { "– " + line($0) })
                     .joined(separator: "\n")
             }
         }

@@ -325,6 +325,65 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
 .icobox.d figure { color: #AAB7C2; }
 .icobox svg { display: block; }
 
+/* Календарь V16 (1.3) */
+.phone.light { --amber: #C98000; --miss: #C9544B; }
+.phone.dark { --amber: #FFB340; --miss: #EC786F; }
+.dt { width: 6px; height: 6px; border-radius: 3px; display: block; margin: 3px auto 0; }
+.dt.ok { background: var(--green-text); }
+.dt.am { background: var(--amber); }
+.dt.mi { background: var(--miss); }
+.dt.pl { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dt.no { visibility: hidden; }
+.wks { padding: 10px 8px 12px; }
+.wkh { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 8px; font-size: 15px; }
+.wkh b { font-weight: 600; }
+.wkh span { color: var(--accent); font-size: 20px; letter-spacing: 10px; }
+.wkg, .mcal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-variant-numeric: tabular-nums; }
+.wkg small, .mcal small { font-size: 12px; color: var(--p-sec); display: block; margin-bottom: 4px; }
+.dn { width: 34px; height: 34px; border-radius: 17px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.dn.td { color: var(--accent); font-weight: 700; }
+.dn.sel { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.dn.oth { color: var(--p-ter); }
+.mcal > div { padding: 3px 0 5px; }
+.mhd { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; }
+.mhd b { font-size: 20px; font-weight: 700; }
+.mhd span.ch { color: var(--accent); font-size: 22px; letter-spacing: 14px; }
+.sti { width: 26px; height: 26px; border-radius: 13px; flex: none; display: flex; align-items: center; justify-content: center; }
+.sti svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.sti.pl { box-shadow: inset 0 0 0 2px var(--accent); }
+.sti.ok { background: var(--green-text); }
+.sti.am { background: var(--amber); }
+.sti.mi { background: var(--miss); }
+.sti.wo { background: var(--p-fill); }
+.sti.wo svg { stroke: var(--p-sec); stroke-width: 2.2; }
+.sfrom { color: var(--p-sec); }
+.st-am { color: var(--amber); }
+.st-mi { color: var(--miss); }
+.st-ok { color: var(--green-text); }
+.wd { display: flex; gap: 6px; padding: 12px 16px; }
+.wd span { flex: 1; height: 34px; border-radius: 17px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.wd span.on { background: var(--accent-fill); color: #fff; }
+.stepper { display: inline-flex; border-radius: 9px; background: var(--p-fill); height: 32px; align-items: center; font-size: 20px; color: var(--p-fg); }
+.stepper span { padding: 0 14px; }
+.stepper span + span { border-left: .5px solid var(--p-sep); }
+.alert { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 290px; border-radius: 26px; background: var(--p-glass); backdrop-filter: blur(24px); z-index: 26; text-align: center; overflow: hidden; box-shadow: 0 18px 48px rgba(0,0,0,.3); }
+.phone.light .alert { background: rgba(255,255,255,.94); }
+.phone.dark .alert { background: rgba(44,44,46,.96); }
+.alert .tx { padding: 20px 18px 16px; }
+.alert .tx b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.alert .tx p { margin: 0; font-size: 14px; line-height: 1.35; }
+.alert .bt { display: flex; gap: 8px; padding: 0 14px 14px; }
+.alert .bt span { flex: 1; height: 44px; border-radius: 22px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--accent); }
+.alert .bt span.m { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.lg .r { align-items: flex-start; }
+.lg .dt { width: 12px; height: 12px; border-radius: 6px; margin: 5px 4px 0; flex: none; }
+.lg .dt.pl { box-shadow: inset 0 0 0 2px var(--accent); }
+.tip { margin: 0 16px 22px; background: var(--p-card); border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; font-size: 15px; }
+.tip svg { width: 24px; height: 24px; flex: none; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tip b { display: block; font-weight: 600; margin-bottom: 2px; }
+.tip p { margin: 0; color: var(--p-sec); }
+.tip .x { color: var(--p-ter); font-size: 18px; line-height: 1; }
+
 @media (max-width: 520px) {
   .wrap { padding-inline: 16px; }
   header.top h1 { font-size: 28px; }
@@ -337,7 +396,7 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
   <header class="top">
     <div>
       <h1><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#0E7C9E"/><rect x="164" y="184" width="594" height="123" fill="#FF6B52"/><rect x="338" y="184" width="123" height="656" fill="#FF6B52"/><rect x="563" y="389" width="123" height="451" fill="#FFFFFF"/><rect x="563" y="717" width="297" height="123" fill="#FFFFFF"/></svg>Макеты TrainingLoop</h1>
-      <p>Экраны первой версии по решениям V1–V12 из docs/DESIGN.md. Каждый экран показан в светлой и тёмной теме; длинные экраны прокручиваются внутри телефона.</p>
+      <p>Экраны первой версии по решениям V1–V12 из docs/DESIGN.md, Календарь 1.3 — по V16. Каждый экран показан в светлой и тёмной теме; длинные экраны прокручиваются внутри телефона.</p>
     </div>
     <div class="seg-page" role="group" aria-label="Тема телефонов">
       <button type="button" id="th-both" data-show="both" aria-pressed="true">Обе темы</button>
@@ -346,7 +405,7 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
     </div>
   </header>
   <nav class="toc" aria-label="Разделы">
-    <a href="#templates">Тренировки</a><a href="#workout">Идущая тренировка</a><a href="#history">История</a><a href="#exercises">Упражнения</a><a href="#settings">Настройки</a><a href="#lock">Экран блокировки</a><a href="#icon">Иконка</a>
+    <a href="#templates">Тренировки</a><a href="#workout">Идущая тренировка</a><a href="#history">История</a><a href="#exercises">Упражнения</a><a href="#settings">Настройки</a><a href="#calendar">Календарь (1.3)</a><a href="#lock">Экран блокировки</a><a href="#icon">Иконка</a>
   </nav>
 
   <section class="area" id="templates">
@@ -395,6 +454,21 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
     <h2>Настройки</h2>
     <div class="row-shots">
       <div class="shot" data-t="s-settings"><div class="phones"></div><div class="cap"><b>V12 · D20</b><span class="t">Настройки</span><p>Тренировка · Звук и вибрация · Экран · Упражнения · О приложении.</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="calendar">
+    <h2>Календарь (1.3)</h2>
+    <p class="lead">Расписание Занятий по SPEC D26 и DESIGN V16. Сегодня в примерах — четверг, 10 декабря; тренер Анна прислала Занятия на пн / ср / пт. Пятую вкладку «Календарь» видно в таб-баре.</p>
+    <div class="row-shots">
+      <div class="shot" data-t="c-week"><div class="phones"></div><div class="cap"><b>V16 · D26</b><span class="t">Тренировки: неделя и Занятия дня</span><p>Полоса недели с точками, под ней Занятия выбранного дня с ▶. Нет Занятий — сразу Шаблоны, как раньше.</p></div></div>
+      <div class="shot" data-t="c-month"><div class="phones"></div><div class="cap"><b>V16</b><span class="t">Календарь: месяц и сегодня</span><p>Сетка месяца, одна точка на день, под ней Занятия выбранного дня. «+» добавляет Занятие на выбранный день.</p></div></div>
+      <div class="shot" data-t="c-month-past"><div class="phones"></div><div class="cap"><b>V16 · D26</b><span class="t">Прошедшие дни: статусы</span><p>Перенесено (янтарь, «→ сб, 5 дек»), проведено, пропущено — его можно начать, Тренировка без Занятия. В приложении виден один выбранный день; здесь три для примера.</p></div></div>
+      <div class="shot" data-t="c-legend"><div class="phones"></div><div class="cap"><b>V16 · D25</b><span class="t">Легенда точек</span><p>Подсказка TipKit при первом открытии и лист по ⓘ у названия месяца.</p></div></div>
+      <div class="shot" data-t="c-session"><div class="phones"></div><div class="cap"><b>V16 · D26</b><span class="t">Занятие</span><p>Дата, время и Шаблон правятся прямо здесь, состав Шаблона только для чтения, «Старт» внизу. Перенос — сменить дату.</p></div></div>
+      <div class="shot" data-t="c-new"><div class="phones"></div><div class="cap"><b>V16 · D26</b><span class="t">Новое Занятие</span><p>Шаблон или «Без Шаблона» с названием, дата, время по тумблеру, повтор по дням недели на 1–12 недель без серий.</p></div></div>
+      <div class="shot" data-t="c-move"><div class="phones"></div><div class="cap"><b>V16 · D26</b><span class="t">Старт не в свой день</span><p>Будущее или пропущенное Занятие начинается после подтверждения переноса.</p></div></div>
+      <div class="shot" data-t="c-record"><div class="phones"></div><div class="cap"><b>V16 · D26 · D16</b><span class="t">Запись Истории с Занятием</span><p>Строка «Занятие» со статусом; тап — день в Календаре; в ✎ — засчитать другое или не засчитывать.</p></div></div>
     </div>
   </section>
 
@@ -918,6 +992,216 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
   </div>
 </template>
 
+<template id="c-week">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Тренировки</div>
+    <div class="grp wks">
+      <div class="wkh"><b>Декабрь</b><span>‹ ›</span></div>
+      <div class="wkg">
+        <div><small>Пн</small><div class="dn">7</div><i class="dt am"></i></div>
+        <div><small>Вт</small><div class="dn">8</div><i class="dt ok"></i></div>
+        <div><small>Ср</small><div class="dn">9</div><i class="dt mi"></i></div>
+        <div><small>Чт</small><div class="dn sel">10</div><i class="dt pl"></i></div>
+        <div><small>Пт</small><div class="dn">11</div><i class="dt pl"></i></div>
+        <div><small>Сб</small><div class="dn">12</div><i class="dt no"></i></div>
+        <div><small>Вс</small><div class="dn">13</div><i class="dt no"></i></div>
+      </div>
+    </div>
+    <div class="sh">Сегодня, четверг</div>
+    <div class="grp">
+      <div class="r"><span class="sti pl"></span><div class="grow">Ноги<div class="s2">от Анна · 18:00</div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+      <div class="r"><span class="sti pl"></span><div class="grow">Растяжка<div class="s2">без Шаблона</div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+    </div>
+    <div class="grp"><div class="r ac"><div class="grow">Начать свободную тренировку</div></div></div>
+    <div class="sh">Шаблоны</div>
+    <div class="cards">
+      <div class="tc">
+        <div class="hd"><b>Ноги</b><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+        <div class="ex"><span>Присед со штангой</span><span>4×8</span></div>
+        <div class="ex"><span>Жим ногами</span><span>3×12</span></div>
+        <div class="ex"><span>Румынская тяга</span><span>3×10</span></div>
+        <div class="ex"><span>Подъём на носки</span><span>4×15</span></div>
+        <div class="ft">~50 мин · 3 дня назад</div>
+      </div>
+      <div class="tc">
+        <div class="hd"><b>Грудь + плечи</b><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+        <div class="ex"><span>Жим штанги лёжа</span><span>4×6–8</span></div>
+        <div class="ex"><span>Жим гантелей сидя</span><span>3×10</span></div>
+        <div class="ft">~45 мин · 5 дней назад</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar" data-tabs="5" data-on="0"></div>
+</template>
+
+<template id="c-month">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn">Сегодня</span></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Календарь</div>
+    <div class="grp">
+      <div class="mhd"><b>Декабрь 2026 <i class="info">i</i></b><span class="ch">‹ ›</span></div>
+      <div class="mcal" data-sel="10" style="padding:0 6px 8px"></div>
+    </div>
+    <div class="sh">Чт, 10 декабря · сегодня</div>
+    <div class="grp">
+      <div class="r"><span class="sti pl"></span><div class="grow">Ноги<div class="s2">от Анна · 18:00</div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+      <div class="r"><span class="sti pl"></span><div class="grow">Растяжка<div class="s2">без Шаблона</div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+    </div>
+  </div>
+  <div class="tabbar" data-tabs="5" data-on="1"></div>
+</template>
+
+<template id="c-month-past">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn">Сегодня</span></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Календарь</div>
+    <div class="grp">
+      <div class="mhd"><b>Декабрь 2026 <i class="info">i</i></b><span class="ch">‹ ›</span></div>
+      <div class="mcal" data-sel="4" style="padding:0 6px 8px"></div>
+    </div>
+    <div class="sh">Пт, 4 декабря</div>
+    <div class="grp">
+      <div class="r"><span class="sti am"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="grow">Грудь + плечи<div class="s2">от Анна · <span class="st-am">перенесено → сб, 5 дек</span></div></div><span class="chev">›</span></div>
+    </div>
+    <div class="sh">Пн, 7 декабря — если выбрать</div>
+    <div class="grp">
+      <div class="r"><span class="sti ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="grow">Ноги<div class="s2">от Анна · <span class="st-ok">проведено</span> · 52 мин</div></div><span class="chev">›</span></div>
+      <div class="r"><span class="sti mi"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span><div class="grow">Кардио<div class="s2">без Шаблона · <span class="st-mi">пропущено</span></div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+    </div>
+    <div class="sh">Вт, 8 декабря — если выбрать</div>
+    <div class="grp">
+      <div class="r"><span class="sti wo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="grow">Дома без железа<div class="s2">Тренировка без Занятия · 24 мин</div></div><span class="chev">›</span></div>
+    </div>
+  </div>
+  <div class="tabbar" data-tabs="5" data-on="1"></div>
+</template>
+
+<template id="c-legend">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn">Сегодня</span></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Календарь</div>
+    <div class="tip"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><div class="grow"><b>Точки показывают, как прошёл день</b><p>Нажмите ⓘ — там объяснены цвета.</p></div><span class="x">✕</span></div>
+    <div class="grp">
+      <div class="mhd"><b>Декабрь 2026 <i class="info">i</i></b><span class="ch">‹ ›</span></div>
+      <div class="mcal" data-sel="10" style="padding:0 6px 8px"></div>
+    </div>
+  </div>
+  <div class="sheet-dim" style="z-index:21"></div>
+  <div class="sheet" style="top:400px;z-index:22">
+    <div class="grab"></div>
+    <div class="nav"><div class="l" style="color:var(--p-fg);font-size:20px;font-weight:700">Точки в календаре</div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div></div>
+    <div class="grp lg" style="margin-top:8px">
+      <div class="r"><i class="dt ok"></i><div class="grow">Всё по плану<div class="s2">Все Занятия проведены или была тренировка</div></div></div>
+      <div class="r"><i class="dt am"></i><div class="grow">Частично<div class="s2">Проведено не всё или Занятие перенесено</div></div></div>
+      <div class="r"><i class="dt mi"></i><div class="grow">Пропущено<div class="s2">День прошёл без тренировки</div></div></div>
+      <div class="r"><i class="dt pl"></i><div class="grow">Запланировано<div class="s2">Занятие сегодня или впереди</div></div></div>
+    </div>
+  </div>
+  <div class="tabbar" data-tabs="5" data-on="1" style="z-index:20"></div>
+</template>
+
+<template id="c-session">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"></div></div>
+    <div class="lt">Ноги</div>
+    <div class="sub">от Анна · запланировано</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Дата</div><span class="v" style="color:var(--accent)">чт, 10 дек</span></div>
+      <div class="r"><div class="grow">Время</div><span class="v num" style="color:var(--accent)">18:00</span></div>
+      <div class="r"><div class="grow">Шаблон</div><span class="v">Ноги</span><span class="chev">›</span></div>
+    </div>
+    <div class="sh">Состав · ~50 мин</div>
+    <div class="grp">
+      <div class="r"><div class="grow"><div class="exh">Присед со штангой</div><div class="s2 num">4 подхода · 8 повт · 80 кг</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Жим ногами</div><div class="s2 num">3 подхода · 12 повт · 140 кг</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Румынская тяга</div><div class="s2 num">3 подхода · 10 повт · 70 кг</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Подъём на носки</div><div class="s2 num">4 подхода · 15 повт</div></div></div>
+    </div>
+    <div class="grp">
+      <div class="r red">Удалить Занятие</div>
+      <div class="r red">Удалить это и следующие такие же</div>
+    </div>
+  </div>
+  <div class="pin"><div class="bigbtn"><svg viewBox="0 0 10 12" width="13" height="13" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg>Старт</div></div>
+</template>
+
+<template id="c-new">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="lt" style="padding-top:50px">Календарь</div>
+  </div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div><div class="ttl">Новое Занятие</div><div class="r"><span class="glassbtn fill" aria-label="Добавить"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div></div>
+    <div class="grp" style="margin-top:10px">
+      <div class="r"><div class="grow">Шаблон</div><span class="v">Ноги</span><span class="chev">›</span></div>
+    </div>
+    <div class="sf">«Без Шаблона» — Занятие с названием, его начинают свободной тренировкой.</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Дата</div><span class="v" style="color:var(--accent)">пн, 14 дек</span></div>
+      <div class="r"><div class="grow">Время</div><span class="tog on"></span></div>
+      <div class="r"><div class="grow"></div><span class="v num" style="color:var(--accent)">18:00</span></div>
+    </div>
+    <div class="sh">Повторять</div>
+    <div class="grp">
+      <div class="wd"><span class="on">Пн</span><span>Вт</span><span>Ср</span><span class="on">Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="r"><div class="grow">Недель</div><span class="num" style="margin-right:6px">4</span><span class="stepper"><span>−</span><span>+</span></span></div>
+    </div>
+    <div class="sf">Будет 8 Занятий, по 7 января. Каждое правится отдельно.</div>
+  </div>
+</template>
+
+<template id="c-move">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn">Сегодня</span></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Календарь</div>
+    <div class="grp">
+      <div class="mhd"><b>Декабрь 2026 <i class="info">i</i></b><span class="ch">‹ ›</span></div>
+      <div class="mcal" data-sel="11" style="padding:0 6px 8px"></div>
+    </div>
+    <div class="sh">Пт, 11 декабря</div>
+    <div class="grp">
+      <div class="r"><span class="sti pl"></span><div class="grow">Грудь + плечи<div class="s2">от Анна</div></div><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>
+    </div>
+  </div>
+  <div class="sheet-dim" style="z-index:25"></div>
+  <div class="alert"><div class="tx"><b>Перенести на сегодня?</b><p>Занятие «Грудь + плечи» стоит на пт, 11 дек. Если начать сейчас, оно будет перенесено на сегодня.</p></div><div class="bt"><span>Отмена</span><span class="m">Начать</span></div></div>
+  <div class="tabbar" data-tabs="5" data-on="1"></div>
+</template>
+
+<template id="c-record">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"><span class="glassbtn pill2"><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span></span></div></div>
+    <div class="lt">Грудь + плечи</div>
+    <div class="sub num">Суббота, 5 декабря · 11:20 · 48 мин</div>
+    <div class="tiles">
+      <div class="tile"><small>Тоннаж</small><b>3 900 кг</b></div>
+      <div class="tile"><small>Подходы</small><b>16</b></div>
+      <div class="tile"><small>Упражн.</small><b>4</b></div>
+    </div>
+    <div class="grp">
+      <div class="r"><div class="grow">Занятие<div class="s2">от Анна · <span class="st-am">перенесено с пт, 4 дек</span></div></div><span class="chev">›</span></div>
+    </div>
+    <div class="sf">Тап — день в Календаре. В ✎ можно засчитать другое Занятие или не засчитывать.</div>
+    <div class="grp">
+      <div class="r"><div class="grow"><div class="exh">Жим штанги лёжа</div><div class="s2 num">80 × 8 · 80 × 7 · 80 × 6 · 75 × 8</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Жим гантелей сидя</div><div class="s2 num">24 × 10 · 24 × 10 · 24 × 9</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Махи гантелями в стороны</div><div class="s2 num">10 × 15 · 10 × 15 · 10 × 12</div></div></div>
+      <div class="r"><div class="grow"><div class="exh">Отжимания на брусьях</div><div class="s2 num">12 · 10 · 10 · 9 · 8 · 8</div></div></div>
+    </div>
+  </div>
+  <div class="tabbar" data-tabs="5" data-on="2"></div>
+</template>
+
 <script>
 (function () {
   var sbHTML = '<span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24.5" y="4" width="1.5" height="4" rx=".7" opacity=".4"/></svg></span>';
@@ -927,9 +1211,22 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
     ['Упражнения', '<path d="M3 12h18"/><rect x="5" y="7.5" width="3" height="9" rx="1"/><rect x="16" y="7.5" width="3" height="9" rx="1"/><path d="M3 10v4M21 10v4"/>'],
     ['Настройки', '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="3.2 2.7" stroke-width="3.2"/>']
   ];
-  function tabbar(on) {
-    return tabs.map(function (t, i) {
+  var calTab = ['Календарь', '<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'];
+  function tabbar(on, n) {
+    var list = n === 5 ? [tabs[0], calTab].concat(tabs.slice(1)) : tabs;
+    return list.map(function (t, i) {
       return '<div' + (i === on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + t[1] + '</svg>' + t[0] + '</div>';
+    }).join('');
+  }
+  var calMarks = { 'p30': 'ok', 2: 'ok', 4: 'am', 5: 'ok', 7: 'am', 8: 'ok', 9: 'mi', 10: 'pl', 11: 'pl', 14: 'pl', 16: 'pl', 18: 'pl', 21: 'pl', 23: 'pl', 25: 'pl', 28: 'pl', 30: 'pl' };
+  function monthGrid(sel) {
+    var h = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(function (d) { return '<div><small>' + d + '</small></div>'; }).join('');
+    var cells = [['p30', 30, true]];
+    for (var d = 1; d <= 31; d++) cells.push([d, d, false]);
+    for (var j = 1; j <= 3; j++) cells.push(['n' + j, j, true]);
+    return h + cells.map(function (c) {
+      var cls = 'dn' + (c[2] ? ' oth' : '') + (c[0] === 10 ? ' td' : '') + (c[0] === sel ? ' sel' : '');
+      return '<div><div class="' + cls + '">' + c[1] + '</div><i class="dt ' + (calMarks[c[0]] || 'no') + '"></i></div>';
     }).join('');
   }
   document.querySelectorAll('.shot[data-t]').forEach(function (shot) {
@@ -946,7 +1243,8 @@ body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.
       ph.appendChild(tpl.content.cloneNode(true));
       ph.insertAdjacentHTML('beforeend', '<div class="island"></div><div class="home"></div>');
       ph.querySelectorAll('.sb').forEach(function (s) { s.innerHTML = sbHTML; });
-      ph.querySelectorAll('.tabbar').forEach(function (t) { t.innerHTML = tabbar(+t.dataset.on); });
+      ph.querySelectorAll('.tabbar').forEach(function (t) { t.innerHTML = tabbar(+t.dataset.on, +(t.dataset.tabs || 4)); });
+      ph.querySelectorAll('.mcal').forEach(function (m) { m.innerHTML = monthGrid(+m.dataset.sel); });
       holder.appendChild(ph);
     });
   });

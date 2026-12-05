@@ -13,6 +13,7 @@ struct WorkoutRecordView: View {
     let delete: () -> Void
     @State private var confirmingDelete = false
     @State private var editing = false
+    @State private var choosingSession = false
 
     var body: some View {
         // A deleted model must not be read; the screen is about to close anyway.
@@ -36,6 +37,7 @@ struct WorkoutRecordView: View {
                 }
             }
             .monospacedDigit()
+            SessionLinkSection(workout: workout, choosing: $choosingSession)
             if !workout.note.isEmpty {
                 Section("Note") {
                     Text(workout.note)
@@ -69,6 +71,9 @@ struct WorkoutRecordView: View {
         .navigationTitle(workout.name)
         .sheet(isPresented: $editing) {
             TemplateEditorView(record: workout)
+        }
+        .sheet(isPresented: $choosingSession) {
+            SessionLinkPicker(workout: workout)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -115,5 +120,120 @@ struct WorkoutRecordView: View {
             SetLine(number: index + 1, set: set.planned, weighted: set.weightKg != nil, lastWeightKnown: false,
                     unit: settings.weightUnit)
         }
+        if !entry.note.isEmpty {
+            Label(entry.note, systemImage: "text.bubble")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// "Session · from Coach · moved from Fri, 4 Dec" under the totals; a tap shows the day in the
+/// Calendar. Counting by hand: "Count for a Session" (open ones within a week) and "Don't Count"
+/// (SPEC D26, DESIGN V16).
+private struct SessionLinkSection: View {
+    @Environment(\.modelContext) private var context
+    @Environment(AppRouter.self) private var router: AppRouter?
+    let workout: Workout
+    /// Owned by the screen: a sheet on a list section is lost when its rows change, which ate the
+    /// first tap right after "Don't Count".
+    @Binding var choosing: Bool
+
+    var body: some View {
+        let session = linkedSession
+        Section {
+            if let session {
+                Button {
+                    router?.show(session.day)
+                } label: {
+                    LabeledContent {
+                        Text(detail(session))
+                            .foregroundStyle(isMoved(session) ? Color.planPartial : Color.secondary)
+                    } label: {
+                        Text("Session: \(context.sessionTitle(session))")
+                            .foregroundStyle(Color.primary)
+                    }
+                }
+                .disabled(router == nil)
+                Button("Don't Count", systemImage: "minus.circle") {
+                    workout.sessionID = nil
+                    context.saveOrReport()
+                }
+            } else if !context.linkCandidates(for: workout).isEmpty {
+                Button("Count for a Session", systemImage: "calendar.badge.checkmark") { choosing = true }
+            }
+        }
+    }
+
+    private var day: CalendarDay { CalendarDay(workout.startedAt, calendar: .current) }
+
+    private var linkedSession: Session? {
+        guard let id = workout.sessionID else { return nil }
+        return try? context.fetch(FetchDescriptor<Session>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    private func isMoved(_ session: Session) -> Bool { session.day != day }
+
+    /// "from Coach · moved from Fri, 4 Dec", or the session's day when it is this one's.
+    private func detail(_ session: Session) -> String {
+        var parts: [String] = []
+        if let coach = session.coachName, !coach.isEmpty { parts.append(String(localized: "from \(coach)")) }
+        parts.append(isMoved(session)
+                     ? String(localized: "moved from \(CalendarFormat.day(session.day))")
+                     : CalendarFormat.day(session.day))
+        return parts.joined(separator: " · ")
+    }
+}
+
+/// "Count for a Session": open sessions within a week of the workout.
+private struct SessionLinkPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    let workout: Workout
+
+    var body: some View {
+        NavigationStack {
+            List(context.linkCandidates(for: workout)) { candidate in
+                Button {
+                    workout.sessionID = candidate.id
+                    context.saveOrReport()
+                    dismiss()
+                } label: {
+                    LabeledContent(context.sessionTitle(candidate), value: CalendarFormat.day(candidate.day))
+                        .foregroundStyle(Color.primary)
+                }
+            }
+            .navigationTitle("Count for a Session")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+private extension ModelContext {
+    /// Sessions not yet done within a week of the workout (SPEC D26).
+    func linkCandidates(for workout: Workout) -> [Session] {
+        let calendar = Calendar.current
+        let day = CalendarDay(workout.startedAt, calendar: calendar)
+        let near = sessions(from: day.adding(days: -7, calendar: calendar), to: day.adding(days: 7, calendar: calendar))
+        let linked = Set(near.map(\.id).filter { id in
+            ((try? fetchCount(FetchDescriptor<Workout>(predicate: #Predicate { $0.sessionID == id }))) ?? 0) > 0
+        })
+        let open = Schedule.linkCandidates(for: day, among: near.map { $0.scheduled(workoutDays: linked.contains($0.id) ? [$0.day] : []) },
+                                           calendar: calendar)
+        return open.compactMap { item in near.first { $0.id == item.id } }
+    }
+
+    /// The template's current name, or the session's own when it has none (or it was deleted).
+    func sessionTitle(_ session: Session) -> String {
+        guard let id = session.templateID,
+              let template = try? fetch(FetchDescriptor<Template>(predicate: #Predicate { $0.id == id })).first
+        else { return session.name }
+        return template.name
     }
 }
