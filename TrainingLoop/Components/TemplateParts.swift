@@ -99,11 +99,65 @@ struct ExerciseLookup {
 }
 
 /// The sea-blue stripe on the left of a superset's rows (DESIGN V4, V5).
+///
+/// In flat lists (Select, Change Order) neighbouring supersets would read as one stripe, so there
+/// the first and last rows of each superset pass `isFirst` / `isLast` to start and end it with a gap.
 struct SupersetRowBackground: View {
+    var isFirst = false
+    var isLast = false
+
+    private static let gap: CGFloat = 6
+    private static let radius: CGFloat = 2
+
     var body: some View {
         HStack(spacing: 0) {
-            Color.accentColor.frame(width: 4)
+            UnevenRoundedRectangle(
+                topLeadingRadius: isFirst ? Self.radius : 0,
+                bottomLeadingRadius: isLast ? Self.radius : 0,
+                bottomTrailingRadius: isLast ? Self.radius : 0,
+                topTrailingRadius: isFirst ? Self.radius : 0
+            )
+            .fill(Color.accentColor)
+            .frame(width: 4)
+            .padding(.top, isFirst ? Self.gap : 0)
+            .padding(.bottom, isLast ? Self.gap : 0)
             Color(.secondarySystemGroupedBackground)
+        }
+        .background(Color(.secondarySystemGroupedBackground))
+    }
+}
+
+/// One row of a flat exercise list (Select, Change Order) and where it sits in its superset.
+struct FlatExerciseRow<Exercise: Identifiable> {
+    let exercise: Exercise
+    /// The superset holding the exercise; nil for a plain one.
+    let supersetID: UUID?
+    let isFirst: Bool
+    let isLast: Bool
+
+    /// The row background: the stripe for superset rows, broken between neighbouring supersets.
+    var background: AnyView {
+        supersetID == nil
+            ? AnyView(Color(.secondarySystemGroupedBackground))
+            : AnyView(SupersetRowBackground(isFirst: isFirst, isLast: isLast))
+    }
+
+    /// Identity that changes when the row's stripe changes: a dropped row keeps its old background
+    /// unless it becomes a new row.
+    var listID: String {
+        "\(exercise.id)-\(supersetID?.uuidString ?? "")-\(isFirst)-\(isLast)"
+    }
+
+    /// Rows for `exercises` of each item in order.
+    static func rows<Item>(_ items: [Item], id: (Item) -> UUID, isSuperset: (Item) -> Bool,
+                           exercises: (Item) -> [Exercise]) -> [Self] {
+        items.flatMap { item in
+            let list = exercises(item)
+            let supersetID = isSuperset(item) ? id(item) : nil
+            return list.indices.map { index in
+                Self(exercise: list[index], supersetID: supersetID,
+                     isFirst: index == list.startIndex, isLast: index == list.index(before: list.endIndex))
+            }
         }
     }
 }

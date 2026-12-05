@@ -710,7 +710,8 @@ private struct WorkoutOrderView: View {
                 let lookup = ExerciseLookup(allExercises)
                 List {
                     Section {
-                        ForEach(workout.items.flatMap { item in item.exercises.map { (exercise: $0, item: item) } },
+                        ForEach(FlatExerciseRow.rows(workout.items, id: \.id, isSuperset: \.isSuperset,
+                                                     exercises: \.exercises),
                                 id: \.exercise.id) { row in
                             HStack {
                                 Text(lookup.name(row.exercise.exerciseID))
@@ -719,11 +720,8 @@ private struct WorkoutOrderView: View {
                                     .foregroundStyle(.secondary)
                                     .monospacedDigit()
                             }
-                            .listRowBackground(row.item.isSuperset
-                                               ? AnyView(SupersetRowBackground())
-                                               : AnyView(Color(.secondarySystemGroupedBackground)))
-                            // A dropped row keeps its old background unless it becomes a new row.
-                            .id("\(row.exercise.id)-\(row.item.isSuperset ? row.item.id.uuidString : "")")
+                            .listRowBackground(row.background)
+                            .id(row.listID)
                         }
                         .onMove { source, destination in
                             workouts.change { $0.moveExercises(fromOffsets: source, toOffset: destination) }
