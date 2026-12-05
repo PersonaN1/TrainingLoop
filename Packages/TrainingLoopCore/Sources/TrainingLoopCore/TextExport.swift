@@ -175,6 +175,9 @@ public struct TextExport {
 
     /// Reps or time of a set.
     private func value(_ set: PlannedSet) -> String? {
+        if let reps = set.reps, let seconds = set.seconds {
+            return localized("\(reps.formatted(.number.locale(locale))) in \(clock(seconds))")
+        }
         if let seconds = set.seconds { return clock(seconds) }
         return set.reps.map { $0.formatted(.number.locale(locale)) }
     }

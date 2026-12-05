@@ -186,14 +186,17 @@ public struct PlannedSet: Codable, Hashable, Sendable {
         sides.reduce(0) { $0 + WorkoutVolume.of(weightKg: $1.weightKg, reps: $1.reps) }
     }
 
+    /// A set of reps in a set time (D27): both are there only for that measure.
+    public var isRepsInTime: Bool { reps != nil && seconds != nil }
+
     /// Only what an exercise records (D2): reps or seconds by its measure, the weight when it is weighted,
     /// both sides and a split when it is done with both.
     public func fitted(measure: Measure, weighted: Bool, bothSides: Bool = false) -> PlannedSet {
         let fittedRight = bothSides ? right.map { side in
-            Side(reps: measure == .reps ? side.reps : nil, seconds: measure == .time ? side.seconds : nil,
+            Side(reps: measure.recordsReps ? side.reps : nil, seconds: measure.recordsSeconds ? side.seconds : nil,
                  weightKg: weighted ? side.weightKg : nil)
         } : nil
-        return PlannedSet(reps: measure == .reps ? reps : nil, seconds: measure == .time ? seconds : nil,
+        return PlannedSet(reps: measure.recordsReps ? reps : nil, seconds: measure.recordsSeconds ? seconds : nil,
                           weightKg: weighted ? weightKg : nil, bothSides: bothSides, right: fittedRight)
     }
 }

@@ -14,6 +14,8 @@ public struct ActiveWorkout: Codable, Hashable, Sendable {
     public var lastActivityAt: Date
     public var items: [Item]
     public var rest: Rest?
+    /// The set timer in progress (SPEC D27); nil in files from before 1.4.
+    public var setTimer: SetTimer?
 
     public init(id: UUID = UUID(), name: String, templateID: UUID? = nil, startedAt: Date, items: [Item] = []) {
         self.id = id
@@ -171,8 +173,41 @@ public struct ActiveWorkout: Codable, Hashable, Sendable {
 
         /// Ticking needs what the exercise records: reps, or time (D7), on both sides of a set by sides.
         /// Unticking always works.
+        /// Reps in a set time need both (D27).
         public func canTick(measure: Measure) -> Bool {
-            isDone || value.sides.allSatisfy { measure == .reps ? $0.reps != nil : $0.seconds != nil }
+            isDone || value.sides.allSatisfy {
+                (!measure.recordsReps || $0.reps != nil) && (!measure.recordsSeconds || $0.seconds != nil)
+            }
+        }
+    }
+
+    /// The set timer (SPEC D27): counts down a set's time from `startedAt`, like the rest an end time
+    /// rather than a counter (TECH T6). On time it counts on past zero until stopped; for reps in a set
+    /// time it ends at zero and waits for the reps (`stoppedAt` set).
+    public struct SetTimer: Codable, Hashable, Sendable {
+        public var setID: UUID
+        public var startedAt: Date
+        public var targetSeconds: Int
+        /// Reps in a set time: the time is up or "Stop" was tapped, the reps are asked for.
+        public var stoppedAt: Date?
+
+        public init(setID: UUID, startedAt: Date, targetSeconds: Int, stoppedAt: Date? = nil) {
+            self.setID = setID
+            self.startedAt = startedAt
+            self.targetSeconds = targetSeconds
+            self.stoppedAt = stoppedAt
+        }
+
+        public var endsAt: Date { startedAt.addingTimeInterval(TimeInterval(targetSeconds)) }
+
+        /// Whole seconds done by `date`: what a set on time records when stopped.
+        public func elapsedSeconds(at date: Date) -> Int {
+            max(0, Int(((stoppedAt ?? date).timeIntervalSince(startedAt)).rounded()))
+        }
+
+        /// Positive before zero, negative past it.
+        public func left(at date: Date) -> TimeInterval {
+            endsAt.timeIntervalSince(stoppedAt ?? date)
         }
     }
 

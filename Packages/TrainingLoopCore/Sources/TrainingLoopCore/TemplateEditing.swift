@@ -40,6 +40,8 @@ extension PlannedSet {
         switch measure {
         case .reps: PlannedSet(reps: 10)
         case .time: PlannedSet(seconds: 45)
+        // The reps are the result; a template plans the time only (D27).
+        case .repsAndTime: PlannedSet(seconds: 60)
         }
     }
 
@@ -131,8 +133,8 @@ extension TemplateDefinition {
         updateExercise(id) { exercise in
             exercise.exerciseID = exerciseID
             exercise.sets = exercise.sets.map { set in
-                let fits = measure == .reps ? set.reps != nil : set.seconds != nil
-                if fits { return set }
+                let fits = measure.recordsSeconds ? set.seconds != nil : set.reps != nil
+                if fits { return set.fitted(measure: measure, weighted: true, bothSides: set.bothSides) }
                 var converted = PlannedSet.default(for: measure)
                 converted.weightKg = set.weightKg
                 return converted

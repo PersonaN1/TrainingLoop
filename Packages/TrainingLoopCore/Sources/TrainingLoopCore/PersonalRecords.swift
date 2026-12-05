@@ -12,6 +12,11 @@ public enum RecordMetric: Hashable, Sendable {
     case seconds
     /// The most weight × reps of one exercise in one workout.
     case volume
+    /// Reps in a set time (D27): the most reps of a set without weight in this many seconds.
+    case repsIn(seconds: Int)
+    /// Reps in a set time with weight: the most weight × reps of one set (its better side) in this
+    /// many seconds.
+    case setVolumeIn(seconds: Int)
 
     public static let repTargets = [1, 3, 5, 8, 10]
 
@@ -23,6 +28,8 @@ public enum RecordMetric: Hashable, Sendable {
         case .reps: 100
         case .seconds: 101
         case .volume: 102
+        case .repsIn(let seconds): 1_000 + seconds
+        case .setVolumeIn(let seconds): 100_000 + seconds
         }
     }
 
@@ -35,6 +42,16 @@ public enum RecordMetric: Hashable, Sendable {
 
     private static func sideValues(of set: PlannedSet) -> [RecordMetric: Double] {
         var values: [RecordMetric: Double] = [:]
+        // Reps in a set time: sets of another time don't compare, and the time is no record (D27).
+        if set.isRepsInTime, let reps = set.reps, let seconds = set.seconds {
+            guard reps > 0 else { return values }
+            if let weight = set.weightKg, weight > 0 {
+                values[.setVolumeIn(seconds: seconds)] = weight * Double(reps)
+            } else {
+                values[.repsIn(seconds: seconds)] = Double(reps)
+            }
+            return values
+        }
         if let weight = set.weightKg, weight > 0 {
             values[.weight] = weight
             if let reps = set.reps {
