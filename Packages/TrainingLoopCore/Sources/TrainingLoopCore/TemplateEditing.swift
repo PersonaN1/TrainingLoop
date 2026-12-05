@@ -309,7 +309,9 @@ public struct SetsSummary: Equatable, Sendable {
         count = sets.count
         let reps = sets.compactMap(\.reps)
         let seconds = sets.compactMap(\.seconds)
-        if let low = reps.min(), let high = reps.max() {
+        // Reps in a set time plan the time (D27): reps saved from a workout are a result, not the plan.
+        let timed = sets.contains(where: \.isRepsInTime)
+        if !timed, let low = reps.min(), let high = reps.max() {
             value = .reps(low...high)
         } else if let low = seconds.min(), let high = seconds.max() {
             value = .seconds(low...high)

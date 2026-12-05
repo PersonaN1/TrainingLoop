@@ -76,6 +76,14 @@ final class WorkoutAudio {
         releaseLater(after: signal + (settings.voicePrompts ? 2 : 0))
     }
 
+    /// The set timer reached zero (D27): the end signal and "Time is up", then the audio is released.
+    func setTimeUp() {
+        vibrate(strong: true)
+        let signal = play(.restEnd)
+        speak(String(localized: "Time is up"), after: signal)
+        releaseLater(after: signal + (settings.voicePrompts ? 2 : 0))
+    }
+
     /// "Finish": the final run, if the app is in front to play it.
     func finished() {
         guard settings.soundSet != nil else { return }

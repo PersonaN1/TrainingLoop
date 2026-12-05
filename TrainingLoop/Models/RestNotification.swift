@@ -27,7 +27,8 @@ final class RestNotification: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// A rest runs until `endsAt`; replaces an earlier one.
-    func schedule(at endsAt: Date, next: String?) {
+    /// The set timer's zero uses it too, with its own title (D27).
+    func schedule(at endsAt: Date, next: String?, title: String = String(localized: "Rest is over")) {
         cancel()
         guard !appSignals else { return }
         let sound: UNNotificationSound? =
@@ -46,7 +47,7 @@ final class RestNotification: NSObject, UNUserNotificationCenterDelegate {
             let interval = endsAt.timeIntervalSinceNow
             guard generation == self.generation, interval > 1 else { return }
             let content = UNMutableNotificationContent()
-            content.title = String(localized: "Rest is over")
+            content.title = title
             if let next { content.body = next }
             // The standard sound follows the ringer switch: in silent mode it only vibrates.
             content.sound = sound

@@ -106,6 +106,16 @@ struct MergeExercisesTip: Tip {
     }
 }
 
+/// On the exercise type when creating an exercise (SPEC D27): new in 1.3, shown to updaters too.
+struct ExerciseTypesTip: Tip {
+    var id: String { TipsSetup.id("exerciseTypes") }
+    var title: Text { Text("Three types of exercise") }
+    var message: Text? {
+        Text("Reps — squats. Time — a plank or wall sit, ▶ times the set. Reps and Time — push-ups in a minute: ▶ counts down, then you enter the reps.")
+    }
+    var image: Image? { Image(systemName: "timer") }
+}
+
 @MainActor
 enum TipsSetup {
     nonisolated static let generationKey = "tipsGeneration"

@@ -25,6 +25,8 @@ struct WorkoutLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     if let rest = state.rest {
                         CountdownText(rest: rest).font(.system(.title, design: .rounded, weight: .bold))
+                    } else if let work = state.work {
+                        WorkText(work: work).font(.system(.title, design: .rounded, weight: .bold))
                     } else {
                         Text(state.plan).font(.system(.title3, design: .rounded, weight: .bold)).lineLimit(1)
                     }
@@ -48,6 +50,8 @@ struct WorkoutLiveActivity: Widget {
                 Group {
                     if let rest = state.rest {
                         CountdownText(rest: rest).frame(maxWidth: 52)
+                    } else if let work = state.work {
+                        WorkText(work: work).frame(maxWidth: 52)
                     } else {
                         // "Squat 2/4".
                         Text(state.compactSet).lineLimit(1).frame(maxWidth: 110)
@@ -88,6 +92,8 @@ private struct LockScreenView: View {
             .opacity(0.85)
             if let rest = state.rest {
                 restCard(rest)
+            } else if let work = state.work {
+                workCard(work)
             } else {
                 setCard
             }
@@ -116,6 +122,26 @@ private struct LockScreenView: View {
             RestBar(rest: rest)
             Spacer(minLength: 0)
             ActivityButtons(state: state, tint: .white, label: .rest)
+        }
+    }
+
+    /// The set timer (DESIGN V17): the set, its time counting down, "Stop".
+    @ViewBuilder
+    private func workCard(_ work: WorkoutActivityAttributes.ContentState.Work) -> some View {
+        Text(state.positionText).font(.headline).lineLimit(1)
+        HStack(alignment: .bottom) {
+            if work.isStopped {
+                Text("Enter the reps in TrainingLoop")
+                    .font(.footnote)
+                    .lineLimit(2)
+                    .opacity(0.9)
+            } else {
+                WorkText(work: work)
+                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            ActivityButtons(state: state, tint: .white, label: .set)
         }
     }
 
@@ -158,6 +184,14 @@ private struct ActivityButtons: View {
                 Button(intent: SkipRestIntent()) { capsule(Text("Skip")) }
             }
             .buttonStyle(.plain)
+        } else if let work = state.work {
+            if !work.isStopped {
+                Button(intent: StopSetTimerIntent()) { filled(Text("Stop")) }
+                    .buttonStyle(.plain)
+            }
+        } else if state.canStartTimer == true {
+            Button(intent: StartSetTimerIntent()) { filled(Text("Start")) }
+                .buttonStyle(.plain)
         } else if state.canComplete {
             // No icon, so it fits (DESIGN V11).
             Button(intent: CompleteSetIntent()) {
@@ -170,6 +204,15 @@ private struct ActivityButtons: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    private func filled(_ text: Text) -> some View {
+        text
+            .font(.system(size: 17, weight: .bold))
+            .foregroundStyle(label)
+            .padding(.horizontal, 20)
+            .frame(height: 40)
+            .background(tint, in: Capsule())
     }
 
     private func capsule(_ text: Text) -> some View {
@@ -195,6 +238,23 @@ private struct CountdownText: View {
                 Text(verbatim: String(format: "%d:%02d", seconds / 60, seconds % 60))
             } else {
                 Text(timerInterval: rest.start...max(rest.start, rest.end), countsDown: true)
+            }
+        }
+        .monospacedDigit()
+        .multilineTextAlignment(.trailing)
+    }
+}
+
+/// The set timer: down to zero; a set on time then counts up (the system's timer style does both).
+private struct WorkText: View {
+    let work: WorkoutActivityAttributes.ContentState.Work
+
+    var body: some View {
+        Group {
+            if work.countsOn {
+                Text(work.end, style: .timer)
+            } else {
+                Text(timerInterval: work.start...max(work.start, work.end), countsDown: true)
             }
         }
         .monospacedDigit()

@@ -188,6 +188,10 @@ struct WorkoutSummaryView: View {
             return RestFormat.time(TimeInterval(set.seconds ?? 0))
         case .volume:
             return HistoryFormat.volume(record.volumeKg ?? 0, unit: unit)
+        case .repsIn:
+            return (set.reps ?? 0).formatted()
+        case .setVolumeIn:
+            return unit.weightText(set.weightKg ?? 0) + " × \(set.reps ?? 0)"
         }
     }
 
@@ -219,6 +223,8 @@ extension RecordMetric {
         case .reps: String(localized: "Reps")
         case .seconds: String(localized: "Time")
         case .volume: String(localized: "Volume")
+        case .repsIn(let seconds), .setVolumeIn(let seconds):
+            String(localized: "In \(RepsInTimeText.secondsText(seconds))")
         }
     }
 }

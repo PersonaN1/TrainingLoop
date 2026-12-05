@@ -98,3 +98,10 @@ struct RepsInTimeTests {
         #expect(decoded.setTimer == nil)
     }
 }
+
+@Test func templateCardShowsTheTimeOfRepsInTime() {
+    // Saved from a workout: reps are the result, the card shows the planned time (D27).
+    let summary = SetsSummary([PlannedSet(reps: 25, seconds: 60), PlannedSet(reps: 22, seconds: 60)])
+    #expect(summary.value == .seconds(60...60))
+    #expect(SetsSummary([PlannedSet(reps: 8)]).value == .reps(8...8))
+}

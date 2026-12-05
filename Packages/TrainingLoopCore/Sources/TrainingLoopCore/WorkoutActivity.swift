@@ -19,8 +19,29 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
             }
         }
 
+        /// The set timer (SPEC D27): counts down to `end`; a set on time counts on past it.
+        public struct Work: Codable, Hashable, Sendable {
+            public var start: Date
+            public var end: Date
+            /// A set on time: past zero it counts up until "Stop".
+            public var countsOn: Bool
+            /// Reps in a set time at zero or stopped: the reps are typed in the app.
+            public var isStopped: Bool
+
+            public init(start: Date, end: Date, countsOn: Bool, isStopped: Bool) {
+                self.start = start
+                self.end = end
+                self.countsOn = countsOn
+                self.isStopped = isStopped
+            }
+        }
+
         /// The rest in progress; nil shows the set card.
         public var rest: Rest?
+        /// The set timer in progress; optional, so an activity of an earlier build still reads.
+        public var work: Work?
+        /// The next set has a set timer: "Start" instead of "Done".
+        public var canStartTimer: Bool?
         /// The next set's exercise; nil when every set is ticked.
         public var exerciseName: String?
         public var setNumber: Int
@@ -34,9 +55,11 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
 
         public var isResting: Bool { rest != nil }
 
-        public init(rest: Rest?, exerciseName: String?, setNumber: Int, setCount: Int, plan: String,
-                    supersetNext: String?, canComplete: Bool) {
+        public init(rest: Rest?, work: Work? = nil, exerciseName: String?, setNumber: Int, setCount: Int, plan: String,
+                    supersetNext: String?, canComplete: Bool, canStartTimer: Bool = false) {
             self.rest = rest
+            self.work = work
+            self.canStartTimer = canStartTimer
             self.exerciseName = exerciseName
             self.setNumber = setNumber
             self.setCount = setCount

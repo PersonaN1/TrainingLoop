@@ -40,7 +40,10 @@ struct WorkoutView: View {
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar { toolbar(workout) }
                     .safeAreaInset(edge: .bottom, spacing: 0) {
-                        if let rest = workouts.rest, commentFocused == nil {
+                        if let timer = workouts.setTimer, commentFocused == nil {
+                            SetTimerPanel(timer: timer, title: setTitle(workout, setID: timer.setID),
+                                          last: workout.position(of: timer.setID).flatMap { workout[$0].previous })
+                        } else if let rest = workouts.rest, commentFocused == nil {
                             RestPanel(rest: rest, next: nextText(workout)) { restExpanded = true }
                         }
                     }
@@ -292,6 +295,13 @@ struct WorkoutView: View {
         }?.id
     }
 
+    /// "Push-ups · set 2".
+    private func setTitle(_ workout: ActiveWorkout, setID: UUID) -> String {
+        guard let position = workout.position(of: setID) else { return "" }
+        let name = ExerciseLookup(allExercises).name(workout.exercise(at: position).exerciseID)
+        return String(localized: "\(name) · set \(position.set + 1)")
+    }
+
     /// "Next: Squat, set 3".
     private func nextText(_ workout: ActiveWorkout) -> String? {
         guard let position = workout.nextPosition else { return nil }
@@ -308,6 +318,8 @@ private struct SetColumnsHeader: View {
     let bothSides: Bool
     let unit: WeightUnit
 
+    private var width: CGFloat { SetRowView.fieldWidth(measure: measure, weighted: weighted) }
+
     var body: some View {
         HStack(spacing: 8) {
             Text("#", comment: "Set number column").frame(width: SetRowView.numberWidth, alignment: .leading)
@@ -320,10 +332,11 @@ private struct SetColumnsHeader: View {
                         Text(unit == .kg ? "kg" : "lb")
                     }
                 }
-                .frame(width: SetRowView.fieldWidth)
+                .frame(width: width)
                 .fixedSize()
             }
-            Text(measure == .reps ? "Reps" : "Sec").frame(width: SetRowView.fieldWidth)
+            if measure.recordsReps { Text("Reps").frame(width: width) }
+            if measure.recordsSeconds { Text("Sec").frame(width: width) }
             Color.clear.frame(width: SetRowView.checkWidth, height: 1)
         }
         .font(.caption.weight(.semibold))
@@ -337,6 +350,10 @@ private struct SetColumnsHeader: View {
 private struct SetRowView: View {
     @Environment(WorkoutController.self) private var workouts
     static let fieldWidth: CGFloat = 64
+    /// Three fields in a row (weight, reps and time, D27) are narrower.
+    static func fieldWidth(measure: Measure, weighted: Bool) -> CGFloat {
+        measure == .repsAndTime && weighted ? 54 : fieldWidth
+    }
     static let checkWidth: CGFloat = 36
     static let numberWidth: CGFloat = 34
 
@@ -374,18 +391,22 @@ private struct SetRowView: View {
             } else {
                 line(.whole)
             }
-            Button {
-                workouts.toggle(row.id)
-            } label: {
-                Image(systemName: row.isDone ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(row.isDone ? Color.accentColor : Color.secondary)
-                    .frame(width: Self.checkWidth, height: 36)
-                    .contentShape(.rect)
+            if measure.hasSetTimer && !row.isDone {
+                timerButton
+            } else {
+                Button {
+                    workouts.toggle(row.id)
+                } label: {
+                    Image(systemName: row.isDone ? "checkmark.circle.fill" : "circle")
+                        .font(.title2)
+                        .foregroundStyle(row.isDone ? Color.accentColor : Color.secondary)
+                        .frame(width: Self.checkWidth, height: 36)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.borderless)
+                .disabled(!canTick)
+                .accessibilityLabel(row.isDone ? "Done" : "Mark Done")
             }
-            .buttonStyle(.borderless)
-            .disabled(!canTick)
-            .accessibilityLabel(row.isDone ? "Done" : "Mark Done")
         }
         .monospacedDigit()
         .listRowBackground(ZStack {
@@ -393,6 +414,32 @@ private struct SetRowView: View {
             if isNext { Color.accentColor.opacity(0.12) }
         })
     }
+
+    /// ▶ starts the set timer, ■ stops the one running here; a long press ticks without it (D27).
+    private var timerButton: some View {
+        let running = workouts.setTimer?.setID == row.id
+        return Image(systemName: running ? "stop.circle.fill" : "play.circle.fill")
+            .font(.title2)
+            .foregroundStyle(Color.accentColor)
+            .frame(width: Self.checkWidth, height: 36)
+            .contentShape(.rect)
+            .onTapGesture {
+                if running { workouts.stopSetTimer() } else { workouts.startSetTimer(row.id) }
+            }
+            .onLongPressGesture {
+                guard canTick, !running else { return }
+                workouts.toggle(row.id)
+            }
+            .accessibilityElement()
+            .accessibilityLabel(running ? Text("Stop") : Text("Start Set Timer"))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { if running { workouts.stopSetTimer() } else { workouts.startSetTimer(row.id) } }
+            .accessibilityActions {
+                if canTick && !running { Button("Mark Done") { workouts.toggle(row.id) } }
+            }
+    }
+
+    private var width: CGFloat { Self.fieldWidth(measure: measure, weighted: weighted) }
 
     private func line(_ line: Line) -> some View {
         let suggested = values(row.suggested, line)
@@ -416,19 +463,19 @@ private struct SetRowView: View {
                           format: .number.grouping(.never).precision(.fractionLength(0...2)),
                           prompt: Text(suggested.weightKg.map { format(weight: $0) } ?? "–"))
                     .keyboardType(.decimalPad)
-                    .field(width: Self.fieldWidth)
+                    .field(width: width)
             }
-            switch measure {
-            case .reps:
+            if measure.recordsReps {
                 TextField("Reps", value: intBinding(\.reps, line), format: .number,
                           prompt: Text(suggested.reps.map { $0.formatted() } ?? "–"))
                     .keyboardType(.numberPad)
-                    .field(width: Self.fieldWidth)
-            case .time:
+                    .field(width: width)
+            }
+            if measure.recordsSeconds {
                 TextField("Seconds", value: intBinding(\.seconds, line), format: .number,
                           prompt: Text(suggested.seconds.map { $0.formatted() } ?? "–"))
                     .keyboardType(.numberPad)
-                    .field(width: Self.fieldWidth)
+                    .field(width: width)
             }
         }
     }
@@ -450,6 +497,12 @@ private struct SetRowView: View {
     /// "60 × 8", "× 8", "45 s" or "–".
     private func lastTime(_ line: Line) -> String {
         guard let previous = row.previous.map({ values($0, line) }) else { return "–" }
+        if previous.isRepsInTime, let reps = previous.reps, let seconds = previous.seconds {
+            // "25/60 s" fits the column; the time is in its own field next to it.
+            let amount = "\(reps)/" + String(localized: "\(seconds) s")
+            if let weight = previous.weightKg, weighted { return "\(format(weight: weight)) × \(amount)" }
+            return amount
+        }
         let amount = previous.reps.map { "\($0)" } ?? previous.seconds.map { String(localized: "\($0) s") } ?? ""
         if let weight = previous.weightKg, weighted { return "\(format(weight: weight)) × \(amount)" }
         return previous.reps != nil ? "× \(amount)" : amount
@@ -559,6 +612,94 @@ private struct RestPanel: View {
             .padding()
             .background(.regularMaterial)
         }
+    }
+}
+
+/// The set timer at the bottom (DESIGN V17), sea blue like the set card: the time counting down, "Stop".
+/// Reps in a set time ask "How many reps?" at zero; a set on time counts on past zero until "Stop".
+private struct SetTimerPanel: View {
+    @Environment(WorkoutController.self) private var workouts
+    let timer: ActiveWorkout.SetTimer
+    let title: String
+    /// Last time's values: the reps start from them.
+    let last: PlannedSet?
+    @State private var reps: Int?
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.work)
+                    .lineLimit(1)
+                Spacer()
+                Button("Cancel", systemImage: "xmark") { workouts.cancelSetTimer() }
+                    .labelStyle(.iconOnly)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            if timer.stoppedAt != nil {
+                repsInput
+            } else {
+                clock
+            }
+        }
+        .padding()
+        .background(.regularMaterial)
+        .onAppear { reps = reps ?? lastReps }
+    }
+
+    private var clock: some View {
+        TimelineView(.periodic(from: .now, by: 0.25)) { context in
+            let left = timer.left(at: context.date)
+            VStack(spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(left >= 0 ? RestFormat.time(left) : "+" + RestFormat.time(-left - 1))
+                        .font(.system(size: 40, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(left >= 0 ? Color.primary : Color.work)
+                    Spacer()
+                    Button("Stop") { workouts.stopSetTimer() }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color.work)
+                        .controlSize(.large)
+                }
+                if timer.targetSeconds > 0 {
+                    ProgressView(value: min(Double(timer.targetSeconds), Double(timer.targetSeconds) - max(0, left)),
+                                 total: Double(timer.targetSeconds))
+                        .tint(Color.work)
+                }
+            }
+        }
+    }
+
+    private var repsInput: some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("How many reps?").font(.headline)
+                Text(RepsInTimeText.text(String(reps ?? 0), seconds: timer.targetSeconds))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            Spacer()
+            Stepper(value: Binding(get: { reps ?? 0 }, set: { reps = $0 }), in: SetRanges.reps) {
+                Text(verbatim: "\(reps ?? 0)")
+                    .font(.system(size: 28, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+            }
+            .fixedSize()
+            Button("Done") { workouts.finishSetTimer(reps: reps ?? 0) }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.work)
+                .disabled((reps ?? 0) < 1)
+        }
+    }
+
+    /// The reps last time start the stepper.
+    private var lastReps: Int? {
+        guard let last else { return nil }
+        return last.reps
     }
 }
 

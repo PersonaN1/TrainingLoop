@@ -522,7 +522,9 @@ struct SetLine: View {
             if let side {
                 side.font(.caption.weight(.semibold)).foregroundStyle(Color.accentColor)
             }
-            if let reps = set.reps {
+            if let reps = set.reps, let seconds = set.seconds {
+                Text(RepsInTimeText.text(TemplateFormat.reps(reps...reps), seconds: seconds))
+            } else if let reps = set.reps {
                 Text(TemplateFormat.reps(reps...reps))
             } else if let seconds = set.seconds {
                 Text(TemplateFormat.duration(seconds))
