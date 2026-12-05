@@ -36,7 +36,8 @@ struct WeekPlanSection: View {
             .accessibilityAction(named: "Previous Week") { weekOffset -= 1 }
         } header: {
             HStack {
-                Text(CalendarFormat.month(days.first ?? snapshot.today))
+                // The month most of the week is in.
+                Text(CalendarFormat.month(days.count == 7 ? days[3] : snapshot.today))
                 Spacer()
                 Button("Calendar") { router.show(weekOffset == 0 ? snapshot.today : days.first ?? snapshot.today) }
                     .font(.footnote)
