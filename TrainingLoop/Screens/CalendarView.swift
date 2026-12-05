@@ -39,12 +39,16 @@ struct CalendarView: View {
                 }
                 daySection(snapshot)
             }
+            // A large title and buttons on the right, as on the other tabs.
             .navigationTitle("Calendar")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Today") { show(CalendarDay(.now, calendar: calendar)) }
                         .disabled(selected == snapshot.today && month == Self.firstOfMonth(snapshot.today))
+                }
+                // iOS 26+ merges neighbouring items into one glass capsule; keep "+" on its own.
+                if #available(iOS 26, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("New Session", systemImage: "plus") { adding = true }

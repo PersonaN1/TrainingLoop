@@ -2827,26 +2827,6 @@
         }
       }
     },
-    "Nothing planned. Pick a template below or plan in the Calendar." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ничего не запланировано. Выберите шаблон ниже или запланируйте в Календаре."
-          }
-        }
-      }
-    },
-    "Nothing was planned." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ничего не было запланировано."
-          }
-        }
-      }
-    },
     "now" : {
       "localizations" : {
         "ru" : {
