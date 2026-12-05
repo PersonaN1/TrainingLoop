@@ -2,6 +2,15 @@
 public enum Measure: String, Codable, CaseIterable, Sendable {
     case reps
     case time
+    /// Reps in a set time (SPEC D27): the time is the condition, the reps the result.
+    case repsAndTime
+
+    /// A set records reps.
+    public var recordsReps: Bool { self != .time }
+    /// A set records seconds.
+    public var recordsSeconds: Bool { self != .reps }
+    /// The set timer counts down its time (D27).
+    public var hasSetTimer: Bool { recordsSeconds }
 }
 
 /// Descriptive catalog label (SPEC D2); doesn't affect recording.

@@ -16,6 +16,10 @@ enum SampleHistory {
             RecordRecount.start(weighted.map(\.id), context: context)
             return
         }
+        if UserDefaults.standard.bool(forKey: "TimedHistory"), context.finishedWorkoutCount() == 0 {
+            insertTimed(into: context)
+            return
+        }
         guard UserDefaults.standard.bool(forKey: "SampleHistory"), context.finishedWorkoutCount() == 0,
               let templates = try? context.fetch(FetchDescriptor<Template>(sortBy: [SortDescriptor(\.sortIndex)])),
               !templates.isEmpty,
@@ -95,6 +99,53 @@ enum SampleHistory {
             if number % 250 == 249 { context.saveOrReport() }
         }
         context.saveOrReport()
+    }
+
+    /// `-TimedHistory YES`: half a year of reps in a set time (SPEC D27) — push-ups mostly in a minute,
+    /// kettlebell swings over six times with the weight rising, a wall sit on time.
+    @MainActor
+    private static func insertTimed(into context: ModelContext) {
+        let pushUps = Exercise(name: "Тест отжимания", measure: .repsAndTime, weighted: false,
+                               primaryGroup: .chest, equipment: .bodyweight)
+        let swings = Exercise(name: "Тест махи", measure: .repsAndTime, weighted: true,
+                              primaryGroup: .fullBody, equipment: .kettlebell)
+        let wallSit = Exercise(name: "Тест стульчик", measure: .time, weighted: false, primaryGroup: .legs,
+                               equipment: .bodyweight)
+        [pushUps, swings, wallSit].forEach(context.insert)
+        let today = Calendar.current.startOfDay(for: .now)
+        let pushUpTimes = [60, 60, 60, 45, 30, 60, 45]
+        let swingTimes = [60, 45, 60, 30, 90, 60, 45, 120, 20]
+        for number in 0..<90 {
+            let start = today.addingTimeInterval(TimeInterval(-(180 - number * 2) * 86_400 + 18 * 3600))
+            let workout = Workout(name: "Conditioning", startedAt: start)
+            workout.isActive = false
+            workout.endedAt = start.addingTimeInterval(1800)
+            context.insert(workout)
+            let progress = Double(number) / 90
+            func add(_ exercise: Exercise, order: Int, sets: [(reps: Int?, seconds: Int, kg: Double?)]) {
+                let entry = WorkoutEntry(exerciseID: exercise.id, order: order, restSeconds: 60)
+                workout.entries?.append(entry)
+                for (index, set) in sets.enumerated() {
+                    entry.sets?.append(WorkoutSet(order: index, reps: set.reps, seconds: set.seconds, weightKg: set.kg,
+                                                  exerciseID: exercise.id, workoutStartedAt: start))
+                }
+            }
+            let pushSeconds = pushUpTimes[number % pushUpTimes.count]
+            let pushReps = Int(Double(pushSeconds) * (0.35 + 0.15 * progress)) + number % 3
+            add(pushUps, order: 0, sets: (0..<3).map { (pushReps - $0 * 2, pushSeconds, nil) })
+            if number % 2 == 0 {
+                let swingSeconds = swingTimes[(number / 2) % swingTimes.count]
+                let kg: Double? = number % 10 == 4 ? nil : 12 + Double(Int(progress * 4)) * 4
+                let swingReps = Int(Double(swingSeconds) * 0.4) + (kg == nil ? 6 : 0)
+                add(swings, order: 1, sets: (0..<2).map { (swingReps - $0, swingSeconds, kg) })
+            }
+            if number % 3 == 0 {
+                add(wallSit, order: 2, sets: [(nil, 45 + number, nil), (nil, 40 + number, nil)])
+            }
+            workout.updateTotals()
+        }
+        context.saveOrReport()
+        context.refreshRecords(of: [pushUps.id, swings.id, wallSit.id])
     }
 
     /// Barbell work grows by its own range over the ten weeks, in 2.5 kg steps, 5 kg less on a light day;

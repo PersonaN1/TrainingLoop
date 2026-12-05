@@ -16,6 +16,9 @@ struct ExerciseDetailView: View {
     @State private var stats = ExerciseStats(sessions: [])
     @State private var metric: ExerciseStats.Metric = .bestWeight
     @State private var period: ChartPeriod = .threeMonths
+    /// The chart's set time for reps in a set time (SPEC D27); nil picks the most done.
+    @State private var seconds: Int?
+    @State private var showingAllTimes = false
     @State private var showingEstimateInfo = false
     @State private var editor: ExerciseDraft?
     @State private var editingNote = false
@@ -44,7 +47,8 @@ struct ExerciseDetailView: View {
             } else {
                 Section {
                     ExerciseChart(stats: stats, metrics: metrics, equipment: exercise.equipment,
-                                  unit: settings.weightUnit, metric: $metric, period: $period)
+                                  unit: settings.weightUnit, metric: $metric, period: $period,
+                                  timed: exercise.measure == .repsAndTime, seconds: $seconds)
                 }
                 Section {
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)],
@@ -53,10 +57,13 @@ struct ExerciseDetailView: View {
                     }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                    if exercise.measure == .repsAndTime, stats.times().count > Self.timeTiles {
+                        Button(String(localized: "All Records (\(stats.times().count))")) { showingAllTimes = true }
+                    }
                 } header: {
                     Text("Personal Records")
                 }
-                let forReps = stats.bestWeightForReps
+                let forReps = exercise.measure == .repsAndTime ? [] : stats.bestWeightForReps
                 if !forReps.isEmpty {
                     Section("Best Weight for Reps") {
                         ForEach(forReps, id: \.reps) { item in
@@ -138,6 +145,9 @@ struct ExerciseDetailView: View {
         .sheet(isPresented: $showingEstimateInfo) {
             EstimatedMaxInfoView()
         }
+        .sheet(isPresented: $showingAllTimes) {
+            TimeRecordsView(times: stats.times(), equipment: exercise.equipment, unit: settings.weightUnit)
+        }
         .toolbar {
             Button("Edit", systemImage: "pencil") {
                 if exercise.isCustom { editor = ExerciseDraft(editing: exercise) } else { editingNote = true }
@@ -172,6 +182,22 @@ struct ExerciseDetailView: View {
             return StatsFormat.set(set, equipment: equipment, unit: unit) + " · " + StatsFormat.date(best.date)
         }
         var tiles: [RecordTile] = []
+        // Reps in a set time: a record for each time, the three most done (D27).
+        if exercise.measure == .repsAndTime {
+            for time in stats.times().prefix(Self.timeTiles).sorted(by: { $0.seconds < $1.seconds }) {
+                guard let set = time.best.set else { continue }
+                tiles.append(RecordTile(title: RepsInTimeText.secondsText(time.seconds),
+                                        value: StatsFormat.repsValue(set, equipment: equipment, unit: unit),
+                                        caption: caption(time.best)))
+            }
+            if exercise.weighted, let best = stats.bestVolume {
+                tiles.append(RecordTile(title: String(localized: "Workout Volume"),
+                                        value: HistoryFormat.volume(best.value, unit: unit), caption: caption(best)))
+            }
+            tiles.append(RecordTile(title: String(localized: "Workouts"), value: stats.workoutCount.formatted(),
+                                    caption: String(localized: "since \(StatsFormat.date(stats.sessions[0].date))")))
+            return tiles
+        }
         if let best = stats.bestWeight, let set = best.set {
             tiles.append(RecordTile(title: String(localized: "Best Weight"),
                                     value: StatsFormat.set(set, equipment: equipment, unit: unit),
@@ -197,6 +223,8 @@ struct ExerciseDetailView: View {
                                 caption: String(localized: "since \(StatsFormat.date(stats.sessions[0].date))")))
         return tiles
     }
+
+    static let timeTiles = 3
 
     private func workoutRow(_ item: HistoryReader.ExerciseWorkout, index: Int) -> some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -251,6 +279,44 @@ struct ExerciseDetailView: View {
         case .delete: context.delete(exercise)
         }
         context.saveOrReport()
+    }
+}
+
+/// "All Records": the best of each set time, shortest first (SPEC D27).
+private struct TimeRecordsView: View {
+    @Environment(\.dismiss) private var dismiss
+    let times: [ExerciseStats.TimeBest]
+    let equipment: Equipment
+    let unit: WeightUnit
+
+    var body: some View {
+        NavigationStack {
+            List(times.sorted { $0.seconds < $1.seconds }, id: \.seconds) { time in
+                LabeledContent {
+                    VStack(alignment: .trailing) {
+                        if let set = time.best.set {
+                            // The time is the row's title.
+                            Text(StatsFormat.repsValue(set, equipment: equipment, unit: unit)).foregroundStyle(.primary)
+                        }
+                        Text(StatsFormat.date(time.best.date)).font(.caption)
+                    }
+                } label: {
+                    VStack(alignment: .leading) {
+                        Text(RepsInTimeText.secondsText(time.seconds))
+                        Text("\(time.workoutCount) workouts").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .monospacedDigit()
+            }
+            .navigationTitle("Personal Records")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
 

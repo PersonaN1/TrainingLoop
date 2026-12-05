@@ -9,6 +9,10 @@ enum WorkoutCommand: Sendable {
     case completeSet
     case addRest
     case skipRest
+    /// ▶: the set timer of the next set (D27).
+    case startSetTimer
+    /// "Stop" on the set timer.
+    case stopSetTimer
 }
 
 @MainActor
@@ -53,6 +57,28 @@ struct SkipRestIntent: LiveActivityIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         await WorkoutCommands.run(.skipRest)
+        return .result()
+    }
+}
+
+struct StartSetTimerIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Start Set Timer"
+    static let isDiscoverable = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await WorkoutCommands.run(.startSetTimer)
+        return .result()
+    }
+}
+
+struct StopSetTimerIntent: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Stop Set Timer"
+    static let isDiscoverable = false
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await WorkoutCommands.run(.stopSetTimer)
         return .result()
     }
 }

@@ -139,6 +139,8 @@ public struct ExerciseSummary: Equatable, Sendable {
         case weight(kg: Double, reps: Int)
         case reps(Int)
         case seconds(Int)
+        /// Reps in a set time (D27): the best set of the most done time; `kg` when it had weight.
+        case repsIn(reps: Int, seconds: Int, kg: Double?)
     }
 
     public let workoutCount: Int
@@ -149,6 +151,25 @@ public struct ExerciseSummary: Equatable, Sendable {
         switch measure {
         case .time:
             best = sets.compactMap(\.seconds).max().map(Best.seconds)
+        case .repsAndTime:
+            let timed = sets.filter { $0.reps != nil && $0.seconds != nil }
+            // As the chart's first chip: most done, of equals the latest, then the shortest.
+            let counts = Dictionary(grouping: timed) { $0.seconds ?? 0 }
+                .mapValues { sets in
+                    (count: Set(sets.map(\.workoutStartedAt)).count, last: sets.map(\.workoutStartedAt).max() ?? .distantPast)
+                }
+            guard let seconds = counts.max(by: {
+                ($0.value.count, $0.value.last, -$0.key) < ($1.value.count, $1.value.last, -$1.key)
+            })?.key else {
+                best = nil
+                break
+            }
+            let ofTime = timed.filter { $0.seconds == seconds }
+            let top = ofTime.max { lhs, rhs in
+                (WorkoutVolume.of(weightKg: lhs.weightKg, reps: lhs.reps), lhs.reps ?? 0)
+                    < (WorkoutVolume.of(weightKg: rhs.weightKg, reps: rhs.reps), rhs.reps ?? 0)
+            }
+            best = top.map { .repsIn(reps: $0.reps ?? 0, seconds: seconds, kg: ($0.weightKg ?? 0) > 0 ? $0.weightKg : nil) }
         case .reps:
             let weighted = sets.compactMap { set -> (kg: Double, reps: Int)? in
                 guard let kg = set.weightKg, kg > 0, let reps = set.reps else { return nil }

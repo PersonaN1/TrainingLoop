@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import TipKit
 import TrainingLoopCore
 
 /// Form values for a new or edited custom exercise; saved only on "Done".
@@ -83,15 +84,18 @@ struct ExerciseEditorView: View {
                         Picker("Exercise Type", selection: $draft.measure) {
                             ForEach(Measure.allCases, id: \.self) { Text($0.title).tag($0) }
                         }
+                        .popoverTip(ExerciseTypesTip(), arrowEdge: .top)
                     }
                     Toggle("With Weight", isOn: $draft.weighted)
                 } header: {
                     Text("What to Record in a Set")
                 } footer: {
                     if measureLock == .history {
-                        Text("The type can't change: the exercise is already in your history.")
+                        Text("The type can't change: the exercise is already in your history. Duplicate it to record it another way.")
                     } else if measureLock == .workout {
                         Text("The type can't change while the exercise is in the running workout.")
+                    } else if draft.measure == .repsAndTime {
+                        Text("A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute.")
                     } else {
                         Text("Weight can be left empty — for example, pull-ups without a belt.")
                     }
@@ -274,6 +278,12 @@ struct BuiltinExerciseEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // The type of a built-in exercise is fixed (D8).
+                Section {
+                    LabeledContent("Exercise Type", value: exercise.measure.title)
+                } footer: {
+                    Text("Types: for reps, for time, reps and time. A built-in exercise's type can't change.")
+                }
                 Section {
                     MuscleChips(selection: $muscles, primary: exercise.primaryGroup)
                 } header: {

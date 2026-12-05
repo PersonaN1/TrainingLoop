@@ -12,6 +12,11 @@ public enum RecordMetric: Hashable, Sendable {
     case seconds
     /// The most weight × reps of one exercise in one workout.
     case volume
+    /// Reps in a set time (D27): the most reps of a set without weight in this many seconds.
+    case repsIn(seconds: Int)
+    /// Reps in a set time with weight: the most weight × reps of one set (its better side) in this
+    /// many seconds.
+    case setVolumeIn(seconds: Int)
 
     public static let repTargets = [1, 3, 5, 8, 10]
 
@@ -23,12 +28,25 @@ public enum RecordMetric: Hashable, Sendable {
         case .reps: 100
         case .seconds: 101
         case .volume: 102
+        case .repsIn(let seconds): 1_000 + seconds
+        case .setVolumeIn(let seconds): 100_000 + seconds
         }
     }
 
     /// The values one set reaches, on its better side (D23); volume is per workout, so it isn't here.
     public static func values(of set: PlannedSet) -> [RecordMetric: Double] {
-        set.sides.reduce(into: [:]) { values, side in
+        // Reps in a set time: sets of another time don't compare, and the time is no record (D27).
+        // A split set ran for one time; a side missing a value still counts only here.
+        if set.isRepsInTime, let seconds = set.seconds {
+            return set.sides.reduce(into: [:]) { values, side in
+                guard let reps = side.reps, reps > 0 else { return }
+                let time = side.seconds ?? seconds
+                let weight = side.weightKg ?? 0
+                let metric: RecordMetric = weight > 0 ? .setVolumeIn(seconds: time) : .repsIn(seconds: time)
+                values[metric] = max(values[metric] ?? 0, weight > 0 ? weight * Double(reps) : Double(reps))
+            }
+        }
+        return set.sides.reduce(into: [:]) { values, side in
             values.merge(sideValues(of: side), uniquingKeysWith: max)
         }
     }

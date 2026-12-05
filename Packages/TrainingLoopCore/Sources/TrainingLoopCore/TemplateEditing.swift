@@ -40,6 +40,8 @@ extension PlannedSet {
         switch measure {
         case .reps: PlannedSet(reps: 10)
         case .time: PlannedSet(seconds: 45)
+        // The reps are the result; a template plans the time only (D27).
+        case .repsAndTime: PlannedSet(seconds: 60)
         }
     }
 
@@ -131,8 +133,8 @@ extension TemplateDefinition {
         updateExercise(id) { exercise in
             exercise.exerciseID = exerciseID
             exercise.sets = exercise.sets.map { set in
-                let fits = measure == .reps ? set.reps != nil : set.seconds != nil
-                if fits { return set }
+                let fits = measure.recordsSeconds ? set.seconds != nil : set.reps != nil
+                if fits { return set.fitted(measure: measure, weighted: true, bothSides: set.bothSides) }
                 var converted = PlannedSet.default(for: measure)
                 converted.weightKg = set.weightKg
                 return converted
@@ -307,7 +309,9 @@ public struct SetsSummary: Equatable, Sendable {
         count = sets.count
         let reps = sets.compactMap(\.reps)
         let seconds = sets.compactMap(\.seconds)
-        if let low = reps.min(), let high = reps.max() {
+        // Reps in a set time plan the time (D27): reps saved from a workout are a result, not the plan.
+        let timed = sets.contains(where: \.isRepsInTime)
+        if !timed, let low = reps.min(), let high = reps.max() {
             value = .reps(low...high)
         } else if let low = seconds.min(), let high = seconds.max() {
             value = .seconds(low...high)

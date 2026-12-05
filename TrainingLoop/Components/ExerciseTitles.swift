@@ -69,6 +69,7 @@ extension Measure {
         switch self {
         case .reps: String(localized: "For Reps")
         case .time: String(localized: "For Time")
+        case .repsAndTime: String(localized: "Reps and Time")
         }
     }
 }
@@ -96,6 +97,9 @@ extension ExerciseSummary.Best {
             return reps.formatted()
         case .seconds(let seconds):
             return Duration.seconds(seconds).formatted(.time(pattern: .minuteSecond))
+        case .repsIn(let reps, let seconds, let kg):
+            let value = kg.map { unit.weightText($0) + " × \(reps)" } ?? reps.formatted()
+            return RepsInTimeText.text(value, seconds: seconds)
         }
     }
 }
@@ -135,5 +139,18 @@ extension View {
         } message: {
             Text("You can keep up to \(Limits.maxCustomExercises) custom exercises. Delete unused ones to add a new one.")
         }
+    }
+}
+
+/// "25 in 60 s", "16 kg × 25 in 60 s" (SPEC D27).
+enum RepsInTimeText {
+    static func text(_ value: String, seconds: Int) -> String {
+        String(localized: "\(value) in \(secondsText(seconds))")
+    }
+
+    /// "60 s", "1:30" from a minute and a half on.
+    static func secondsText(_ seconds: Int) -> String {
+        seconds < 90 ? String(localized: "\(seconds) s")
+            : Duration.seconds(seconds).formatted(.time(pattern: .minuteSecond))
     }
 }

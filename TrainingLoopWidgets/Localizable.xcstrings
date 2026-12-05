@@ -41,6 +41,16 @@
         }
       }
     },
+    "Enter the reps in TrainingLoop" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите повторы в TrainingLoop"
+          }
+        }
+      }
+    },
     "Mark Set Done" : {
       "localizations" : {
         "ru" : {
@@ -127,6 +137,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пропустить отдых"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старт"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стоп"
           }
         }
       }

@@ -277,8 +277,8 @@ struct SetSheet: View {
 
         var timeTotal: Int { minutes * 60 + seconds }
 
-        func isValid(_ measure: Measure) -> Bool {
-            measure == .reps ? SetRanges.reps.contains(reps) : SetRanges.seconds.contains(timeTotal)
+        func isValid(reps hasReps: Bool, time hasTime: Bool) -> Bool {
+            (!hasReps || SetRanges.reps.contains(reps)) && (!hasTime || SetRanges.seconds.contains(timeTotal))
         }
     }
 
@@ -301,8 +301,12 @@ struct SetSheet: View {
                                                unit: unit))
     }
 
+    /// Reps in a set time plan the time only; the reps are the result, kept once the set is done (D27).
+    private var hasReps: Bool { measure == .repsAndTime ? isDone : measure.recordsReps }
+    private var hasTime: Bool { measure.recordsSeconds }
+
     private var isValid: Bool {
-        left.isValid(measure) && (!isSplit || right.isValid(measure))
+        left.isValid(reps: hasReps, time: hasTime) && (!isSplit || right.isValid(reps: hasReps, time: hasTime))
     }
 
     var body: some View {
@@ -350,13 +354,13 @@ struct SetSheet: View {
     @ViewBuilder
     private func controls(_ input: Binding<SideInput>, header: Text?) -> some View {
         Section {
-            switch measure {
-            case .reps:
+            if hasReps {
                 Stepper(value: input.reps, in: SetRanges.reps) {
                     LabeledContent("Reps", value: input.wrappedValue.reps.formatted())
                         .monospacedDigit()
                 }
-            case .time:
+            }
+            if hasTime {
                 HStack(spacing: 0) {
                     Picker("Minutes", selection: input.minutes) {
                         ForEach(0..<60, id: \.self) { Text(String(localized: "\($0) min")).tag($0) }
@@ -400,8 +404,8 @@ struct SetSheet: View {
     }
 
     private func values(_ input: SideInput) -> PlannedSet {
-        PlannedSet(reps: measure == .reps ? input.reps : nil,
-                   seconds: measure == .time ? input.timeTotal : nil,
+        PlannedSet(reps: hasReps ? input.reps : nil,
+                   seconds: hasTime ? input.timeTotal : nil,
                    weightKg: weighted ? WeightInput.kilograms(from: input.weightText, unit: settings.weightUnit) : nil)
     }
 }

@@ -161,6 +161,18 @@ struct TextExportTests {
         #expect(export("ru").workout(sided).contains("Румынская тяга: Л 14 кг × 10 / П 12 кг × 9"))
     }
 
+    /// Reps in a set time (D27): "25 in 1:00", with weight "16 kg × 25 in 1:00".
+    @Test func workoutRepsInTime() {
+        let timed = TextExport.Workout(name: "Circuit", startedAt: date(10, 1), durationSeconds: 600, note: "",
+                                       definition: TemplateDefinition(items: [
+            .exercise(TemplateExercise(exerciseID: deadlift, sets: [
+                PlannedSet(reps: 25, seconds: 60), PlannedSet(reps: 25, seconds: 60, weightKg: 16),
+            ], restSeconds: 0)),
+        ]))
+        #expect(export("en").workout(timed).contains("Romanian Deadlift: 25 in 1:00, 16 kg × 25 in 1:00"))
+        #expect(export("ru").workout(timed).contains("Румынская тяга: 25 за 1:00, 16 кг × 25 за 1:00"))
+    }
+
     /// A set of both sides not split reads as one, its volume counts both (D23).
     @Test func workoutSetOfBothSides() {
         let pair = TextExport.Workout(name: "Arms", startedAt: date(10, 1), durationSeconds: 600, note: "",

@@ -12,6 +12,22 @@
         }
       }
     },
+    "%@ in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ за %2$@"
+          }
+        }
+      }
+    },
     "%@ kg" : {
       "localizations" : {
         "ru" : {
@@ -112,6 +128,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ т"
+          }
+        }
+      }
+    },
+    "%@ · set %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · подход %2$lld"
           }
         }
       }
@@ -448,6 +474,16 @@
         }
       }
     },
+    "A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подход идёт заданное время, а вы записываете, сколько повторов успели, — например, отжимания за минуту."
+          }
+        }
+      }
+    },
     "A template is a plan of one workout: exercises, sets and rest." : {
       "localizations" : {
         "ru" : {
@@ -598,6 +634,16 @@
         }
       }
     },
+    "All Records (%lld)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все рекорды (%lld)"
+          }
+        }
+      }
+    },
     "All sessions done, or a workout on a day without sessions." : {
       "localizations" : {
         "ru" : {
@@ -704,6 +750,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Штанга"
+          }
+        }
+      }
+    },
+    "Before" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ранее"
           }
         }
       }
@@ -1946,12 +2002,32 @@
         }
       }
     },
+    "How many reps?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сколько повторов?"
+          }
+        }
+      }
+    },
     "Ignore Silent Mode" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Игнорировать беззвучный режим"
+          }
+        }
+      }
+    },
+    "In %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За %@"
           }
         }
       }
@@ -3177,6 +3253,26 @@
         }
       }
     },
+    "Reps and Time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторы и время"
+          }
+        }
+      }
+    },
+    "Reps — squats. Time — a plank or wall sit, ▶ times the set. Reps and Time — push-ups in a minute: ▶ counts down, then you enter the reps." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторы — приседания. Время — планка или стульчик у стены, ▶ засекает подход. Повторы и время — отжимания за минуту: ▶ отсчитывает время, потом вы вводите повторы."
+          }
+        }
+      }
+    },
     "Reset Filter" : {
       "localizations" : {
         "ru" : {
@@ -3433,6 +3529,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подход %lld"
+          }
+        }
+      }
+    },
+    "Set Volume" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тоннаж подхода"
           }
         }
       }
@@ -3724,6 +3830,16 @@
         }
       }
     },
+    "Start Set Timer" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить таймер подхода"
+          }
+        }
+      }
+    },
     "Start the workout" : {
       "localizations" : {
         "ru" : {
@@ -3760,6 +3876,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Начало"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стоп"
+          }
+        }
+      }
+    },
+    "Stop Set Timer" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить таймер подхода"
           }
         }
       }
@@ -4043,6 +4179,16 @@
         }
       }
     },
+    "The type can't change: the exercise is already in your history. Duplicate it to record it another way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тип не меняется: упражнение уже есть в истории. Сделайте копию, чтобы записывать его иначе."
+          }
+        }
+      }
+    },
     "The week at the top of the Workouts tab. The Calendar tab stays either way." : {
       "localizations" : {
         "ru" : {
@@ -4103,6 +4249,16 @@
         }
       }
     },
+    "Three types of exercise" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Три типа упражнений"
+          }
+        }
+      }
+    },
     "Tick each set: the rest timer starts by itself and keeps running on the Lock Screen." : {
       "localizations" : {
         "ru" : {
@@ -4119,6 +4275,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время"
+          }
+        }
+      }
+    },
+    "Time is up" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время вышло"
           }
         }
       }
@@ -4188,7 +4354,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Две гантели или по одной руке: подход засчитывается каждой стороне. Если стороны сделали по-разному, смахните подход вправо или удерживайте его и разделите на Л и П."
+            "value" : "Включите, если вес или повторы на левой и правой стороне могут отличаться."
           }
         }
       }
@@ -4199,6 +4365,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дубли?"
+          }
+        }
+      }
+    },
+    "Types: for reps, for time, reps and time. A built-in exercise's type can't change." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типы: на повторы, на время, повторы и время. У встроенного упражнения тип поменять нельзя."
           }
         }
       }

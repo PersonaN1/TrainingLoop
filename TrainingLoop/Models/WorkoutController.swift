@@ -28,6 +28,7 @@ final class WorkoutController {
     /// Exercise names for the Live Activity; nil in previews, which then stay off the lock screen.
     private let context: ModelContext?
     private var restTask: Task<Void, Never>?
+    private var setTimerTask: Task<Void, Never>?
     private let audio: WorkoutAudio
     private let restNotification: RestNotification
     private let liveActivity = LiveActivityManager()
@@ -51,6 +52,7 @@ final class WorkoutController {
         liveActivity.adoptExisting(keep: workout != nil && settings.showOnLockScreen)
         syncActivity()
         scheduleRestEnd()
+        scheduleSetTimerEnd()
     }
 
     static var defaultFileURL: URL {
@@ -133,6 +135,12 @@ final class WorkoutController {
     private func apply(_ edit: (inout ActiveWorkout) -> Void, isActivity: Bool) {
         guard var workout else { return }
         edit(&workout)
+        // The timed set was deleted, replaced or ticked by hand: its timer goes with it (D27).
+        if let timer = workout.setTimer,
+           workout.position(of: timer.setID).map({ workout[$0].isDone }) ?? true {
+            workout.setTimer = nil
+            setTimerTask?.cancel()
+        }
         if isActivity { workout.lastActivityAt = .now }
         self.workout = workout
         persist()
@@ -306,6 +314,114 @@ final class WorkoutController {
         }
     }
 
+    // MARK: Set timer (SPEC D27)
+
+    var setTimer: ActiveWorkout.SetTimer? { workout?.setTimer }
+
+    /// The set's measure; reps when the exercise is unknown.
+    func measure(ofSet setID: UUID) -> Measure {
+        guard let workout, let position = workout.position(of: setID) else { return .reps }
+        return exerciseModel(workout.exercise(at: position).exerciseID)?.measure ?? .reps
+    }
+
+    /// ▶ on a set: counts down its time (template, last time, or what was typed). A rest still running
+    /// is over; another set's timer is dropped. A set on time without a time counts up from zero.
+    func startSetTimer(_ setID: UUID) {
+        guard let workout, let position = workout.position(of: setID), !workout[position].isDone else { return }
+        let measure = measure(ofSet: setID)
+        guard measure.hasSetTimer else { return }
+        let target = workout[position].value.seconds ?? (measure == .repsAndTime ? 60 : 0)
+        if workout.rest != nil { skipRest() }
+        change { workout in
+            workout.updateSet(setID) { set in
+                if set.entered.seconds == nil, set.value.seconds == nil, target > 0 { set.entered.seconds = target }
+            }
+            workout.setTimer = .init(setID: setID, startedAt: .now, targetSeconds: target)
+        }
+        scheduleSetTimerEnd()
+    }
+
+    /// "Stop": a set on time records the time done and ticks (the rest starts); reps in a set time keep
+    /// the set's time and ask for the reps (D27).
+    func stopSetTimer() {
+        guard let timer = setTimer else { return }
+        setTimerTask?.cancel()
+        restNotification.cancel()
+        audio.end()
+        if measure(ofSet: timer.setID) == .time {
+            let seconds = max(1, timer.elapsedSeconds(at: .now))
+            change { workout in
+                workout.setTimer = nil
+                workout.updateSet(timer.setID) { set in
+                    set.entered.seconds = seconds
+                    // A split set: the timer ran for one side's time, the right side may differ later.
+                    if set.entered.right != nil, set.entered.right?.seconds == nil { set.entered.right?.seconds = seconds }
+                }
+            }
+            toggle(timer.setID)
+        } else if timer.stoppedAt == nil {
+            change { $0.setTimer?.stoppedAt = .now }
+        }
+    }
+
+    /// The reps of a set in a set time, typed on the panel: the set is ticked with its set time.
+    func finishSetTimer(reps: Int) {
+        guard let timer = setTimer else { return }
+        let reps = min(max(reps, SetRanges.reps.lowerBound), SetRanges.reps.upperBound)
+        change { workout in
+            workout.setTimer = nil
+            workout.updateSet(timer.setID) { set in
+                set.entered.reps = reps
+                set.entered.seconds = timer.targetSeconds
+                if set.entered.right != nil {
+                    if set.entered.right?.reps == nil { set.entered.right?.reps = reps }
+                    set.entered.right?.seconds = timer.targetSeconds
+                }
+            }
+        }
+        toggle(timer.setID)
+    }
+
+    /// The panel's ✕: the set stays open, nothing is recorded.
+    func cancelSetTimer() {
+        setTimerTask?.cancel()
+        restNotification.cancel()
+        audio.end()
+        change { $0.setTimer = nil }
+    }
+
+    /// The 3-2-1 and the signal at zero, as at the end of a rest. Reps in a set time stop there; a set on
+    /// time counts on until "Stop".
+    private func scheduleSetTimerEnd() {
+        setTimerTask?.cancel()
+        guard let timer = setTimer, timer.stoppedAt == nil else { return }
+        let endsAt = timer.endsAt
+        let stops = measure(ofSet: timer.setID) == .repsAndTime
+        // Zero passed while the app was closed: no late signal.
+        guard endsAt.timeIntervalSinceNow > -2 else {
+            if stops { apply({ $0.setTimer?.stoppedAt = endsAt }, isActivity: false) }
+            return
+        }
+        audio.begin()
+        restNotification.schedule(at: endsAt, next: nil, title: String(localized: "Time is up"))
+        setTimerTask = Task { [weak self] in
+            for secondsLeft in [3, 2, 1] {
+                let cueAt = endsAt.addingTimeInterval(-TimeInterval(secondsLeft))
+                guard cueAt.timeIntervalSinceNow > -0.5 else { continue }
+                if cueAt.timeIntervalSinceNow > 0 { try? await Task.sleep(for: .seconds(cueAt.timeIntervalSinceNow)) }
+                guard !Task.isCancelled, let self else { return }
+                guard Date.now.timeIntervalSince(cueAt) < 1 else { continue }
+                self.audio.countdown(secondsLeft)
+            }
+            let delay = endsAt.timeIntervalSinceNow
+            if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }
+            guard !Task.isCancelled, let self, self.setTimer?.setID == timer.setID else { return }
+            let onTime = Date.now.timeIntervalSince(endsAt) < 2
+            if stops { self.apply({ $0.setTimer?.stoppedAt = endsAt }, isActivity: false) }
+            if onTime { self.audio.setTimeUp() } else { self.audio.end() }
+        }
+    }
+
     /// The app is back in front: restart audio an interruption may have stopped, and bring back an
     /// activity that couldn't be requested in the background or that the system ended.
     func appDidBecomeActive() {
@@ -414,6 +530,7 @@ final class WorkoutController {
 
     private func end() {
         restTask?.cancel()
+        setTimerTask?.cancel()
         restNotification.cancel()
         audio.end()
         liveActivity.end()
@@ -440,6 +557,11 @@ final class WorkoutController {
             adjustRest(by: 10)
         case .skipRest:
             skipRest()
+        case .startSetTimer:
+            guard finishingAt == nil, let workout, let position = workout.nextPosition else { return }
+            startSetTimer(workout[position].id)
+        case .stopSetTimer:
+            stopSetTimer()
         }
     }
 
@@ -470,7 +592,14 @@ final class WorkoutController {
                 start: rest.endsAt.addingTimeInterval(-TimeInterval(rest.totalSeconds)),
                 end: rest.endsAt, pausedLeft: rest.pausedLeft)
         }
-        guard let position = workout.nextPosition else {
+        // The timed set shows while its timer runs, even when it isn't the next one.
+        let timedPosition = workout.setTimer.flatMap { workout.position(of: $0.setID) }
+        let work = workout.setTimer.map { timer in
+            WorkoutActivityAttributes.ContentState.Work(
+                start: timer.startedAt, end: timer.endsAt,
+                countsOn: measure(ofSet: timer.setID) == .time, isStopped: timer.stoppedAt != nil)
+        }
+        guard let position = timedPosition ?? workout.nextPosition else {
             return .init(rest: rest, exerciseName: nil, setNumber: 0, setCount: 0, plan: "",
                          supersetNext: nil, canComplete: false)
         }
@@ -487,11 +616,12 @@ final class WorkoutController {
             let name = exerciseModel(workout.exercise(at: next).exerciseID)?.name ?? ""
             supersetNext = String(localized: "Superset · next \(name)")
         }
-        return .init(rest: rest, exerciseName: model?.name ?? String(localized: "Exercise"),
+        return .init(rest: rest, work: work, exerciseName: model?.name ?? String(localized: "Exercise"),
                      setNumber: position.set + 1, setCount: exercise.sets.count,
                      plan: planText(value, weighted: model?.weighted ?? true),
                      supersetNext: supersetNext,
-                     canComplete: workout[position].canTick(measure: model?.measure ?? .reps))
+                     canComplete: workout[position].canTick(measure: model?.measure ?? .reps),
+                     canStartTimer: model?.measure.hasSetTimer ?? false)
     }
 
     /// "62.5 kg × 8", "× 12", "45 s"; "L 14 kg × 10 · R 12 kg × 9" for a split set (D23).
@@ -502,7 +632,12 @@ final class WorkoutController {
     }
 
     private func sideText(_ value: PlannedSet, weighted: Bool) -> String {
-        if let seconds = value.seconds { return String(localized: "\(seconds) s") }
+        if let seconds = value.seconds {
+            // Reps in a set time: the time is the plan, the reps come after it (D27).
+            let time = String(localized: "\(seconds) s")
+            if weighted, let weight = value.weightKg { return "\(settings.weightUnit.weightText(weight)) · \(time)" }
+            return time
+        }
         guard let reps = value.reps else {
             return value.weightKg.map(settings.weightUnit.weightText) ?? ""
         }

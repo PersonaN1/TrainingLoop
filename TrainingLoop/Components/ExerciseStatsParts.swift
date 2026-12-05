@@ -47,13 +47,14 @@ extension ExerciseStats.Metric {
         case .maxReps: String(localized: "Max Reps")
         case .totalReps: String(localized: "Total Reps")
         case .maxSeconds: String(localized: "Max Time")
+        case .bestSetVolume: String(localized: "Set Volume")
         }
     }
 
     /// The chart's value in the units shown: pounds when chosen.
     func display(_ value: Double, unit: WeightUnit) -> Double {
         switch self {
-        case .bestWeight, .volume: unit.fromKilograms(value)
+        case .bestWeight, .volume, .bestSetVolume: unit.fromKilograms(value)
         case .maxReps, .totalReps, .maxSeconds: value
         }
     }
@@ -62,7 +63,7 @@ extension ExerciseStats.Metric {
     func text(_ value: Double, unit: WeightUnit) -> String {
         switch self {
         case .bestWeight: unit.weightText(value)
-        case .volume: HistoryFormat.volume(value, unit: unit)
+        case .volume, .bestSetVolume: HistoryFormat.volume(value, unit: unit)
         case .maxReps, .totalReps: TemplateFormat.reps(Int(value)...Int(value))
         case .maxSeconds: TemplateFormat.duration(Int(value))
         }
@@ -71,7 +72,7 @@ extension ExerciseStats.Metric {
     /// Reps and seconds: whole marks on the axis.
     var isCount: Bool {
         switch self {
-        case .bestWeight, .volume: false
+        case .bestWeight, .volume, .bestSetVolume: false
         case .maxReps, .totalReps, .maxSeconds: true
         }
     }
@@ -81,9 +82,9 @@ extension ExerciseStats.Metric {
     func axisText(_ shown: Double, unit: WeightUnit, tonnes: Bool) -> String {
         switch self {
         case .bestWeight: unit.weightText(unit.toKilograms(shown))
-        case .volume where tonnes:
+        case .volume where tonnes, .bestSetVolume where tonnes:
             String(localized: "\((shown / 1000).formatted(.number.precision(.fractionLength(0...1)))) t")
-        case .volume: HistoryFormat.volume(unit.toKilograms(shown), unit: unit)
+        case .volume, .bestSetVolume: HistoryFormat.volume(unit.toKilograms(shown), unit: unit)
         case .maxReps, .totalReps: TemplateFormat.reps(Int(shown)...Int(shown))
         case .maxSeconds: TemplateFormat.duration(Int(shown))
         }
@@ -95,7 +96,7 @@ extension ExerciseStats.Metric {
         let size = abs(delta)
         let text = switch self {
         case .bestWeight: unit.weightText(size)
-        case .volume: HistoryFormat.volume(size, unit: unit)
+        case .volume, .bestSetVolume: HistoryFormat.volume(size, unit: unit)
         case .maxReps, .totalReps: TemplateFormat.reps(Int(size)...Int(size))
         case .maxSeconds: TemplateFormat.duration(Int(size))
         }
@@ -114,6 +115,9 @@ enum StatsFormat {
     }
 
     private static func side(_ set: PlannedSet, equipment: Equipment, unit: WeightUnit) -> String {
+        if set.isRepsInTime, let seconds = set.seconds {
+            return RepsInTimeText.text(repsValue(set, equipment: equipment, unit: unit), seconds: seconds)
+        }
         if let seconds = set.seconds {
             return TemplateFormat.duration(seconds)
         }
@@ -121,6 +125,13 @@ enum StatsFormat {
         guard let weight = set.weightKg, weight > 0 else { return TemplateFormat.reps(reps...reps) }
         let sign = equipment == .bodyweight ? "+" : ""
         return sign + unit.weightText(weight) + " × \(reps)"
+    }
+
+    /// Reps in a set time without the time: "25", "16 kg × 25" (D27).
+    static func repsValue(_ set: PlannedSet, equipment: Equipment, unit: WeightUnit) -> String {
+        let reps = set.reps ?? 0
+        guard let weight = set.weightKg, weight > 0 else { return reps.formatted() }
+        return (equipment == .bodyweight ? "+" : "") + unit.weightText(weight) + " × \(reps)"
     }
 
     /// A workout's sets in one line: "60 kg × 10 · 70 kg × 5".
@@ -144,10 +155,45 @@ struct ExerciseChart: View {
     let unit: WeightUnit
     @Binding var metric: ExerciseStats.Metric
     @Binding var period: ChartPeriod
+    /// Reps in a set time: the chosen time (SPEC D27); nil for other measures, or for the most done.
+    var timed = false
+    @Binding var seconds: Int?
     @State private var selectedDate: Date?
 
+    /// The set times of the period, most done first (D27).
+    private var times: [ExerciseStats.TimeBest] {
+        timed ? stats.times(since: period.start()) : []
+    }
+
+    /// The chosen time while the period has it, else the period's most done one.
+    private var shownSeconds: Int? {
+        guard timed else { return nil }
+        let times = times
+        if let seconds, times.contains(where: { $0.seconds == seconds }) { return seconds }
+        return times.first?.seconds
+    }
+
+    /// A time done only without weight has no set volume (D27): its chart is reps.
+    private var shownMetrics: [ExerciseStats.Metric] {
+        guard timed, let shownSeconds, times.first(where: { $0.seconds == shownSeconds })?.isVolume == false else {
+            return metrics
+        }
+        return metrics.filter { $0 != .bestSetVolume }
+    }
+
+    private var shownMetric: ExerciseStats.Metric {
+        let shown = shownMetrics
+        return shown.contains(metric) ? metric : shown.first ?? metric
+    }
+
+    /// Reps in a set time chart one time; with none in the period there is nothing to chart.
+    private func allPoints() -> [ExerciseStats.Point] {
+        if timed, shownSeconds == nil { return [] }
+        return stats.points(shownMetric, seconds: shownSeconds)
+    }
+
     private var points: [ExerciseStats.Point] {
-        let all = stats.points(metric)
+        let all = allPoints()
         guard let start = period.start() else { return all }
         return all.filter { $0.date >= start }
     }
@@ -156,7 +202,7 @@ struct ExerciseChart: View {
     /// against a month ago.
     private var before: ExerciseStats.Point? {
         guard let start = period.start() else { return nil }
-        return stats.points(metric).last { $0.date < start }
+        return allPoints().last { $0.date < start }
     }
 
     /// The whole period through the end of today, so a month looks like a month even with two
@@ -188,12 +234,14 @@ struct ExerciseChart: View {
     var body: some View {
         let points = points
         VStack(alignment: .leading, spacing: 12) {
-            if metrics.count > 1 {
-                Picker("Chart", selection: $metric) {
-                    ForEach(metrics, id: \.self) { Text($0.title).tag($0) }
+            if shownMetrics.count > 1 {
+                Picker("Chart", selection: Binding(get: { shownMetric }, set: { metric = $0 })) {
+                    ForEach(shownMetrics, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
             }
+            // Even one time shows its chip: "25 reps" means nothing without it.
+            if !times.isEmpty { timeChips }
             header(points)
             if points.isEmpty {
                 Text("No workouts in this period")
@@ -210,13 +258,48 @@ struct ExerciseChart: View {
         .padding(.vertical, 4)
         .onChange(of: metric) { selectedDate = nil }
         .onChange(of: period) { selectedDate = nil }
+        .onChange(of: seconds) { selectedDate = nil }
+    }
+
+    /// Three most done times in order, the rest under "More" (DESIGN V17); the chosen one from there
+    /// takes the place of "More".
+    private var timeChips: some View {
+        let times = times
+        let front = times.prefix(3).sorted { $0.seconds < $1.seconds }
+        let rest = times.dropFirst(3).sorted { $0.seconds < $1.seconds }
+        let shown = shownSeconds
+        return HStack(spacing: 8) {
+            ForEach(front, id: \.seconds) { time in
+                Button { seconds = time.seconds } label: {
+                    TimeChip(text: RepsInTimeText.secondsText(time.seconds), isSelected: time.seconds == shown)
+                }
+            }
+            if !rest.isEmpty {
+                let chosen = rest.first { $0.seconds == shown }
+                Menu {
+                    ForEach(rest, id: \.seconds) { time in
+                        Button {
+                            seconds = time.seconds
+                        } label: {
+                            Text(verbatim: RepsInTimeText.secondsText(time.seconds) + " · "
+                                 + String(localized: "\(time.workoutCount) workouts"))
+                        }
+                    }
+                } label: {
+                    TimeChip(text: chosen.map { RepsInTimeText.secondsText($0.seconds) } ?? String(localized: "More"),
+                             isSelected: chosen != nil, hasMenu: true)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
     private func header(_ points: [ExerciseStats.Point]) -> some View {
         if let point = selected ?? points.last {
             VStack(alignment: .leading, spacing: 2) {
-                Text(metric.text(point.value, unit: unit))
+                Text(shownMetric.text(point.value, unit: unit))
                     .font(.system(.title, design: .rounded, weight: .semibold))
                     .monospacedDigit()
                 // A tapped point: its date and the sets behind it. Their space is kept when nothing is
@@ -224,7 +307,9 @@ struct ExerciseChart: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(StatsFormat.date(point.date))
                         .font(.subheadline.weight(.medium))
-                    Text(StatsFormat.sets(stats.sessions[point.session].sets, equipment: equipment, unit: unit))
+                    Text(StatsFormat.sets(stats.sessions[point.session].sets.filter {
+                        shownSeconds == nil || $0.seconds == shownSeconds
+                    }, equipment: equipment, unit: unit))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -236,7 +321,7 @@ struct ExerciseChart: View {
                 .accessibilityHidden(selected == nil)
                 .overlay(alignment: .topLeading) {
                     if selected == nil, let first = before ?? (points.count > 1 ? points.first : nil),
-                       let change = metric.changeText(point.value - first.value, unit: unit) {
+                       let change = shownMetric.changeText(point.value - first.value, unit: unit) {
                         Text(period.change(change))
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(point.value > first.value ? Color.rest : .secondary)
@@ -248,17 +333,17 @@ struct ExerciseChart: View {
     }
 
     private func chart(_ points: [ExerciseStats.Point]) -> some View {
-        let tonnes = metric == .volume && unit == .kg && points.contains { $0.value >= 1000 }
+        let tonnes = (shownMetric == .volume || shownMetric == .bestSetVolume) && unit == .kg && points.contains { $0.value >= 1000 }
         // Cups overlap on a crowded chart; the coral points still mark records.
         let showsCups = points.count <= 12
-        let axis = YAxis(points.map { metric.display($0.value, unit: unit) }, whole: metric.isCount)
+        let axis = YAxis(points.map { shownMetric.display($0.value, unit: unit) }, whole: shownMetric.isCount)
         return Chart {
             ForEach(points, id: \.session) { point in
-                let value = metric.display(point.value, unit: unit)
-                LineMark(x: .value("Date", point.date), y: .value(metric.title, value))
+                let value = shownMetric.display(point.value, unit: unit)
+                LineMark(x: .value("Date", point.date), y: .value(shownMetric.title, value))
                     .foregroundStyle(Color.accentColor)
                     .interpolationMethod(.monotone)
-                PointMark(x: .value("Date", point.date), y: .value(metric.title, value))
+                PointMark(x: .value("Date", point.date), y: .value(shownMetric.title, value))
                     .foregroundStyle(point.isRecord ? Color.record : Color.accentColor)
                     .symbolSize(point.isRecord ? 70 : 30)
                     .annotation(position: .top, spacing: 2) {
@@ -291,7 +376,7 @@ struct ExerciseChart: View {
             AxisMarks(position: .leading, values: axis.marks) { value in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let shown = value.as(Double.self) { Text(metric.axisText(shown, unit: unit, tonnes: tonnes)) }
+                    if let shown = value.as(Double.self) { Text(shownMetric.axisText(shown, unit: unit, tonnes: tonnes)) }
                 }
             }
         }
@@ -316,7 +401,27 @@ struct ExerciseChart: View {
             }
         }
         .frame(height: 200)
-        .accessibilityLabel(metric.title)
+        .accessibilityLabel(shownMetric.title)
+    }
+}
+
+/// A set time to chart (DESIGN V17): a capsule, sea-blue when chosen.
+private struct TimeChip: View {
+    let text: String
+    let isSelected: Bool
+    var hasMenu = false
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Text(text).monospacedDigit()
+            if hasMenu { Image(systemName: "chevron.down").font(.caption2.weight(.semibold)) }
+        }
+        .font(.subheadline.weight(.medium))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .foregroundStyle(isSelected ? Color.white : Color.primary)
+        .background(isSelected ? Color.accentColor : Color(.tertiarySystemFill), in: Capsule())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

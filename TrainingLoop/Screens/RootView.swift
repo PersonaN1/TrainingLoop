@@ -154,6 +154,8 @@ private extension View {
 extension Color {
     /// Rest is green in both apps (DESIGN V1).
     static let rest = Color(red: 0x1E / 255, green: 0x8E / 255, blue: 0x52 / 255)
+    /// The set timer is sea blue, as the set card of the Live Activity (DESIGN V17).
+    static let work = Color(red: 0x0E / 255, green: 0x7C / 255, blue: 0x9E / 255)
     /// Coral means a record (DESIGN V7): this for icons and 🏆, `recordText` for text on white.
     static let record = Color(red: 0xFF / 255, green: 0x6B / 255, blue: 0x52 / 255)
     /// Dark coral keeps ~4.5:1 on white; on a dark background the bright one reads better.

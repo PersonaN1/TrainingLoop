@@ -23,12 +23,16 @@ public struct ExerciseStats: Sendable {
         case maxReps
         case totalReps
         case maxSeconds
+        /// Reps in a set time with weight (D27): the most weight × reps of one set, its better side.
+        case bestSetVolume
 
-        /// The chart's choices: weight first (V7); no 1RM chart.
+        /// The chart's choices: weight first (V7); no 1RM chart. Reps in a set time chart one time at
+        /// a time (`points(_:seconds:)`), the set's volume first when weighted (D27).
         public static func available(measure: Measure, weighted: Bool) -> [Metric] {
             switch measure {
             case .time: [.maxSeconds]
             case .reps: weighted ? [.bestWeight, .volume] : [.maxReps, .totalReps]
+            case .repsAndTime: weighted ? [.bestSetVolume, .maxReps] : [.maxReps]
             }
         }
 
@@ -41,6 +45,7 @@ public struct ExerciseStats: Sendable {
             case .maxReps: sides.compactMap(\.reps).max().map(Double.init)
             case .totalReps: Double(sides.compactMap(\.reps).reduce(0, +))
             case .maxSeconds: sides.compactMap(\.seconds).max().map(Double.init)
+            case .bestSetVolume: sides.map { WorkoutVolume.of(weightKg: $0.weightKg, reps: $0.reps) }.max()
             }
             guard let value, value > 0 else { return nil }
             return value
@@ -84,9 +89,10 @@ public struct ExerciseStats: Sendable {
     }
 
     /// One point per workout that has a value, oldest first; the peak is the record.
-    public func points(_ metric: Metric) -> [Point] {
+    /// `seconds` keeps only the sets of that time (reps in a set time, D27).
+    public func points(_ metric: Metric, seconds: Int? = nil) -> [Point] {
         var points = sessions.indices.compactMap { index in
-            metric.value(of: sessions[index].sets).map {
+            metric.value(of: sets(of: sessions[index], seconds: seconds)).map {
                 Point(session: index, date: sessions[index].date, value: $0, isRecord: false)
             }
         }
@@ -104,9 +110,12 @@ public struct ExerciseStats: Sendable {
             .map { Highlight(value: $0.set?.weightKg ?? 0, set: $0.set, date: $0.date) }
     }
 
-    /// The highest Epley estimate (`OneRepMax`): a reference value, never a record.
+    /// The highest Epley estimate (`OneRepMax`): a reference value, never a record. Reps in a set time
+    /// aren't estimated (D27).
     public var estimatedMax: Highlight? {
-        best { set in set.weightKg.flatMap { weight in set.reps.flatMap { OneRepMax.estimate(weightKg: weight, reps: $0) } } }
+        best(of: { !$0.isRepsInTime }) { set in
+            set.weightKg.flatMap { weight in set.reps.flatMap { OneRepMax.estimate(weightKg: weight, reps: $0) } }
+        }
     }
 
     public var maxReps: Highlight? {
@@ -139,11 +148,56 @@ public struct ExerciseStats: Sendable {
         }
     }
 
-    /// The set side with the highest score; the earliest wins a tie.
-    private func best(_ score: (PlannedSet) -> Double?) -> Highlight? {
+    private func sets(of session: Session, seconds: Int?) -> [PlannedSet] {
+        guard let seconds else { return session.sets }
+        return session.sets.filter { $0.seconds == seconds }
+    }
+
+    /// One time of reps in a set time (D27): how often it was done and its best set.
+    public struct TimeBest: Equatable, Sendable {
+        public var seconds: Int
+        public var workoutCount: Int
+        public var lastDate: Date
+        /// Reps, or weight × reps when some set of this time had weight; `set` is its better side.
+        public var best: Highlight
+        public var isVolume: Bool
+    }
+
+    /// Each set time of reps in a set time, most done first, of equals the latest (D27). `since` keeps the
+    /// workouts from that date on, for the chart's period; records use all.
+    public func times(since: Date? = nil) -> [TimeBest] {
+        var result: [Int: TimeBest] = [:]
+        for session in sessions where since.map({ session.date >= $0 }) ?? true {
+            let bySeconds = Dictionary(grouping: session.sets.filter(\.isRepsInTime)) { $0.seconds ?? 0 }
+            for (seconds, sets) in bySeconds {
+                var entry = result[seconds] ?? TimeBest(seconds: seconds, workoutCount: 0, lastDate: session.date,
+                                                        best: Highlight(value: 0, set: nil, date: session.date),
+                                                        isVolume: false)
+                entry.workoutCount += 1
+                entry.lastDate = max(entry.lastDate, session.date)
+                for side in sets.flatMap(\.sides) {
+                    let volume = WorkoutVolume.of(weightKg: side.weightKg, reps: side.reps)
+                    if volume > 0, !entry.isVolume {
+                        entry.isVolume = true
+                        entry.best = Highlight(value: 0, set: nil, date: session.date)
+                    }
+                    let value = entry.isVolume ? volume : Double(side.reps ?? 0)
+                    if value > entry.best.value { entry.best = Highlight(value: value, set: side, date: session.date) }
+                }
+                result[seconds] = entry
+            }
+        }
+        return result.values.sorted {
+            ($0.workoutCount, $0.lastDate, -$0.seconds) > ($1.workoutCount, $1.lastDate, -$1.seconds)
+        }
+    }
+
+    /// The set side with the highest score; the earliest wins a tie. `sets` picks whole sets: a side of a
+    /// split set alone may miss a value its set has.
+    private func best(of sets: (PlannedSet) -> Bool = { _ in true }, _ score: (PlannedSet) -> Double?) -> Highlight? {
         var result: Highlight?
         for session in sessions {
-            for set in session.sets.flatMap(\.sides) {
+            for set in session.sets.filter(sets).flatMap(\.sides) {
                 guard let value = score(set), value > (result?.value ?? -.infinity) else { continue }
                 result = Highlight(value: value, set: set, date: session.date)
             }
