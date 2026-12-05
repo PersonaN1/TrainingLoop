@@ -278,6 +278,16 @@ struct BuiltinExerciseEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // The type of a built-in exercise is fixed (D8); a set's time lives in the set, not here.
+                Section {
+                    LabeledContent("Exercise Type", value: exercise.measure.title)
+                } footer: {
+                    if exercise.measure.recordsSeconds {
+                        Text("A set's time is set in the workout, in the Sec column, or in a template. Duplicate the exercise to record it another way.")
+                    } else {
+                        Text("Duplicate the exercise to record it another way.")
+                    }
+                }
                 Section {
                     MuscleChips(selection: $muscles, primary: exercise.primaryGroup)
                 } header: {
