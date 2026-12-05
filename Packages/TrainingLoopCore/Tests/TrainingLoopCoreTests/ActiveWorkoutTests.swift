@@ -202,7 +202,16 @@ struct ActiveWorkoutTests {
     @Test func survivesJSON() throws {
         var workout = workout()
         workout.rest = .init(endsAt: start.addingTimeInterval(90), totalSeconds: 90)
+        workout.updateExercise(workout.items[0].exercises[0].id) { $0.note = "Felt the knee" }
         let data = try JSONEncoder().encode(workout)
         #expect(try JSONDecoder().decode(ActiveWorkout.self, from: data) == workout)
+    }
+
+    /// A workout saved before exercise comments came (1.2) still opens, with none.
+    @Test func exerciseWithoutNoteDecodes() throws {
+        let json = #"{"id":"\#(UUID())","exerciseID":"\#(UUID())","restSeconds":90,"sets":[]}"#
+        let exercise = try JSONDecoder().decode(ActiveWorkout.Exercise.self, from: Data(json.utf8))
+        #expect(exercise.note == "")
+        #expect(exercise.restSeconds == 90)
     }
 }

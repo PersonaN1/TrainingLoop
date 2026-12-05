@@ -36,6 +36,8 @@ final class AppSettings {
     var showOnLockScreen: Bool { didSet { store(showOnLockScreen, forKey: Key.showOnLockScreen) } }
     var keepScreenOn: Bool { didSet { store(keepScreenOn, forKey: Key.keepScreenOn) } }
     var theme: Theme { didSet { store(theme.rawValue, forKey: Key.theme) } }
+    /// The week strip at the top of the Workouts tab (SPEC D26); the Calendar tab stays either way.
+    var showWeekOnWorkouts: Bool { didSet { store(showWeekOnWorkouts, forKey: Key.showWeekOnWorkouts) } }
 
     private let defaults: UserDefaults
     /// `nil` in tests and previews. Without iCloud the store simply keeps nothing.
@@ -55,6 +57,7 @@ final class AppSettings {
             Key.ignoreSilentMode: true,
             Key.showOnLockScreen: true,
             Key.keepScreenOn: true,
+            Key.showWeekOnWorkouts: true,
         ])
         weightUnit = defaults.string(forKey: Key.weightUnit).flatMap(WeightUnit.init) ?? .kg
         defaultRestSeconds = defaults.integer(forKey: Key.defaultRestSeconds)
@@ -68,6 +71,7 @@ final class AppSettings {
         showOnLockScreen = defaults.bool(forKey: Key.showOnLockScreen)
         keepScreenOn = defaults.bool(forKey: Key.keepScreenOn)
         theme = defaults.string(forKey: Key.theme).flatMap(Theme.init) ?? .system
+        showWeekOnWorkouts = defaults.bool(forKey: Key.showWeekOnWorkouts)
         if let cloud { startCloudSync(cloud) }
     }
 
@@ -111,6 +115,7 @@ final class AppSettings {
             case Key.showOnLockScreen: if let v = value as? Bool { showOnLockScreen = v }
             case Key.keepScreenOn: if let v = value as? Bool { keepScreenOn = v }
             case Key.theme: if let v = (value as? String).flatMap(Theme.init) { theme = v }
+            case Key.showWeekOnWorkouts: if let v = value as? Bool { showWeekOnWorkouts = v }
             default: break
             }
         }
@@ -129,8 +134,9 @@ final class AppSettings {
         static let showOnLockScreen = "showOnLockScreen"
         static let keepScreenOn = "keepScreenOn"
         static let theme = "theme"
+        static let showWeekOnWorkouts = "showWeekOnWorkouts"
 
         static let all = [weightUnit, defaultRestSeconds, autoStartRest, soundSet, vibration, voicePrompts,
-                          ignoreSilentMode, showOnLockScreen, keepScreenOn, theme]
+                          ignoreSilentMode, showOnLockScreen, keepScreenOn, theme, showWeekOnWorkouts]
     }
 }

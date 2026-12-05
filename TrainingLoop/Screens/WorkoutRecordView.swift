@@ -120,6 +120,11 @@ struct WorkoutRecordView: View {
             SetLine(number: index + 1, set: set.planned, weighted: set.weightKg != nil, lastWeightKnown: false,
                     unit: settings.weightUnit)
         }
+        if !entry.note.isEmpty {
+            Label(entry.note, systemImage: "text.bubble")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

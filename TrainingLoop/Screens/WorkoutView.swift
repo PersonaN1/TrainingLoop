@@ -259,6 +259,10 @@ struct WorkoutView: View {
             }
             Button("Add Set", systemImage: "plus") { workouts.change { $0.addSet(to: exercise.id) } }
                 .font(.subheadline)
+            TextField("Comment", text: Binding(get: { exercise.note },
+                                               set: { workouts.setNote($0, of: exercise.id) }),
+                      axis: .vertical)
+                .font(.subheadline)
         }
     }
 

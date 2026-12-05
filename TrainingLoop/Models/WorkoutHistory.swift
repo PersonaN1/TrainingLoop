@@ -55,6 +55,9 @@ extension Workout {
     /// Replaces the exercises and sets with edited ones (D16) and updates the totals.
     /// Records are counted afresh by `refreshRecords` once saved.
     func setContents(_ definition: TemplateDefinition, context: ModelContext) {
+        // The editor knows nothing of exercise comments: each goes back to the same exercise, in order.
+        var notes: [UUID: [String]] = [:]
+        for entry in orderedEntries { notes[entry.exerciseID, default: []].append(entry.note) }
         for entry in entries ?? [] { context.delete(entry) }
         entries = []
         let completedAt = endedAt ?? startedAt
@@ -66,6 +69,10 @@ extension Workout {
                 entry.supersetGroup = superset == nil ? nil : group
                 entry.restWithinSeconds = superset?.restWithinSeconds
                 entry.restAfterSeconds = superset?.restAfterSeconds
+                if var queue = notes[exercise.exerciseID], !queue.isEmpty {
+                    entry.note = queue.removeFirst()
+                    notes[exercise.exerciseID] = queue
+                }
                 entries?.append(entry)
                 for (index, set) in exercise.sets.enumerated() {
                     let row = WorkoutSet(order: index, set, exerciseID: exercise.exerciseID, workoutStartedAt: startedAt)

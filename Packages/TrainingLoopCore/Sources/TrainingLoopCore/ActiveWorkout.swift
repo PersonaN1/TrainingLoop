@@ -53,12 +53,27 @@ public struct ActiveWorkout: Codable, Hashable, Sendable {
         public var exerciseID: UUID
         public var restSeconds: Int
         public var sets: [SetRow]
+        /// The user's comment under the sets (D7); kept with the workout.
+        public var note: String
 
-        public init(id: UUID = UUID(), exerciseID: UUID, restSeconds: Int, sets: [SetRow]) {
+        public init(id: UUID = UUID(), exerciseID: UUID, restSeconds: Int, sets: [SetRow], note: String = "") {
             self.id = id
             self.exerciseID = exerciseID
             self.restSeconds = restSeconds
             self.sets = sets
+            self.note = note
+        }
+
+        private enum CodingKeys: String, CodingKey { case id, exerciseID, restSeconds, sets, note }
+
+        /// A workout saved before notes came has none.
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            id = try container.decode(UUID.self, forKey: .id)
+            exerciseID = try container.decode(UUID.self, forKey: .exerciseID)
+            restSeconds = try container.decode(Int.self, forKey: .restSeconds)
+            sets = try container.decode([SetRow].self, forKey: .sets)
+            note = try container.decodeIfPresent(String.self, forKey: .note) ?? ""
         }
     }
 

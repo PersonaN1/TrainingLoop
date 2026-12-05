@@ -120,6 +120,15 @@ final class WorkoutController {
         apply(edit, isActivity: true)
     }
 
+    /// The comment under an exercise (D7): saved on every keystroke, but the Live Activity doesn't show it.
+    func setNote(_ note: String, of exerciseID: UUID) {
+        guard var workout else { return }
+        workout.updateExercise(exerciseID) { $0.note = note }
+        workout.lastActivityAt = .now
+        self.workout = workout
+        persist()
+    }
+
     /// A rest running out is not the user's doing, so it doesn't keep a forgotten workout going (D19).
     private func apply(_ edit: (inout ActiveWorkout) -> Void, isActivity: Bool) {
         guard var workout else { return }
@@ -350,6 +359,7 @@ final class WorkoutController {
                 entry.supersetGroup = superset == nil ? nil : group
                 entry.restWithinSeconds = superset?.restWithinSeconds
                 entry.restAfterSeconds = superset?.restAfterSeconds
+                entry.note = exercise.note.trimmingCharacters(in: .whitespacesAndNewlines)
                 record.entries?.append(entry)
                 for (index, set) in exercise.sets.enumerated() {
                     let row = WorkoutSet(order: index, set.value, exerciseID: exercise.exerciseID,

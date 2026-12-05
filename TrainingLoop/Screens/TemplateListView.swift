@@ -7,6 +7,7 @@ import TrainingLoopCore
 struct TemplateListView: View {
     @Environment(\.modelContext) private var context
     @Environment(WorkoutController.self) private var workouts
+    @Environment(AppSettings.self) private var settings
     /// Two devices can give templates the same index; the older one goes first (TECH T13).
     @Query(sort: [SortDescriptor(\Template.sortIndex), SortDescriptor(\Template.createdAt)])
     private var templates: [Template]
@@ -21,6 +22,7 @@ struct TemplateListView: View {
     @State private var startRequest: Session?
     private let introTip = TemplatesIntroTip()
     private let actionsTip = TemplateActionsTip()
+    private let weekTip = WeekToggleTip()
     /// How far "Start Free Workout" sits below the title (DESIGN V5).
     private static let freeWorkoutShift: CGFloat = 10
 
@@ -30,7 +32,9 @@ struct TemplateListView: View {
         NavigationStack {
             List(selection: $selection) {
                 if !editMode.isEditing {
-                    WeekPlanSection(startRequest: $startRequest)
+                    if settings.showWeekOnWorkouts {
+                        WeekPlanSection(startRequest: $startRequest)
+                    }
                     Section {
                         Button("Start Free Workout", systemImage: "play.fill") { workouts.startFree() }
                             .fontWeight(.semibold)
@@ -41,6 +45,7 @@ struct TemplateListView: View {
                         Section {
                             TipView(introTip).tipRow()
                             TipView(actionsTip).tipRow()
+                            TipView(weekTip).tipRow()
                         }
                     }
                 }

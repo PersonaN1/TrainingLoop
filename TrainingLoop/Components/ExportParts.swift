@@ -26,7 +26,7 @@ extension Locale {
 extension Workout {
     var exported: TextExport.Workout {
         TextExport.Workout(name: name, startedAt: startedAt, durationSeconds: durationSeconds, note: note,
-                           definition: definition)
+                           definition: definition, exerciseNotes: orderedEntries.map(\.note))
     }
 }
 

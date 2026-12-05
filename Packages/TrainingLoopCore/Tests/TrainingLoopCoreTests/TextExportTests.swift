@@ -120,6 +120,22 @@ struct TextExportTests {
         #expect(text.hasSuffix("Note: Knee fine"))
     }
 
+    /// An exercise's comment goes on the line under its sets; blank ones are left out.
+    @Test func workoutWithExerciseNotes() {
+        var workout = workout
+        workout.exerciseNotes = ["Deep enough", " ", "  Shaky at the end\n"]
+        let text = export("en").workout(workout)
+        #expect(text.contains("""
+            Superset
+            – Barbell Squat: 60 kg × 10, 62.5 kg × 8
+              Deep enough
+            – Pull-up: 8, +5 kg × 6
+
+            Plank: 0:45, 1:00
+              Shaky at the end
+            """))
+    }
+
     @Test func workoutInRussianPoundsWithoutNote() {
         var workout = workout
         workout.note = " "

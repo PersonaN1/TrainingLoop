@@ -768,6 +768,26 @@
         }
       }
     },
+    "Calendar here or not" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь здесь — по желанию"
+          }
+        }
+      }
+    },
+    "Calendar on Workouts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарь в «Тренировках»"
+          }
+        }
+      }
+    },
     "Calves" : {
       "localizations" : {
         "ru" : {
@@ -949,6 +969,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Свернуть"
+          }
+        }
+      }
+    },
+    "Comment" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Комментарий"
           }
         }
       }
@@ -4033,6 +4063,16 @@
         }
       }
     },
+    "The week at the top of the Workouts tab. The Calendar tab stays either way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделя вверху вкладки «Тренировки». Вкладка «Календарь» остаётся в любом случае."
+          }
+        }
+      }
+    },
     "Theme" : {
       "localizations" : {
         "ru" : {
@@ -4149,6 +4189,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Трицепс"
+          }
+        }
+      }
+    },
+    "Turn the week on this tab on or off in Settings → Calendar on Workouts. The Calendar tab stays." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неделю на этой вкладке можно включить или выключить: Настройки → Календарь в «Тренировках». Вкладка «Календарь» останется."
           }
         }
       }
