@@ -298,8 +298,9 @@ struct TemplateEditorView: View {
     /// Select mode: one row per exercise, with a stripe on superset ones, to reorder and to merge (DESIGN V6).
     private var reorderSection: some View {
         Section {
-            ForEach(draft.exercises) { exercise in
-                let supersetID = draft.supersetID(containing: exercise.id)
+            ForEach(FlatExerciseRow.rows(draft.items, id: \.id, isSuperset: \.isSuperset, exercises: \.exercises),
+                    id: \.exercise.id) { row in
+                let exercise = row.exercise
                 HStack {
                     Text(lookup.name(exercise.exerciseID))
                     Spacer()
@@ -307,12 +308,9 @@ struct TemplateEditorView: View {
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
-                .listRowBackground(supersetID == nil
-                                   ? AnyView(Color(.secondarySystemGroupedBackground))
-                                   : AnyView(SupersetRowBackground()))
+                .listRowBackground(row.background)
                 .deleteDisabled(true)
-                // A dropped row keeps its old background unless it becomes a new row.
-                .id("\(exercise.id)-\(supersetID?.uuidString ?? "")")
+                .id(row.listID)
                 .tag(exercise.id)
             }
             .onMove { draft.moveExercises(fromOffsets: $0, toOffset: $1) }
