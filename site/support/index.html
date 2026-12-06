@@ -85,6 +85,29 @@
       <p>Starting with version 1.2, sign in to the same iCloud account on the new iPhone: templates, exercises, History and settings sync by themselves. They are also part of your device backup, so restoring from an iCloud or computer backup works too.</p>
     </div>
 
+    <h2 id="android">Android</h2>
+    <div class="card">
+      <h2>The rest timer stops when the screen is off or the app is in the background</h2>
+      <p>Some phones close background apps to save battery. TrainingLoop runs a workout as a foreground service with a notification, but a strict battery mode can still stop it. Set the battery option for TrainingLoop to <b>No restrictions</b>:</p>
+      <ul>
+        <li><b>Any Android:</b> Settings → Apps → TrainingLoop → Battery → Unrestricted (or “Don't optimize”).</li>
+        <li><b>Xiaomi / Redmi / POCO (HyperOS, MIUI):</b> Settings → Apps → Manage apps → TrainingLoop → Battery saver → No restrictions. Also turn on Autostart for TrainingLoop.</li>
+        <li><b>Huawei / Honor:</b> Settings → Battery → App launch → TrainingLoop → switch to Manage manually and allow Auto-launch, Secondary launch and Run in background.</li>
+        <li><b>Samsung (One UI):</b> Settings → Apps → TrainingLoop → Battery → Unrestricted. Also remove TrainingLoop from Settings → Battery → Background usage limits → Sleeping apps.</li>
+      </ul>
+      <p>Menu names differ between versions. The app warns you before a workout if the battery setting is “Restricted”. See also <a href="https://dontkillmyapp.com">dontkillmyapp.com</a> for per-maker guides.</p>
+    </div>
+
+    <div class="card">
+      <h2>There is no workout notification</h2>
+      <p>On Android 13 and newer TrainingLoop asks for the notification permission. If you declined it, open Settings → Apps → TrainingLoop → Notifications and allow them. The permission is used only during a workout: for the notification with the rest countdown, the set timer and the next set, and for “Rest is over” when sounds are off or Silent Mode is followed. Also check that the “Show on Lock Screen” setting in TrainingLoop is on if you want to see it on a locked phone.</p>
+    </div>
+
+    <div class="card">
+      <h2>Where do I report an Android bug?</h2>
+      <p>Open an issue in the <a href="https://github.com/PersonaN1/TrainingLoop-Android/issues">Android repository</a> or write to <a href="https://t.me/setnewloop">@setnewloop</a> in Telegram. Please name the phone model, maker and Android version.</p>
+    </div>
+
     <h2>Privacy</h2>
     <p>TrainingLoop collects no data. Details: <a href="../privacy/">Privacy Policy</a>.</p>
   </article>
@@ -142,6 +165,29 @@
     <div class="card">
       <h2>Как перенести тренировки на новый iPhone?</h2>
       <p>Начиная с версии 1.2 войдите на новом iPhone в ту же учётную запись iCloud: шаблоны, упражнения, история и настройки синхронизируются сами. Ещё они входят в резервную копию устройства, так что восстановление из копии iCloud или компьютера тоже подойдёт.</p>
+    </div>
+
+    <h2 id="android">Android</h2>
+    <div class="card">
+      <h2>Таймер отдыха останавливается при выключенном экране или в фоне</h2>
+      <p>Некоторые телефоны закрывают фоновые приложения, чтобы экономить заряд. TrainingLoop ведёт тренировку как служба переднего плана с уведомлением, но строгий режим батареи всё равно может её остановить. Установите для TrainingLoop режим батареи <b>Без ограничений</b>:</p>
+      <ul>
+        <li><b>Любой Android:</b> «Настройки» → «Приложения» → TrainingLoop → «Батарея» → «Без ограничений» (или «Не оптимизировать»).</li>
+        <li><b>Xiaomi / Redmi / POCO (HyperOS, MIUI):</b> «Настройки» → «Приложения» → «Все приложения» → TrainingLoop → «Контроль активности» (или «Экономия заряда») → «Нет ограничений». Также включите «Автозапуск» для TrainingLoop.</li>
+        <li><b>Huawei / Honor:</b> «Настройки» → «Батарея» → «Запуск приложений» → TrainingLoop → переключите на «Управлять вручную» и разрешите автозапуск, косвенный запуск и работу в фоновом режиме.</li>
+        <li><b>Samsung (One UI):</b> «Настройки» → «Приложения» → TrainingLoop → «Батарея» → «Без ограничений». Также уберите TrainingLoop из «Настройки» → «Батарея» → «Ограничения фоновой работы» → «Неиспользуемые приложения» (спящие).</li>
+      </ul>
+      <p>Названия пунктов зависят от версии прошивки. Перед тренировкой приложение предупредит, если для него выбран режим «Ограничено». Руководства по производителям — на <a href="https://dontkillmyapp.com">dontkillmyapp.com</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Нет уведомления о тренировке</h2>
+      <p>На Android 13 и новее TrainingLoop запрашивает разрешение на уведомления. Если вы отказали, откройте «Настройки» → «Приложения» → TrainingLoop → «Уведомления» и разрешите их. Разрешение нужно только во время тренировки: для уведомления с отсчётом отдыха, таймером подхода и следующим подходом и для «Отдых окончен», когда звуки выключены или беззвучный режим не игнорируется. Чтобы видеть его на заблокированном телефоне, также проверьте, что в настройках TrainingLoop включено «Показывать на экране блокировки».</p>
+    </div>
+
+    <div class="card">
+      <h2>Куда сообщить об ошибке в Android-версии?</h2>
+      <p>Создайте обращение в <a href="https://github.com/PersonaN1/TrainingLoop-Android/issues">репозитории Android</a> или напишите в Telegram: <a href="https://t.me/setnewloop">@setnewloop</a>. Укажите модель телефона, производителя и версию Android.</p>
     </div>
 
     <h2>Конфиденциальность</h2>
