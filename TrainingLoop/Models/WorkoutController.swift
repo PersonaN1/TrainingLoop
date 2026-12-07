@@ -582,7 +582,10 @@ final class WorkoutController {
         if liveActivity.isRunning {
             liveActivity.update(state)
         } else {
-            liveActivity.start(.init(workoutName: workout.name, startedAt: workout.startedAt), state: state)
+            liveActivity.start(
+                .init(workoutName: workout.name, startedAt: workout.startedAt, language: AppLanguage.running),
+                state: state
+            )
         }
     }
 

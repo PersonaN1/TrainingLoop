@@ -60,6 +60,7 @@ struct SettingsView: View {
                             Text(theme.title).tag(theme)
                         }
                     }
+                    LanguageRow()
                     Toggle("Calendar on Workouts", isOn: $settings.showWeekOnWorkouts)
                         .onChange(of: settings.showWeekOnWorkouts) {
                             WeekToggleTip().invalidate(reason: .actionPerformed)
