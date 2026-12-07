@@ -10,6 +10,6 @@ let package = Package(
     ],
     targets: [
         .target(name: "TrainingLoopCore", resources: [.process("Exercises.xcstrings"), .process("Export.xcstrings")]),
-        .testTarget(name: "TrainingLoopCoreTests", dependencies: ["TrainingLoopCore"])
+        .testTarget(name: "TrainingLoopCoreTests", dependencies: ["TrainingLoopCore"], resources: [.copy("Fixtures")])
     ]
 )
