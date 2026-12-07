@@ -71,10 +71,14 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
 
     public var workoutName: String
     public var startedAt: Date
+    /// The app's interface language ("en", "ru"): the widget extension only knows the system one (SPEC D28).
+    /// Optional, so an activity started by an older build still decodes.
+    public var language: String?
 
-    public init(workoutName: String, startedAt: Date) {
+    public init(workoutName: String, startedAt: Date, language: String? = nil) {
         self.workoutName = workoutName
         self.startedAt = startedAt
+        self.language = language
     }
 }
 #endif

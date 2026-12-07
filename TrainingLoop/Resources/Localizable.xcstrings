@@ -1019,6 +1019,16 @@
         }
       }
     },
+    "Close the app in the App Switcher and open it again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закройте приложение в переключателе приложений и откройте снова."
+          }
+        }
+      }
+    },
     "Collapse" : {
       "localizations" : {
         "ru" : {
@@ -2203,12 +2213,39 @@
         }
       }
     },
+    "Language" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык"
+          }
+        }
+      }
+    },
     "Last Time" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прошлый раз"
+          }
+        }
+      }
+    },
+    "language.system" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системный"
           }
         }
       }
@@ -4145,6 +4182,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Упражнения или подходы отличаются от «%@». Изменения веса и повторов не учитываются."
+          }
+        }
+      }
+    },
+    "The language changes after a restart" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык сменится после перезапуска"
           }
         }
       }
