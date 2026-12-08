@@ -13,11 +13,11 @@ public enum ShipmentError: Error, Hashable, Sendable {
     case tooLarge
 }
 
-/// A shipment as a link: `https://personan1.github.io/s#` + base64url of [format version] + raw DEFLATE of the
+/// A shipment as a link: `https://personan1.github.io/TrainingLoop/s#` + base64url of [format version] + raw DEFLATE of the
 /// JSON (TECH T14, coach-research docs/SHIPMENT-FORMAT.md). The part after `#` never reaches a server.
 public enum ShipmentCodec {
     public static let version: UInt8 = 1
-    public static let linkPrefix = "https://personan1.github.io/s#"
+    public static let linkPrefix = "https://personan1.github.io/TrainingLoop/s#"
     /// Characters a link may take: a Telegram message holds 4096, the coach's own text needs the rest.
     public static let linkBudget = 3500
     /// Unpacked JSON larger than this is refused; a full week of templates is under 10 KB.

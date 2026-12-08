@@ -111,7 +111,7 @@ struct ShipmentCodecTests {
     @Test func roundTrip() throws {
         let shipment = Self.sample()
         let link = try ShipmentCodec.link(for: shipment)
-        #expect(link.hasPrefix("https://personan1.github.io/s#"))
+        #expect(link.hasPrefix("https://personan1.github.io/TrainingLoop/s#"))
         #expect(try ShipmentCodec.shipment(from: try #require(URL(string: link))) == shipment)
     }
 
@@ -183,7 +183,7 @@ struct ShipmentCodecTests {
     }
 
     @Test func linkWithoutFragmentIsNotAShipment() throws {
-        let url = try #require(URL(string: "https://personan1.github.io/s"))
+        let url = try #require(URL(string: "https://personan1.github.io/TrainingLoop/s/"))
         #expect(throws: ShipmentError.notAShipment) { try ShipmentCodec.shipment(from: url) }
     }
 

@@ -118,7 +118,7 @@ SwiftData хранит данные в личной базе CloudKit польз
 
 ### T14. Отправка от тренера: формат ссылки
 
-Тренер (приложение TrainingLoop Coach) передаёт Шаблоны и Занятия ссылкой `https://personan1.github.io/s#…`; всё после `#` на сервер не уходит. Подробный формат и решения — в coach-research (docs/SHIPMENT-FORMAT.md, PLAN, ADR 0001).
+Тренер (приложение TrainingLoop Coach) передаёт Шаблоны и Занятия ссылкой `https://personan1.github.io/TrainingLoop/s#…`; всё после `#` на сервер не уходит. Подробный формат и решения — в coach-research (docs/SHIPMENT-FORMAT.md, PLAN, ADR 0001).
 
 - `Shipment` и `ShipmentCodec` в `TrainingLoopCore` — без SwiftData, их же возьмёт приложение тренера. Приём в модели (экран предпросмотра, сопоставление упражнений и Шаблонов) — отдельным шагом.
 - Байты: `[версия формата = 1] + raw DEFLATE (RFC 1951) JSON`, всё в base64url без `=`. Сжатие — `COMPRESSION_ZLIB` фреймворка Compression: это голый DEFLATE, его читает `DecompressionStream("deflate-raw")` в браузере.
@@ -126,6 +126,8 @@ SwiftData хранит данные в личной базе CloudKit польз
 - Ошибки (`ShipmentError`): `notAShipment` — нет данных или не base64url; `damaged` — обрезано по дороге или ссылки внутри не сходятся; `newerVersion` — версия, номер упражнения или Мера новее приложения; `tooLarge` — распаковка больше 256 КБ. Длинные тексты обрезаются до лимитов D15.
 - Бюджет ссылки — 3500 символов (предел сообщения Telegram 4096 минус текст тренера), `ShipmentCodec.fill` — заполнение для индикатора.
 - Общие тестовые ссылки `Tests/TrainingLoopCoreTests/Fixtures/shipments-v1.json` делает `tools/shipment_fixtures.py` (упаковывает zlib из Python — другая реализация DEFLATE, плюс одна ссылка, упакованная Swift). Их же читает тест декодера веб-страницы. Случаи v1 после выпуска не меняются, новые дописываются в конец.
+- Страница `site/s/` (публикуется вместе с сайтом, workflow Pages) показывает Отправку текстом тому, у кого нет TrainingLoop: `shipment.js` раскодирует данные в браузере по тем же правилам, `page.js` рисует. `catalog.json` — встроенные упражнения по номерам с названиями RU/EN, его пишет `tools/export_catalog.py site/s/catalog.json`; CI сверяет его с каталогом. Тесты страницы — `node --test site-tests/shipment.test.mjs` на тех же общих ссылках.
+- Universal Links: файл `/.well-known/apple-app-site-association` может лежать только в корне домена, поэтому он живёт в отдельном репозитории `PersonaN1/PersonaN1.github.io` (только этот файл и страница-указатель) и открывает в TrainingLoop пути `/TrainingLoop/s`. В приложении нужен entitlement `applinks:personan1.github.io` (шаг приёма Отправки). Путь `/TrainingLoop/s` и формат v1 не меняются: ссылки живут в переписках.
 
 ## Структура репозитория
 
@@ -139,7 +141,9 @@ TrainingLoop/                    ← корень git, remote PersonaN1/Training
 ├── TrainingLoopTests/           ← тесты приложения (сохранение, пересчёт, бенчмарк)
 ├── TrainingLoopUITests/         ← UI smoke-тест
 ├── Packages/TrainingLoopCore/   ← домен, статистика, движок отдыха, звук + тесты
-├── site/                        ← GitHub Pages: privacy, support (позже)
+├── site/                        ← GitHub Pages: лендинг, privacy, support, s/ — страница Отправки тренера (T14)
+├── site-tests/                  ← node --test: декодер страницы на общих тестовых ссылках
+├── tools/                       ← генераторы тестовых ссылок и каталога для страницы (T14)
 ├── docs/                        ← SPEC, DESIGN, TECH, EXERCISES, adr/
 └── .github/workflows/           ← CI
 ```

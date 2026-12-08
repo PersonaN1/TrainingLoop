@@ -1,6 +1,6 @@
 """Built-in exercises by number with RU/EN names and measure, for the shipment web page (TECH T14):
 the page shows a coach's link as text without its own copy of the catalog.
-Run from the repository root: python3 tools/export_catalog.py <out.json>"""
+Run from the repository root: python3 tools/export_catalog.py site/s/catalog.json"""
 import json, re, sys
 
 CORE = "Packages/TrainingLoopCore/Sources/TrainingLoopCore/"
