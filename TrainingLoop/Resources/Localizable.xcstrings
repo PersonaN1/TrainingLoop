@@ -5124,6 +5124,16 @@
         }
       }
     },
+    "Yours: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вас: %@"
+          }
+        }
+      }
+    },
     "~%lld min" : {
       "localizations" : {
         "ru" : {

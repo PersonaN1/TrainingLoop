@@ -209,7 +209,8 @@ private struct TemplateCard: View {
                 }
             }
             .font(.subheadline)
-            Text(TemplateFormat.footer(definition, lastPerformedAt: template.lastPerformedAt))
+            Text(TemplateFormat.footer(definition, lastPerformedAt: template.lastPerformedAt,
+                                       coachName: template.coachName))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

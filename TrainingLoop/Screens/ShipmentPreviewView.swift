@@ -148,6 +148,11 @@ struct ShipmentPreviewView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if step.status == .editedByTrainee {
+                if let mine = step.storedName, mine != step.name {
+                    Text("Yours: \(mine)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
                 Picker("You changed it too", selection: Binding(
                     get: { choices[step.id] ?? .replace },
                     set: { choices[step.id] = $0 })) {
@@ -155,6 +160,7 @@ struct ShipmentPreviewView: View {
                     Text("Keep mine, add the coach's as new").tag(ShipmentImport.Choice.keepMine)
                 }
                 .pickerStyle(.menu)
+                .labelsHidden()
             }
             ForEach(([step.note].compactMap { $0 } + step.exerciseNotes).filter { !$0.isEmpty }, id: \.self) { note in
                 Text(note)
