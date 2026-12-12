@@ -1,0 +1,334 @@
+[
+ {
+  "name": "minimal",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukolShZRVcrZYLJJCUrQx2lomIgZWSgo1QMkStSsrLQUSpXsjIzqNXBxjUDc80NamNrY3WUMlOA1jg6ujo7lge6OaUnezoH5vu4OBr4u5QDrcsDuWHuhX0XNl_YoQTUAAA",
+  "json": {
+   "c": "Алексей",
+   "t": [
+    {
+     "id": "AAECAwQFBgcICQoLDA0ODw",
+     "n": "Ноги",
+     "i": [
+      {
+       "b": 1,
+       "st": [
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 6,
+         "w": 70
+        }
+       ],
+       "rs": 120
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "full",
+  "payload": "AXVTXW8SQRT9K5N5dTWz24K4b3xsLUptaRsTY3goywTWLl1dltDakJSS-lITte81xl-AFoS20P6FmX_kmdkNhRgf2L1zOfeec8_eOaYutan4Km7FSNzIHp7XRPyUJwhmYiRPqEH3FeISiSF-t_ILWbEJ4jvxSwzEb5VBfkoQjmQPLyLuUT_RzVCCDi1qvz2mNWpbzEqbFssY1MOJFvOOVzwq-y88N3i5E4SlPGuXOihoUts0V5lBI6CyWSef7ZTXcnW3mC8HpUKWbRY6tGsstDRZ0nKj4BxtfCybr965q5u7wdOtAnu8pVoeqCm-QdIVSRFxI6a0W9H9oczTzypIgVOU4l4MZF-MxUCNNRMTMZZ9YhLZQ6cQ45gZELbi6pDaKYN2kGRMiVo4W09S3YrOoebZQ4mlqUIFiZFpBdqmtq7OzHPLEOg9RKD77cX9Qkg3wdaKLVY0S8Ispt1Ps6RYC8SglvEv1rSgtaKA2sn_2J44eYnvfyUm5JHy8k7vSezcDyzFWExh2Qz_DIjJSHySfXmqP9rc7ZVYRHpZBVvQ4OScHeew_Hqt4b55vh1U13OMr881XKgFlWc0mQ31HOkgavAQkDpit8HRWe8TDfn7Vvagtus1ucq0UUCbXi2fQKLQc4GglaT5d3kq_kD3FPNgAbD2eA30tFj5z_ITNuRMz6NI93kU-bzKfT9h9nm9tUA8Z_zQ3qupU91vR_yB7UKeq50TQ3muedTqiSFR9wku6-t4rS4STInCNtcboQJ49Rc",
+  "json": {
+   "c": "Алексей Тренер",
+   "k": "Неделя 3: добавляем вес в приседе",
+   "x": [
+    {
+     "n": "Отжимания на кольцах",
+     "m": "repsAndTime",
+     "g": "chest",
+     "mu": [
+      "midChest",
+      "triceps"
+     ],
+     "e": "other"
+    },
+    {
+     "n": "Выпады назад с гирей",
+     "m": "reps",
+     "w": true,
+     "g": "legs",
+     "mu": [
+      "quads",
+      "glutes"
+     ],
+     "e": "kettlebell",
+     "sd": true
+    }
+   ],
+   "t": [
+    {
+     "id": "AAECAwQFBgcICQoLDA0ODw",
+     "n": "Ноги + кор",
+     "nt": "Разминка 10 минут",
+     "i": [
+      {
+       "b": 1,
+       "st": [
+        {
+         "r": 5,
+         "w": 100
+        },
+        {
+         "r": 5,
+         "w": 102.5
+        }
+       ],
+       "rs": 180,
+       "nt": "пауза внизу 1 с"
+      },
+      {
+       "x": 1,
+       "st": [
+        {
+         "r": 10,
+         "w": 16,
+         "2": 1
+        },
+        {
+         "r": 10,
+         "w": 16,
+         "R": {
+          "r": 8,
+          "w": 16
+         }
+        }
+       ],
+       "rs": 90
+      },
+      {
+       "ss": [
+        {
+         "x": 0,
+         "st": [
+          {
+           "r": 20,
+           "s": 60
+          }
+         ],
+         "rs": 0
+        },
+        {
+         "b": 2,
+         "st": [
+          {
+           "r": 12
+          }
+         ],
+         "rs": 0
+        }
+       ],
+       "ri": 15,
+       "ra": 90
+      }
+     ]
+    },
+    {
+     "id": "EBESExQVFhcYGRobHB0eHw",
+     "n": "Верх",
+     "i": [
+      {
+       "b": 3,
+       "st": [
+        {
+         "r": 10
+        }
+       ],
+       "rs": 60
+      }
+     ]
+    }
+   ],
+   "s": [
+    {
+     "id": "ICEiIyQlJicoKSorLC0uLw",
+     "d": 20261208,
+     "m": 1140,
+     "t": "AAECAwQFBgcICQoLDA0ODw"
+    },
+    {
+     "id": "MDEyMzQ1Njc4OTo7PD0-Pw",
+     "d": 20261210,
+     "n": "Бег 5 км"
+    }
+   ]
+  }
+ },
+ {
+  "name": "unknown keys are skipped",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukolShZRVcrZYLJJCUrQx2lomIgZWSgo1QMkStSsrLQUSpXsjIzqNXBxjUDc80NamNrY3WUMlOA1jg6ujo7lge6OaUnezoH5vu4OBr4u5QDrcsDuWHuhX0XNl_YAeQWArl5qeVKII1VVUDrDHWMYmsB",
+  "json": {
+   "c": "Алексей",
+   "t": [
+    {
+     "id": "AAECAwQFBgcICQoLDA0ODw",
+     "n": "Ноги",
+     "i": [
+      {
+       "b": 1,
+       "st": [
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 6,
+         "w": 70
+        }
+       ],
+       "rs": 120
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "name": "newer format version",
+  "payload": "AqtWSlayUrow4cLuC1sv7LrYCCR3KukolShZRVcrZYLJJCUrQx2lomIgZWSgo1QMkStSsrLQUSpXsjIzqNXBxjUDc80NamNrY3WUMlOA1jg6ujo7lge6OaUnezoH5vu4OBr4u5QDrcsDuWHuhX0XNl_YoQTUAAA",
+  "error": "newerVersion"
+ },
+ {
+  "name": "newer built-in exercise",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukolShZRVcrZYLJJCUrSyDQUSoqVrIyM9BRKobIFilZmdbG1sbqKGWmAM1wdHR1diwPdHNKT_Z0Dsz3cXE08HcpB5qVB7Jg7oV9FzZf2KEE1AAA",
+  "error": "newerVersion"
+ },
+ {
+  "name": "newer measure",
+  "payload": "AXVTXW_TMBT9K5ZfCcjJ1lLy1o-MFTq2bggJoT60qdWGZSskqboxVVpXjZchAXsfQvyCwlrabe32F-x_xLETulaIhyT2zb3nnHt8fURdalPxRdyIkbiWPbyviPghj7GYiZE8pgbdVRkXCAzx3MjPZMUmWN-Kn2IgfqkI4lOC5Uj28CHiDvUTDYYSIITUfnNE69S2mJU2LZYxqIcdLeYdr3hY9p95buv5Tiso5Vm71EHBHrVNc5UZNEJWNuvks53yWq7hFvPlVqmQZZuFDu0aC5AmSyA3Cs7hxoey-eKtu7r5svV4q8AebinIfdXFV0i6JCkirsWUdisaH8o8_a6BFHmKUtyJgeyLsRiotmZiIsayT0wie0AK0I6ZAWEYVwfUThm0gyBjStTC3nqU6lZ0DDVP7kssTRWolDgzrZK2qa2rM_PYcgr0HmCh8aoxXgDpJtjC2GJFsyTMYtr9NEuKtUA0ahn_5poWtFZUonbyP7YnTl7g_C_FhDxQXt7qOYmd-46hGIspLJvhz4CYjMQ72Zcn-tDmbq_EItLLKtiCBifn7DgH5VdrTff10-1WbT3H-Ppcw7kaUHlKk95QzxFuRU0eIKWBtdvkQNbzROteGFX3Xa62bWTTPa-eT_5HgefydyGtJMjf5In4DdFTNIPTx8zjM9CtYt4_yY8Yj1PdjGLc5VHk8xr3_YTW540wYQ0U7F_G9-1qXe0afjvi92zn8kwNnBjKM82j5k4MibpMsFjfxSt1i-BIFLS5Hge1gFF_AA",
+  "error": "newerVersion"
+ },
+ {
+  "name": "cut short",
+  "payload": "AXVTXW8SQRT9K5N5dTWz24K4b3xsLUptaRsTY3goywTWLl1dltDakJSS-lITte81xl-AFoS20P6FmX_kmdkNhRgf2L1zOfeec8_eOaYutan4Km7FSNzIHp7XRPyUJwhmYiRPqEH3FeISiSF-t_ILWbEJ4jvxSwzEb5VBfkoQjmQPLyLuUT_RzVCCDi1qvz2mNWpbzEqbFssY1MOJFvOOVzwq-y88N3i5E4SlPGuXOihoUts0V5lBI6CyWSef7ZTXcnW3mC8HpUKWbRY6tGsstDRZ0nKj4BxtfCybr965q5u7wdOtAnu8pVoeqCm-QdIVSRFxI6a0W9H9oczTzypIgVOU4l4MZF-MxUCNNRMTMZZ9YhLZQ6cQ45gZELbi6pDaKYN2kGRMiVo4W09S3YrOoebZQ4mlqUIFiZFpBdqmtq7OzHPLEOg9RKD77cX9Qkg3wdaKLVY0S8Ispt1Ps6RYC8SglvEv1rSgtaKA2sn_2J44eYnvfyUm5JHy8k7vSezcDyzFWExh2Qz_DIjJSHySfXmqP9rc7ZVYRHpZBVvQ4OScHeew_Hqt4b55vh1U13OMr881XKgFlWc0mQ31HOkgavAQkDpit8HRWe8TDfn7Vvagtus1ucq0UUCbXi2fQKLQc4GglaT5d3kq_kD3FPNgAbD2eA30tFj5z_ITNuRMz6NI93kU-bzKfT9h9nm9tUA8Z_zQ3qupU91vR_yB7UKeq50",
+  "error": "damaged"
+ },
+ {
+  "name": "session without its template",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukoFStZRVcrpShZGRkYmRkaGVjoKGUCeUqezq6ZnpWBOV6ZyfnewflFPs4GpT7lQA0lQElXJ9dg14rAMLeM5Ej3oPwkDyeDVI9ypdpYsDTQvEwwmaRkZaijVAS0Amgw0CqIXJGSFdCSciUrM4NaHWxcMzDX3KA2FmQg2DWOjq7OjuWBbk7pyZ7Ogfk-Lo4G_i4g1-SB_DT3wr4Lmy_sANpfCwA",
+  "error": "damaged"
+ },
+ {
+  "name": "custom exercise index out of range",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukolShZRVcrZYLJomIlKwMdpWKQWKyOUgWQVwukM1OAGh0dXZ0dywPdnNKTPZ0D831cHA38XcqBBuSBTJ17Yd-FzRd2KNXG1gIA",
+  "error": "damaged"
+ },
+ {
+  "name": "not base64url",
+  "payload": "abc$%",
+  "error": "notAShipment"
+ },
+ {
+  "name": "empty",
+  "payload": "",
+  "error": "notAShipment"
+ },
+ {
+  "name": "packed by Swift",
+  "payload": "AXWSy07CQBSGX6U56y6mA9TSnRdAUTFKIiamCy5jUykovYiGNMGwZGF0z8YnIAIBY9RXmL6RZ6Y1KomLNjN___Ofb05nAE0wgT_HQ77g73wRD0GFtpAmKMzxeYsflAyKPpjnA2iBSQnVNUoMFRzcwbZb6YfB1U41UypTR-vWi5d73iYWdMDUCVEhQNOFUdg9PTi7qW4dEVKzN7KHTu2uD5H6OzGfJlZa-y7VSOE4LBU7pNntlQuVjo2JXcH1iEwziCwZjESOfDfA1NAgevFPPo1HfMmnCn_BM634Mh5htYcn0AwE8pNCD8ycCn0UCYksgSIc-R8DlZmeMCQ-XZhOwJS1RqJlozULgt2CSWRePcnzkFHDXr7_zUoTnD8wlMgh6ykMujLrLtxkc_jZEl3krP4ZbDqrCf_gM76CFAoTGMptFgQuazDXRZ-NgstsP_lh4LFruQzRDb2w3hI72w0D5oOVpj7FYzFjPo_HSnyviA7y-ryKW4JQgRcyOQ2xQNYv",
+  "json": {
+   "c": "Тренер",
+   "k": "Неделя 3",
+   "s": [
+    {
+     "d": 20261208,
+     "id": "ClNwutoDS3GJ2i1naFjIrA",
+     "m": 600,
+     "t": "f8EHVLXvSBO00Wg74MiWyw"
+    },
+    {
+     "d": 20261209,
+     "id": "NdKl210EQuGFm0cnqJENmg",
+     "n": "Бег"
+    }
+   ],
+   "t": [
+    {
+     "i": [
+      {
+       "b": 1,
+       "nt": "пауза внизу",
+       "rs": 180,
+       "st": [
+        {
+         "r": 5,
+         "w": 100
+        }
+       ]
+      },
+      {
+       "rs": 90,
+       "st": [
+        {
+         "2": 1,
+         "r": 10,
+         "w": 16
+        },
+        {
+         "R": {
+          "r": 8,
+          "w": 14
+         },
+         "r": 10,
+         "w": 16
+        }
+       ],
+       "x": 0
+      },
+      {
+       "ra": 90,
+       "ri": 15,
+       "ss": [
+        {
+         "b": 2,
+         "rs": 0,
+         "st": [
+          {
+           "r": 20,
+           "s": 60
+          }
+         ]
+        },
+        {
+         "b": 3,
+         "rs": 0,
+         "st": [
+          {
+           "s": 45
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "id": "f8EHVLXvSBO00Wg74MiWyw",
+     "n": "Ноги"
+    }
+   ],
+   "x": [
+    {
+     "e": "kettlebell",
+     "g": "legs",
+     "m": "reps",
+     "mu": [
+      "quads",
+      "glutes"
+     ],
+     "n": "Выпады с гирей",
+     "sd": true,
+     "w": true
+    }
+   ]
+  }
+ }
+]
