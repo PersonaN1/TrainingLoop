@@ -20,6 +20,8 @@ final class Session {
     var templateID: UUID?
     /// Coach who sent it; nil for the user's own sessions.
     var coachName: String?
+    /// The coach's own ID (`ci`, SPEC D29); nil for the user's sessions and for links made without it.
+    var coachID: UUID?
     var createdAt: Date = Date.now
     var updatedAt: Date = Date.now
 

@@ -524,6 +524,16 @@
         }
       }
     },
+    "Accept" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Принять"
+          }
+        }
+      }
+    },
     "Add" : {
       "localizations" : {
         "ru" : {
@@ -664,6 +674,26 @@
         }
       }
     },
+    "Already here" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже есть"
+          }
+        }
+      }
+    },
+    "Already yours" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже есть у вас"
+          }
+        }
+      }
+    },
     "An estimate of the most weight you could lift once, made from a set of several reps." : {
       "localizations" : {
         "ru" : {
@@ -714,12 +744,52 @@
         }
       }
     },
+    "Ask your coach to send it again: long messages sometimes get cut on the way." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите тренера прислать её заново: длинные сообщения иногда обрезаются по дороге."
+          }
+        }
+      }
+    },
+    "Ask your coach to send the whole link." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите тренера прислать ссылку целиком."
+          }
+        }
+      }
+    },
+    "Ask your coach to send the workouts in several links." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите тренера отправить тренировки несколькими ссылками."
+          }
+        }
+      }
+    },
     "Back" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Спина"
+          }
+        }
+      }
+    },
+    "Back from the Archive" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернётся из Архива"
           }
         }
       }
@@ -1545,6 +1615,16 @@
         }
       }
     },
+    "Done, stays as it is" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проведено, не меняется"
+          }
+        }
+      }
+    },
     "Dots in the Calendar" : {
       "localizations" : {
         "ru" : {
@@ -1671,6 +1751,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Расчётный 1ПМ"
+          }
+        }
+      }
+    },
+    "Everything from this link is already here." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё из этой ссылки уже есть."
           }
         }
       }
@@ -1851,6 +1941,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "от %@"
+          }
+        }
+      }
+    },
+    "From Your Coach" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "От тренера"
           }
         }
       }
@@ -2108,6 +2208,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохраните в историю"
+          }
+        }
+      }
+    },
+    "Keep mine, add the coach's as new" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить мою, добавить от тренера"
           }
         }
       }
@@ -2620,6 +2730,16 @@
         }
       }
     },
+    "New" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое"
+          }
+        }
+      }
+    },
     "New Exercise" : {
       "localizations" : {
         "ru" : {
@@ -2666,6 +2786,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новая тренировка"
+          }
+        }
+      }
+    },
+    "New, as “%@”" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое, как «%@»"
           }
         }
       }
@@ -2920,6 +3050,16 @@
         }
       }
     },
+    "Notes are shown here only: TrainingLoop doesn't keep them in workouts yet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заметки видны только здесь: TrainingLoop пока не хранит их в тренировках."
+          }
+        }
+      }
+    },
     "Nothing is lost: the workout stays open. Try again." : {
       "localizations" : {
         "ru" : {
@@ -3006,6 +3146,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Только выполненные"
+          }
+        }
+      }
+    },
+    "Open App Store" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть App Store"
           }
         }
       }
@@ -3276,6 +3426,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Заменить упражнение"
+          }
+        }
+      }
+    },
+    "Replace with the coach's" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заменить версией тренера"
           }
         }
       }
@@ -3646,6 +3806,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поделиться тренировками за период"
+          }
+        }
+      }
+    },
+    "shipment.template.new" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая"
           }
         }
       }
@@ -4196,6 +4372,26 @@
         }
       }
     },
+    "The link is damaged" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылка повреждена"
+          }
+        }
+      }
+    },
+    "The link is too large" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылка слишком большая"
+          }
+        }
+      }
+    },
     "The template was deleted. Start begins a free workout under this name; the session gets its template back when it returns." : {
       "localizations" : {
         "ru" : {
@@ -4256,6 +4452,26 @@
         }
       }
     },
+    "There are too many custom exercises to add these. Delete some and open the link again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много своих упражнений, чтобы добавить эти. Удалите ненужные и откройте ссылку снова."
+          }
+        }
+      }
+    },
+    "There are too many workouts to add these. Delete some and open the link again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком много тренировок, чтобы добавить эти. Удалите ненужные и откройте ссылку снова."
+          }
+        }
+      }
+    },
     "There is nothing to save." : {
       "localizations" : {
         "ru" : {
@@ -4282,6 +4498,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Эти упражнения уже составляют суперсет."
+          }
+        }
+      }
+    },
+    "This link has no workout" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В ссылке нет тренировки"
+          }
+        }
+      }
+    },
+    "This link was made by a newer version. Update the app to open it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ссылка сделана в более новой версии. Обновите приложение, чтобы открыть её."
           }
         }
       }
@@ -4456,6 +4692,26 @@
         }
       }
     },
+    "Update TrainingLoop" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновите TrainingLoop"
+          }
+        }
+      }
+    },
+    "Updated by the coach" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренер изменил"
+          }
+        }
+      }
+    },
     "Upper Chest" : {
       "localizations" : {
         "ru" : {
@@ -4622,6 +4878,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Что записывать в подходе"
+          }
+        }
+      }
+    },
+    "Will be updated" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновится"
+          }
+        }
+      }
+    },
+    "Will show in Exercises again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снова появится в Упражнениях"
           }
         }
       }
@@ -4824,6 +5100,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно хранить до %lld шаблонов. Удалите старые, чтобы добавить новый."
+          }
+        }
+      }
+    },
+    "You changed it too" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы тоже меняли"
           }
         }
       }
