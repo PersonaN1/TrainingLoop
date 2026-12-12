@@ -16,6 +16,7 @@ enum Deduplication {
         mergeExercises(context)
         mergeExampleTemplates(context)
         mergeSessions(context)
+        mergeCoachTemplates(context)
         renameClashingCustoms(context)
         if context.hasChanges { context.saveOrReport() }
     }
@@ -42,9 +43,43 @@ enum Deduplication {
                 kept.name = latest.name
                 kept.templateID = latest.templateID
                 kept.coachName = latest.coachName
+                kept.coachID = latest.coachID
                 kept.updatedAt = latest.updatedAt
             }
             for copy in copies where copy !== kept { context.delete(copy) }
+        }
+    }
+
+    // MARK: Coach templates
+
+    /// One shipment accepted on two devices: templates with the coach's `id` (SPEC D29). The oldest row stays and
+    /// takes the latest edit; workouts and sessions refer to the template by `id`, so nothing else moves.
+    @MainActor
+    private static func mergeCoachTemplates(_ context: ModelContext) {
+        let templates: [Template]
+        do {
+            templates = try context.fetch(FetchDescriptor<Template>(predicate: #Predicate { $0.coachName != nil }))
+        } catch {
+            Persistence.report("Fetching coach templates for merging failed", error)
+            return
+        }
+        for copies in Dictionary(grouping: templates, by: \.id).values where copies.count > 1 {
+            let kept = copies.min { ($0.createdAt, $0.sortIndex) < ($1.createdAt, $1.sortIndex) }!
+            let latest = copies.max { ($0.updatedAt, $0.sortIndex) < ($1.updatedAt, $1.sortIndex) }!
+            if latest !== kept {
+                kept.name = latest.name
+                kept.definitionData = latest.definitionData
+                kept.receivedData = latest.receivedData
+                kept.coachName = latest.coachName
+                kept.coachID = latest.coachID
+                kept.updatedAt = latest.updatedAt
+            }
+            for copy in copies where copy !== kept {
+                if let performed = copy.lastPerformedAt, performed > kept.lastPerformedAt ?? .distantPast {
+                    kept.lastPerformedAt = performed
+                }
+                context.delete(copy)
+            }
         }
     }
 
