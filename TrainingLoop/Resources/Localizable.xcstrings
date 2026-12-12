@@ -1099,6 +1099,16 @@
         }
       }
     },
+    "Coach: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренер: %@"
+          }
+        }
+      }
+    },
     "Collapse" : {
       "localizations" : {
         "ru" : {

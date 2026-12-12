@@ -44,7 +44,7 @@ struct ShipmentPreviewView: View {
                         Text(comment)
                     }
                 } header: {
-                    Text("from \(plan.coachName)")
+                    Text("Coach: \(plan.coachName)")
                         .font(.headline)
                         .foregroundStyle(.primary)
                         .textCase(nil)
@@ -246,7 +246,7 @@ struct ShipmentErrorView: View {
     var body: some View {
         NavigationStack {
             ContentUnavailableView {
-                Label(title, systemImage: error == .newerVersion ? "arrow.down.app" : "link.badge.plus")
+                Label(title, systemImage: error == .newerVersion ? "arrow.down.app" : "exclamationmark.triangle")
             } description: {
                 Text(message)
             } actions: {
