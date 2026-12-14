@@ -6,6 +6,9 @@ import Foundation
 /// change meaning: a new field is optional, so an older reader skips it.
 public struct Shipment: Hashable, Sendable {
     public var coachName: String
+    /// The coach's own ID, made once by the coach app and kept in their iCloud: two coaches with one name stay
+    /// apart, and a renamed coach stays the same. Optional: links made before it have only the name.
+    public var coachID: UUID?
     /// The coach's note to this shipment; doesn't go into the templates.
     public var comment: String?
     /// The coach's own exercises the templates use; a template refers to one by its index here.
@@ -13,9 +16,10 @@ public struct Shipment: Hashable, Sendable {
     public var templates: [Template]
     public var sessions: [Session]
 
-    public init(coachName: String, comment: String? = nil, customExercises: [CustomExercise] = [],
+    public init(coachName: String, coachID: UUID? = nil, comment: String? = nil, customExercises: [CustomExercise] = [],
                 templates: [Template] = [], sessions: [Session] = []) {
         self.coachName = coachName
+        self.coachID = coachID
         self.comment = comment
         self.customExercises = customExercises
         self.templates = templates
@@ -137,12 +141,14 @@ public struct Shipment: Hashable, Sendable {
 
 extension Shipment: Codable {
     private enum Keys: String, CodingKey {
-        case coachName = "c", comment = "k", customExercises = "x", templates = "t", sessions = "s"
+        case coachName = "c", coachID = "ci", comment = "k", customExercises = "x", templates = "t", sessions = "s"
     }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
         coachName = try c.decode(String.self, forKey: .coachName)
+        // Optional: one that doesn't read is left out rather than failing the shipment.
+        coachID = (try? c.decodeIfPresent(String.self, forKey: .coachID)).flatMap { $0 }.flatMap(UUID.init(compact:))
         comment = try c.decodeIfPresent(String.self, forKey: .comment)
         customExercises = try c.decodeIfPresent([CustomExercise].self, forKey: .customExercises) ?? []
         templates = try c.decodeIfPresent([Template].self, forKey: .templates) ?? []
@@ -152,6 +158,7 @@ extension Shipment: Codable {
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: Keys.self)
         try c.encode(coachName, forKey: .coachName)
+        try c.encodeIfPresent(coachID.map(CompactUUID.init), forKey: .coachID)
         try c.encodeIfPresent(comment.nonEmpty, forKey: .comment)
         if !customExercises.isEmpty { try c.encode(customExercises, forKey: .customExercises) }
         if !templates.isEmpty { try c.encode(templates, forKey: .templates) }

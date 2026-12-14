@@ -76,6 +76,13 @@ def unpack(payload):
 
 cases.append({"name": "packed by Swift", "payload": SWIFT_MADE, "json": unpack(SWIFT_MADE)})
 
+# Added 12.12.2026: the coach's ID `ci` (optional; links without it keep reading).
+C1 = "QEFCQ0RFRkdISUpLTE1OTw"  # 40414243-4445-4647-4849-4a4b4c4d4e4f
+with_coach = {**minimal, "ci": C1}
+cases.append({"name": "coach ID", "payload": pack(with_coach), "json": with_coach})
+cases.append({"name": "coach ID that doesn't read is skipped", "payload": pack({**minimal, "ci": "short"}),
+              "json": minimal})
+
 with open(OUT, "w") as f:
     json.dump(cases, f, ensure_ascii=False, indent=1)
     f.write("\n")

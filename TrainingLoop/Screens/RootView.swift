@@ -8,7 +8,10 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// "Show Tips Again" rebuilds the tabs, so tips pick up their new IDs, and lands on Workouts.
     @AppStorage(TipsSetup.generationKey) private var tipsGeneration = 0
+    @Environment(\.modelContext) private var context
     @State private var router = AppRouter()
+    /// A coach's link that opened the app (SPEC D29).
+    @State private var incoming: IncomingShipment?
 
     var body: some View {
         @Bindable var workouts = workouts
@@ -51,6 +54,30 @@ struct RootView: View {
             UIApplication.shared.isIdleTimerDisabled = keepOn
         }
         .forgottenWorkoutAlert(whileOpen: false)
+        // Universal Link https://personan1.github.io/TrainingLoop/s#… (TECH T15).
+        .onOpenURL { open($0) }
+        .sheet(item: $incoming) { incoming in
+            switch incoming {
+            case .preview(let plan):
+                ShipmentPreviewView(plan: plan)
+                    .environment(router)
+            case .failure(let error):
+                ShipmentErrorView(error: error)
+            }
+        }
+        #if DEBUG
+        // `-OpenShipment <link>`: the simulator opens a link without Apple's check of the domain.
+        .task {
+            if let link = UserDefaults.standard.string(forKey: "OpenShipment"), let url = URL(string: link) { open(url) }
+        }
+        #endif
+    }
+
+    private func open(_ url: URL) {
+        guard let shipment = IncomingShipment.read(url, context: context) else { return }
+        // A sheet can't show over the running workout: it goes to the bar meanwhile.
+        workouts.isPresented = false
+        incoming = shipment
     }
 }
 

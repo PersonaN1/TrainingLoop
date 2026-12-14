@@ -158,9 +158,15 @@ async function main() {
   } catch {
     // Without the catalog built-in exercises show by number; the rest of the page still works.
   }
+  let payload = location.hash.slice(1);
+  try {
+    payload = decodeURIComponent(payload);
+  } catch {
+    // A stray "%" isn't an escape: the payload check below calls it "not a shipment", as the app does.
+  }
   let shipment;
   try {
-    shipment = await decodeShipment(decodeURIComponent(location.hash.slice(1)), catalog.length);
+    shipment = await decodeShipment(payload, catalog.length);
   } catch (error) {
     showError(error instanceof ShipmentError ? error.kind : "damaged");
     return;

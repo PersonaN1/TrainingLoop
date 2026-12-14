@@ -35,9 +35,10 @@ enum TemplateFormat {
                 HistoryFormat.volume(volume, unit: unit)].joined(separator: " · ")
     }
 
-    /// "~60 min · 3 days ago" or "~20 min · Not done yet" under a card.
-    static func footer(_ definition: TemplateDefinition, lastPerformedAt: Date?) -> String {
+    /// "~60 min · 3 days ago" or "~20 min · Not done yet" under a card; "from Alex · …" first for a coach's (D29).
+    static func footer(_ definition: TemplateDefinition, lastPerformedAt: Date?, coachName: String? = nil) -> String {
         var parts: [String] = []
+        if let coachName, !coachName.isEmpty { parts.append(String(localized: "from \(coachName)")) }
         if let minutes = definition.estimatedMinutes { parts.append(String(localized: "~\(minutes) min")) }
         if let lastPerformedAt {
             parts.append(lastPerformedAt.formatted(.relative(presentation: .named)))

@@ -16,6 +16,13 @@ final class Template {
     /// Key in `ExampleTemplates` of the example it was created as (SPEC D18); nil for the user's own
     /// templates and for copies. Finds the examples each device creates on its first launch (TECH T13).
     var exampleKey: String?
+    /// Coach who sent it (SPEC D29); nil for the user's own templates. `id` is then the coach's template ID, so a
+    /// second shipment of it finds it.
+    var coachName: String?
+    /// The coach's own ID (`ci`); nil for links made without it.
+    var coachID: UUID?
+    /// `ShipmentImport.Received` as JSON: the template as it came, to tell the user's edits from the coach's.
+    var receivedData: Data?
 
     init(name: String, definition: TemplateDefinition, sortIndex: Int) {
         self.name = name
@@ -37,5 +44,10 @@ final class Template {
             definitionData = (try? JSONEncoder().encode(newValue)) ?? Data()
             updatedAt = .now
         }
+    }
+
+    var received: ShipmentImport.Received? {
+        get { receivedData.flatMap { try? JSONDecoder().decode(ShipmentImport.Received.self, from: $0) } }
+        set { receivedData = newValue.flatMap { try? JSONEncoder().encode($0) } }
     }
 }

@@ -100,6 +100,7 @@ function read(raw) {
   obj(raw);
   return {
     coachName: str(raw.c),
+    coachId: typeof raw.ci === "string" && /^[A-Za-z0-9_-]{22}$/.test(raw.ci) ? raw.ci : undefined,
     comment: nonEmpty(optStr(raw.k)),
     customExercises: arr(raw.x).map(readCustom),
     templates: arr(raw.t).map(readTemplate),

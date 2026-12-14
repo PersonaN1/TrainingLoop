@@ -24,10 +24,15 @@ struct TemplatePreviewView: View {
         List {
             Section {
             } header: {
-                Text(TemplateFormat.summary(definition))
-                    .font(.subheadline)
-                    .textCase(nil)
-                    .monospacedDigit()
+                VStack(alignment: .leading, spacing: 2) {
+                    if let coach = template.coachName, !coach.isEmpty {
+                        Label("from \(coach)", systemImage: "person.crop.circle")
+                    }
+                    Text(TemplateFormat.summary(definition))
+                        .monospacedDigit()
+                }
+                .font(.subheadline)
+                .textCase(nil)
             }
             ForEach(definition.items) { item in
                 switch item {

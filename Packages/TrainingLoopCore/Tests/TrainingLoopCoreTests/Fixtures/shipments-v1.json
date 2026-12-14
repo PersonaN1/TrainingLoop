@@ -330,5 +330,72 @@
     }
    ]
   }
+ },
+ {
+  "name": "coach ID",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukoJWcCRQNd3ZwDDYLcgrJTPINDC3xCXA39Q8qBsiVKVtHVSplgMknJylBHqagYSBkZ6CgVQ-SKlKwsdJTKlazMDGp1sHHNwFxzg9rY2lgdpcwUoHWOjq7OjuWBbk7pyZ7Ogfk-Lo4G_i4g6_JALpx7Yd-FzRd2KAE1AAA",
+  "json": {
+   "c": "Алексей",
+   "t": [
+    {
+     "id": "AAECAwQFBgcICQoLDA0ODw",
+     "n": "Ноги",
+     "i": [
+      {
+       "b": 1,
+       "st": [
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 6,
+         "w": 70
+        }
+       ],
+       "rs": 120
+      }
+     ]
+    }
+   ],
+   "ci": "QEFCQ0RFRkdISUpLTE1OTw"
+  }
+ },
+ {
+  "name": "coach ID that doesn't read is skipped",
+  "payload": "AatWSlayUrow4cLuC1sv7LrYCCR3KukoJWcCRYsz8otKgJwSJavoaqVMMJmkZGWoo1RUDKSMDHSUiiFyRUpWFjpK5UpWZga1Oti4ZmCuuUFtbG2sjlJmCtB0R0dXZ8fyQDen9GRP58B8HxdHA3-XcqB1eSAHzb2w78LmCzuUgBoA",
+  "json": {
+   "c": "Алексей",
+   "t": [
+    {
+     "id": "AAECAwQFBgcICQoLDA0ODw",
+     "n": "Ноги",
+     "i": [
+      {
+       "b": 1,
+       "st": [
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 8,
+         "w": 60
+        },
+        {
+         "r": 6,
+         "w": 70
+        }
+       ],
+       "rs": 120
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

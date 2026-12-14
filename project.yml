@@ -57,6 +57,8 @@ targets:
         com.apple.developer.icloud-container-identifiers: [iCloud.io.github.personan1.trainingloop]
         com.apple.developer.icloud-services: [CloudKit]
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+        # Coach links https://personan1.github.io/TrainingLoop/s#… open the app (TECH T15).
+        com.apple.developer.associated-domains: ["applinks:personan1.github.io"]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop
