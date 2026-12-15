@@ -10,6 +10,8 @@ struct ShipmentCodecTests {
         let payload: String
         let json: JSONValue?
         let error: String?
+        /// The link's format, 1 when not given: how to read `json`.
+        let version: UInt8?
 
         var testDescription: String { name }
     }
@@ -40,7 +42,7 @@ struct ShipmentCodecTests {
             #expect(throws: Self.error(named: error)) { try ShipmentCodec.shipment(fromPayload: fixture.payload) }
         } else {
             let json = try #require(fixture.json)
-            let expected = try JSONDecoder().decode(Shipment.self, from: json.data)
+            let expected = try ShipmentCodec.shipment(fromJSON: json.data, format: fixture.version ?? 1)
             #expect(try ShipmentCodec.shipment(fromPayload: fixture.payload) == expected)
         }
     }
@@ -187,24 +189,119 @@ struct ShipmentCodecTests {
         #expect(throws: ShipmentError.notAShipment) { try ShipmentCodec.shipment(from: url) }
     }
 
-    // MARK: Size (coach-research PLAN, decision 24: a usual week fits one link)
+    // MARK: Size (coach-research PLAN: the link is 1000 characters at most, a week is green)
 
-    @Test func usualWeekFitsOneLink() throws {
-        let notes = ["темп 3-1-1", "локти не разводить", "пауза внизу 2 с", "последний подход до отказа", nil, nil]
-        let templates = (0..<6).map { t in
-            Shipment.Template(id: UUID(), name: "Тренировка \(t + 1)", items: (0..<7).map { e in
-                .exercise(.init(ref: .builtin((t * 7 + e) % 126 + 1),
+    static func week(templates count: Int = 3, exercises: Int = 5, weeks: Int = 1) -> Shipment {
+        let notes = ["темп 3-1-1", "локти не разводить", nil, nil, "последний подход до отказа"]
+        let templates = (0..<count).map { t in
+            Shipment.Template(id: UUID(), name: "Тренировка \(t + 1)", items: (0..<exercises).map { e in
+                .exercise(.init(ref: .builtin((t * exercises + e) % 126 + 1),
                                 sets: (0..<4).map { s in PlannedSet(reps: 12 - s * 2, weightKg: Double(40 + s * 5)) },
                                 restSeconds: 90, note: notes[(t + e) % notes.count]))
             })
         }
-        let sessions = templates.enumerated().map { i, template in
-            Shipment.Session(id: UUID(), day: CalendarDay(year: 2026, month: 12, day: 7 + i), minuteOfDay: 1140,
-                             templateID: template.id)
+        let sessions = (0..<weeks).flatMap { w in
+            templates.enumerated().map { i, template in
+                Shipment.Session(id: UUID(), day: CalendarDay(year: 2027, month: 1, day: 4 + w * 7 + i * 2),
+                                 minuteOfDay: 1140, templateID: template.id)
+            }
         }
-        let link = try ShipmentCodec.link(for: Shipment(coachName: "Алексей Тренер", comment: "Неделя 3",
-                                                        templates: templates, sessions: sessions))
-        #expect(ShipmentCodec.fill(of: link) < 0.8, "\(link.count) characters")
+        return Shipment(coachName: "Алексей Тренер", coachID: UUID(), comment: "Неделя 3: добавляем вес в приседе",
+                        templates: templates, sessions: sessions)
+    }
+
+    /// Three templates of five exercises and three sessions, with the coach's note: the green zone.
+    @Test func usualWeekIsGreen() throws {
+        let link = try ShipmentCodec.link(for: Self.week())
+        #expect(ShipmentCodec.zone(of: link) == .green, "\(link.count) characters")
+    }
+
+    /// The same templates for a month: the sessions add little.
+    @Test func monthOfUsualWeekFits() throws {
+        let link = try ShipmentCodec.link(for: Self.week(weeks: 4))
+        #expect(ShipmentCodec.zone(of: link) != .over, "\(link.count) characters")
+    }
+
+    @Test func zones() {
+        let link = { (count: Int) in String(repeating: "a", count: count) }
+        #expect(ShipmentCodec.zone(of: link(700)) == .green)
+        #expect(ShipmentCodec.zone(of: link(701)) == .yellow)
+        #expect(ShipmentCodec.zone(of: link(850)) == .yellow)
+        #expect(ShipmentCodec.zone(of: link(851)) == .red)
+        #expect(ShipmentCodec.zone(of: link(1000)) == .red)
+        #expect(ShipmentCodec.zone(of: link(1001)) == .over)
+        #expect(ShipmentCodec.fill(of: link(500)) == 0.5)
+    }
+
+    // MARK: Format 2: short IDs under the coach's ID
+
+    @Test func linkWithCoachIsFormat2AndShorter() throws {
+        let shipment = Self.week()
+        var withoutCoach = shipment
+        withoutCoach.coachID = nil
+        let short = try ShipmentCodec.payload(for: shipment)
+        let long = try ShipmentCodec.payload(for: withoutCoach)
+        #expect(Base64URL.decode(short)?.first == 2)
+        #expect(Base64URL.decode(long)?.first == 1)
+        // Six IDs, each 14 characters shorter before compression.
+        #expect(short.count <= long.count - 60, "\(short.count) vs \(long.count)")
+    }
+
+    /// The trainee keeps each ID under the coach's: the same template sent again comes with the same ID.
+    @Test func format2RoundTrip() throws {
+        var shipment = Self.sample()
+        let coachID = UUID()
+        shipment.coachID = coachID
+        let read = try ShipmentCodec.shipment(fromPayload: ShipmentCodec.payload(for: shipment))
+        var expected = shipment
+        expected.templates[0].id = shipment.templates[0].id.underCoach(coachID)
+        for i in expected.sessions.indices {
+            expected.sessions[i].id = shipment.sessions[i].id.underCoach(coachID)
+            expected.sessions[i].templateID = shipment.sessions[i].templateID?.underCoach(coachID)
+        }
+        #expect(read == expected)
+        #expect(try ShipmentCodec.shipment(fromPayload: ShipmentCodec.payload(for: shipment)) == read)
+        #expect(read.sessions[0].templateID == read.templates[0].id)
+    }
+
+    @Test func twoCoachesNeverShareAnID() throws {
+        let template = UUID()
+        #expect(template.underCoach(UUID()) != template.underCoach(UUID()))
+    }
+
+    /// Fixed value: the trainee's IDs must not change between versions (RFC 9562 version 5, checked in Python).
+    @Test func underCoachIsStable() throws {
+        let coach = try #require(UUID(uuidString: "40414243-4445-4647-4849-4A4B4C4D4E4F"))
+        let template = try #require(UUID(uuidString: "00010203-0405-0607-0809-0A0B0C0D0E0F"))
+        #expect(template.short == "AAECAwQF")
+        #expect(template.underCoach(coach) == UUID(uuidString: "5723C12D-2168-5694-9BEC-FDDEB4226483"))
+        #expect(UUID(short: "AAECAwQF")?.underCoach(coach) == template.underCoach(coach))
+    }
+
+    /// Two templates whose IDs start alike would read as one: such a link stays in format 1.
+    @Test func clashingShortIDsKeepFormat1() throws {
+        var shipment = Self.week(templates: 2)
+        shipment.templates[1].id = try #require(UUID(uuidString: shipment.templates[0].id.uuidString.prefix(14) + "4FFF-BFFF-FFFFFFFFFFFF"))
+        shipment.sessions[1].templateID = shipment.templates[1].id
+        #expect(shipment.templates[0].id.short == shipment.templates[1].id.short)
+        let payload = try ShipmentCodec.payload(for: shipment)
+        #expect(Base64URL.decode(payload)?.first == 1)
+        #expect(try ShipmentCodec.shipment(fromPayload: payload) == shipment)
+    }
+
+    /// The link behind the shared case "v2 packed by Swift": the web page reads what Apple's DEFLATE writes.
+    @Test func swiftPacksFormat2() throws {
+        var shipment = Self.sample()
+        shipment.coachID = UUID(uuidString: "40414243-4445-4647-4849-4A4B4C4D4E4F")
+        shipment.templates[0].id = try #require(UUID(uuidString: "00010203-0405-0607-0809-0A0B0C0D0E0F"))
+        shipment.sessions[0].id = try #require(UUID(uuidString: "20212223-2425-2627-2829-2A2B2C2D2E2F"))
+        shipment.sessions[0].templateID = shipment.templates[0].id
+        shipment.sessions[1].id = try #require(UUID(uuidString: "30313233-3435-3637-3839-3A3B3C3D3E3F"))
+        let payload = try ShipmentCodec.payload(for: shipment)
+        print("SWIFT_MADE_V2 = \"\(payload)\"")
+        #expect(Base64URL.decode(payload)?.first == 2)
+        let fixture = try #require(Self.fixtures.first { $0.name == "v2 packed by Swift" })
+        #expect(try ShipmentCodec.shipment(fromPayload: fixture.payload) == ShipmentCodec.shipment(fromPayload: payload))
     }
 
     // MARK: UUID

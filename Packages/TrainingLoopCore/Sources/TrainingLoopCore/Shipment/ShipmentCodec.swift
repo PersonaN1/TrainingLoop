@@ -15,17 +15,33 @@ public enum ShipmentError: Error, Hashable, Sendable {
 
 /// A shipment as a link: `https://personan1.github.io/TrainingLoop/s#` + base64url of [format version] + raw DEFLATE of the
 /// JSON (TECH T14, coach-research docs/SHIPMENT-FORMAT.md). The part after `#` never reaches a server.
+///
+/// Formats: 1 — template and session IDs are whole UUIDs (22 characters); 2 — the coach's ID `ci` is required and the
+/// IDs are short (8 characters), turned back into UUIDs under it (`UUID.underCoach`). A link with the coach's ID is
+/// written in format 2, one without it in format 1.
 public enum ShipmentCodec {
-    public static let version: UInt8 = 1
+    /// The newest format this version reads.
+    public static let version: UInt8 = 2
     public static let linkPrefix = "https://personan1.github.io/TrainingLoop/s#"
-    /// Characters a link may take: a Telegram message holds 4096, the coach's own text needs the rest.
-    public static let linkBudget = 3500
+    /// Characters a link may take (coach-research PLAN): a longer one can't be sent; the coach splits the shipment.
+    public static let linkBudget = 1000
+    /// Up to here the link is green: a week of three templates of five exercises with the coach's note fits.
+    public static let greenUpTo = 700
+    /// Up to here yellow, then red until `linkBudget`.
+    public static let yellowUpTo = 850
     /// Unpacked JSON larger than this is refused; a full week of templates is under 10 KB.
     static let maxJSONBytes = 256 * 1024
 
     static let nameLimit = 60
     static let textLimit = 1000
     static let templateLimit = 100
+
+    /// The format in a coder's `userInfo`: how `WireID` writes and reads IDs.
+    static let formatKey = CodingUserInfoKey(rawValue: "shipmentFormat")!
+
+    static func format(of userInfo: [CodingUserInfoKey: Any]) -> UInt8 {
+        userInfo[formatKey] as? UInt8 ?? 1
+    }
 
     // MARK: Encoding
 
@@ -35,15 +51,42 @@ public enum ShipmentCodec {
 
     /// The part after `#`.
     public static func payload(for shipment: Shipment) throws -> String {
+        let linkFormat = format(for: shipment)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        encoder.userInfo[formatKey] = linkFormat
         let json = try encoder.encode(shipment)
-        return Base64URL.encode(Data([version]) + (try deflate(json)))
+        return Base64URL.encode(Data([linkFormat]) + (try deflate(json)))
+    }
+
+    /// Format 2 needs the coach's ID and short IDs that stay apart; two random UUIDs sharing their first 6 bytes
+    /// practically never happens, and then the link is simply longer.
+    static func format(for shipment: Shipment) -> UInt8 {
+        guard shipment.coachID != nil else { return 1 }
+        let templates = Set(shipment.templates.map(\.id.short))
+        let sessions = Set(shipment.sessions.map(\.id.short))
+        return templates.count == shipment.templates.count && sessions.count == shipment.sessions.count ? 2 : 1
     }
 
     /// How full the link is, 0…1 and over: the bar on the coach's Send screen; over 1 can't be sent.
     public static func fill(of link: String) -> Double {
         Double(link.count) / Double(linkBudget)
+    }
+
+    /// The colour of the bar: green for a shipment of about a week, redder the larger it gets.
+    public enum Zone: Sendable {
+        case green, yellow, red
+        /// Over `linkBudget`: can't be sent.
+        case over
+    }
+
+    public static func zone(of link: String) -> Zone {
+        switch link.count {
+        case ...greenUpTo: .green
+        case ...yellowUpTo: .yellow
+        case ...linkBudget: .red
+        default: .over
+        }
     }
 
     // MARK: Decoding
@@ -62,16 +105,31 @@ public enum ShipmentCodec {
         guard let data = Base64URL.decode(payload), let first = data.first else { throw ShipmentError.damaged }
         guard first <= version else { throw ShipmentError.newerVersion }
         guard first >= 1 else { throw ShipmentError.damaged }
-        let json = try inflate(data.dropFirst())
-        let shipment: Shipment
+        return try checked(try shipment(fromJSON: try inflate(data.dropFirst()), format: first))
+    }
+
+    /// Unpacked JSON of a link of this format, its IDs as the trainee keeps them; not checked yet.
+    static func shipment(fromJSON json: Data, format: UInt8) throws -> Shipment {
+        let decoder = JSONDecoder()
+        decoder.userInfo[formatKey] = format
+        var shipment: Shipment
         do {
-            shipment = try JSONDecoder().decode(Shipment.self, from: json)
+            shipment = try decoder.decode(Shipment.self, from: json)
         } catch let error as ShipmentError {
             throw error
         } catch {
             throw ShipmentError.damaged
         }
-        return try checked(shipment)
+        guard format >= 2 else { return shipment }
+        guard let coachID = shipment.coachID else { throw ShipmentError.damaged }
+        for i in shipment.templates.indices {
+            shipment.templates[i].id = shipment.templates[i].id.underCoach(coachID)
+        }
+        for i in shipment.sessions.indices {
+            shipment.sessions[i].id = shipment.sessions[i].id.underCoach(coachID)
+            shipment.sessions[i].templateID = shipment.sessions[i].templateID?.underCoach(coachID)
+        }
+        return shipment
     }
 
     /// The references hold together and texts fit TrainingLoop's limits (SPEC D15): over-long texts are cut,

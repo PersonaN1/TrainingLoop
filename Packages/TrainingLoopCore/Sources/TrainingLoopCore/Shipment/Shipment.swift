@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// What a coach sends a trainee in one link (coach app, TECH T14): templates and, optionally, sessions with
@@ -173,7 +174,7 @@ extension Shipment.Template: Codable {
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
-        id = try c.decode(CompactUUID.self, forKey: .id).uuid
+        id = try c.decode(WireID.self, forKey: .id).uuid
         name = try c.decode(String.self, forKey: .name)
         items = try c.decode([Shipment.Item].self, forKey: .items)
         note = try c.decodeIfPresent(String.self, forKey: .note)
@@ -181,7 +182,7 @@ extension Shipment.Template: Codable {
 
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: Keys.self)
-        try c.encode(CompactUUID(id), forKey: .id)
+        try c.encode(WireID(id), forKey: .id)
         try c.encode(name, forKey: .name)
         try c.encode(items, forKey: .items)
         try c.encodeIfPresent(note.nonEmpty, forKey: .note)
@@ -302,19 +303,19 @@ extension Shipment.Session: Codable {
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
-        id = try c.decode(CompactUUID.self, forKey: .id).uuid
+        id = try c.decode(WireID.self, forKey: .id).uuid
         day = CalendarDay(key: try c.decode(Int.self, forKey: .day))
         minuteOfDay = try c.decodeIfPresent(Int.self, forKey: .minuteOfDay)
-        templateID = try c.decodeIfPresent(CompactUUID.self, forKey: .templateID)?.uuid
+        templateID = try c.decodeIfPresent(WireID.self, forKey: .templateID)?.uuid
         name = try c.decodeIfPresent(String.self, forKey: .name)
     }
 
     public func encode(to encoder: any Encoder) throws {
         var c = encoder.container(keyedBy: Keys.self)
-        try c.encode(CompactUUID(id), forKey: .id)
+        try c.encode(WireID(id), forKey: .id)
         try c.encode(day.key, forKey: .day)
         try c.encodeIfPresent(minuteOfDay, forKey: .minuteOfDay)
-        try c.encodeIfPresent(templateID.map(CompactUUID.init), forKey: .templateID)
+        try c.encodeIfPresent(templateID.map(WireID.init), forKey: .templateID)
         try c.encodeIfPresent(name.nonEmpty, forKey: .name)
     }
 }
@@ -400,10 +401,60 @@ struct CompactUUID: Codable {
     }
 }
 
+/// A template or session ID as the link's format writes it (`ShipmentCodec.formatKey` in the coder's `userInfo`):
+/// format 1 — the whole UUID, 22 characters; format 2 — its first 6 bytes, 8 characters, which the reader turns
+/// back into a UUID under the coach's ID (`UUID.underCoach`). Read in format 2, `uuid` holds those 6 bytes and zeros
+/// until `ShipmentCodec` puts it under the coach.
+struct WireID: Codable {
+    var uuid: UUID
+
+    init(_ uuid: UUID) { self.uuid = uuid }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let text = try container.decode(String.self)
+        let uuid = ShipmentCodec.format(of: decoder.userInfo) >= 2 ? UUID(short: text) : UUID(compact: text)
+        guard let uuid else {
+            throw DecodingError.dataCorruptedError(in: container, debugDescription: "Not an ID of this format")
+        }
+        self.uuid = uuid
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(ShipmentCodec.format(of: encoder.userInfo) >= 2 ? uuid.short : uuid.compact)
+    }
+}
+
 extension UUID {
     /// 22 characters of base64url.
     public var compact: String {
         Base64URL.encode(withUnsafeBytes(of: uuid) { Data($0) })
+    }
+
+    /// The first 6 bytes as 8 characters of base64url: a template or session ID in a format 2 link.
+    var short: String {
+        Base64URL.encode(withUnsafeBytes(of: uuid) { Data($0.prefix(6)) })
+    }
+
+    /// 6 bytes of a short ID, the rest zeros.
+    init?(short: String) {
+        guard short.count == 8, let data = Base64URL.decode(short), data.count == 6 else { return nil }
+        let b = Array(data)
+        self.init(uuid: (b[0], b[1], b[2], b[3], b[4], b[5], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+    }
+
+    /// The ID a trainee keeps for this coach's template or session sent in a format 2 link: a name-based UUID
+    /// (RFC 9562, version 5) of the first 6 bytes under the coach's ID. The same short ID from the same coach always
+    /// gives the same UUID, so a second shipment updates what the first one made; two coaches never share one.
+    func underCoach(_ coachID: UUID) -> UUID {
+        var input = withUnsafeBytes(of: coachID.uuid) { Data($0) }
+        input.append(withUnsafeBytes(of: uuid) { Data($0.prefix(6)) })
+        var b = Array(Insecure.SHA1.hash(data: input).prefix(16))
+        b[6] = (b[6] & 0x0F) | 0x50
+        b[8] = (b[8] & 0x3F) | 0x80
+        return UUID(uuid: (b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7],
+                           b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15]))
     }
 
     public init?(compact: String) {

@@ -17,7 +17,7 @@ for (const fixture of fixtures) {
         (e) => e instanceof ShipmentError && e.kind === fixture.error);
     } else {
       const shipment = await decodeShipment(fixture.payload, catalog.length);
-      assert.deepEqual(shipment, shipmentFromJSON(fixture.json, catalog.length));
+      assert.deepEqual(shipment, shipmentFromJSON(fixture.json, catalog.length, fixture.version ?? 1));
     }
   });
 }
