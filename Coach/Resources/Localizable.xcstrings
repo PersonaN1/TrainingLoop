@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ (unavailable)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (недоступен)"
+          }
+        }
+      }
+    },
     "%@ in %@" : {
       "localizations" : {
         "en" : {

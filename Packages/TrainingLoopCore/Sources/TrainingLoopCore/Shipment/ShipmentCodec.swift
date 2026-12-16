@@ -31,6 +31,8 @@ public enum ShipmentCodec {
     public static let yellowUpTo = 850
     /// Unpacked JSON larger than this is refused; a full week of templates is under 10 KB.
     static let maxJSONBytes = 256 * 1024
+    /// The years a session's day may fall in; the receiver rejects a link with any other.
+    public static let years = 2000...2100
 
     static let nameLimit = 60
     static let textLimit = 1000
@@ -229,7 +231,7 @@ private extension CalendarDay {
     var isValid: Bool {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!
-        return (2000...2100).contains(year) && CalendarDay(date(in: calendar), calendar: calendar) == self
+        return ShipmentCodec.years.contains(year) && CalendarDay(date(in: calendar), calendar: calendar) == self
     }
 }
 
