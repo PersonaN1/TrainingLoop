@@ -74,6 +74,11 @@ struct CoachNameView: View {
                     .submitLabel(.done)
                     .focused($focused)
                     .onSubmit { signature.rename(draft) }
+                    .onChange(of: draft) { _, text in
+                        if text.count > CoachSignature.maxNameLength {
+                            draft = String(text.prefix(CoachSignature.maxNameLength))
+                        }
+                    }
             } footer: {
                 Text("Clients see it in TrainingLoop: “Workouts from …”.")
             }

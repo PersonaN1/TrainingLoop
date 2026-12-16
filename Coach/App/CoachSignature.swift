@@ -27,9 +27,13 @@ final class CoachSignature {
 
     var hasName: Bool { !name.isEmpty }
 
-    /// Spaces around the name are dropped; an empty name means "not set".
+    /// The name goes into every shipment link, whose budget is 1000 characters (PLAN, decision 28).
+    static let maxNameLength = 50
+
+    /// Spaces around the name are dropped, and it is cut to `maxNameLength`; an empty name means "not set".
     func rename(_ newName: String) {
-        let trimmed = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = String(newName.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.maxNameLength))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed != name else { return }
         name = trimmed
         store(trimmed, forKey: Key.name)

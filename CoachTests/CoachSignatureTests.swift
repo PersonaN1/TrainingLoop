@@ -36,6 +36,14 @@ struct CoachSignatureTests {
         #expect(!signature.hasName)
     }
 
+    @Test func nameIsCutTo50Characters() {
+        let signature = CoachSignature(defaults: freshDefaults())
+        signature.rename(String(repeating: "Я", count: 49) + " Петров")
+        #expect(signature.name == String(repeating: "Я", count: 49))
+        signature.rename(String(repeating: "a", count: 80))
+        #expect(signature.name.count == 50)
+    }
+
     @Test func coachIDIsCreatedOnceAndKept() {
         let defaults = freshDefaults()
         let signature = CoachSignature(defaults: defaults)
