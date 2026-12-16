@@ -163,7 +163,6 @@ private struct TemplateCard: View {
     /// Hidden while selecting, so a tap meant for the selection doesn't start a workout.
     let showsStart: Bool
     let start: () -> Void
-    private static let maxRows = 6
 
     var body: some View {
         let definition = template.definition
@@ -184,31 +183,7 @@ private struct TemplateCard: View {
                     .accessibilityLabel("Start")
                 }
             }
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(visibleGroups(definition), id: \.id) { group in
-                    HStack(spacing: 8) {
-                        if group.isSuperset {
-                            Capsule().fill(Color.accentColor).frame(width: 3)
-                        }
-                        VStack(alignment: .leading, spacing: 4) {
-                            ForEach(group.exercises) { exercise in
-                                HStack {
-                                    Text(lookup.name(exercise.exerciseID)).lineLimit(1)
-                                    Spacer()
-                                    Text(SetsSummary(exercise.sets).cardText)
-                                        .foregroundStyle(.secondary)
-                                        .monospacedDigit()
-                                }
-                            }
-                        }
-                    }
-                }
-                let hidden = definition.exercises.count - Self.maxRows
-                if hidden > 0 {
-                    Text("…\(hidden) more").foregroundStyle(.secondary)
-                }
-            }
-            .font(.subheadline)
+            TemplateCardExercises(definition: definition, lookup: lookup, maxRows: 6)
             Text(TemplateFormat.footer(definition, lastPerformedAt: template.lastPerformedAt,
                                        coachName: template.coachName))
                 .font(.footnote)
@@ -216,70 +191,5 @@ private struct TemplateCard: View {
                 .monospacedDigit()
         }
         .padding(.vertical, 4)
-    }
-
-    private struct Group {
-        let id: UUID
-        let isSuperset: Bool
-        let exercises: [TemplateExercise]
-    }
-
-    /// Items cut to the first six exercises; a superset may be cut in the middle.
-    private func visibleGroups(_ definition: TemplateDefinition) -> [Group] {
-        var left = Self.maxRows
-        var groups: [Group] = []
-        for item in definition.items where left > 0 {
-            let shown = Array(item.exercises.prefix(left))
-            left -= shown.count
-            groups.append(Group(id: item.id, isSuperset: item.isSuperset, exercises: shown))
-        }
-        return groups
-    }
-}
-
-enum TemplateEditorTarget: Identifiable {
-    case new
-    case edit(Template)
-
-    enum ID: Hashable {
-        case new
-        case edit(PersistentIdentifier)
-    }
-
-    var id: ID {
-        switch self {
-        case .new: .new
-        case .edit(let template): .edit(template.persistentModelID)
-        }
-    }
-
-    var template: Template? {
-        if case .edit(let template) = self { template } else { nil }
-    }
-}
-
-extension ModelContext {
-    /// A copy right after the original, "Name (2)"; false at the template limit (SPEC D8).
-    func duplicate(_ template: Template) -> Bool {
-        let all = (try? fetch(FetchDescriptor<Template>(sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
-        guard all.count < Limits.maxTemplates else { return false }
-        let name = ExerciseName.copyName(of: template.name, otherNames: all.map(\.name))
-        for other in all where other.sortIndex > template.sortIndex {
-            other.sortIndex += 1
-        }
-        insert(Template(name: name, definition: template.definition, sortIndex: template.sortIndex + 1))
-        saveOrReport()
-        return true
-    }
-}
-
-extension View {
-    /// Shown when adding a template is refused at the limit (SPEC D8).
-    func templateLimitAlert(isPresented: Binding<Bool>) -> some View {
-        alert("Template limit reached", isPresented: isPresented) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("You can keep up to \(Limits.maxTemplates) templates. Delete old ones to add a new one.")
-        }
     }
 }

@@ -221,3 +221,12 @@ struct HistoryView: View {
         .environment(WorkoutController(settings: AppSettings()))
         .modelContainer(for: [Workout.self, Exercise.self], inMemory: true)
 }
+
+extension HistoryFormat {
+    /// "18:05 · 52 min · 4,220 kg".
+    static func meta(_ workout: Workout, unit: WeightUnit) -> String {
+        [workout.startedAt.formatted(date: .omitted, time: .shortened),
+         duration(workout.durationSeconds),
+         volume(workout.totalVolumeKg, unit: unit)].joined(separator: " · ")
+    }
+}
