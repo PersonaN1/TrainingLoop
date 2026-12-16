@@ -118,7 +118,7 @@ SwiftData хранит данные в личной базе CloudKit польз
 
 ### T14. Отправка от тренера: формат ссылки
 
-Тренер (приложение TrainingLoop Coach) передаёт Шаблоны и Занятия ссылкой `https://personan1.github.io/TrainingLoop/s#…`; всё после `#` на сервер не уходит. Подробный формат и решения — в coach-research (docs/SHIPMENT-FORMAT.md, PLAN, ADR 0001).
+Тренер (приложение TrainingLoop Coach) передаёт Шаблоны и Занятия ссылкой `https://personan1.github.io/TrainingLoop/s#…`; всё после `#` на сервер не уходит. Подробный формат и решения — в [coach/SHIPMENT-FORMAT.md](coach/SHIPMENT-FORMAT.md), [coach/PLAN.md](coach/PLAN.md) и [ADR 0003](adr/0003-shipment-in-link-no-server.md).
 
 - `Shipment` и `ShipmentCodec` в `TrainingLoopCore` — без SwiftData, их же возьмёт приложение тренера. Приём в модели (экран предпросмотра, сопоставление упражнений и Шаблонов) — отдельным шагом.
 - Байты: `[версия формата] + raw DEFLATE (RFC 1951) JSON`, всё в base64url без `=`. Сжатие — `COMPRESSION_ZLIB` фреймворка Compression: это голый DEFLATE, его читает `DecompressionStream("deflate-raw")` в браузере.

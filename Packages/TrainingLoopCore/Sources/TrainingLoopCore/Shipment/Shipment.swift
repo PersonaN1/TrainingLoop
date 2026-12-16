@@ -64,7 +64,7 @@ public struct Shipment: Hashable, Sendable {
         public var ref: ExerciseRef
         public var sets: [PlannedSet]
         public var restSeconds: Int
-        /// Template exercise note (coach-research PLAN, decision 10); reserved until TrainingLoop has it.
+        /// Template exercise note (Coach PLAN, decision 10); reserved until TrainingLoop has it.
         public var note: String?
 
         public init(ref: ExerciseRef, sets: [PlannedSet], restSeconds: Int, note: String? = nil) {
@@ -94,7 +94,7 @@ public struct Shipment: Hashable, Sendable {
         case custom(Int)
     }
 
-    /// The coach's own exercise, described in full: the receiver finds or creates it by name (coach-research
+    /// The coach's own exercise, described in full: the receiver finds or creates it by name (Coach
     /// PLAN, decision 5). Its ID isn't sent.
     public struct CustomExercise: Hashable, Sendable {
         public var name: String
@@ -138,7 +138,7 @@ public struct Shipment: Hashable, Sendable {
     }
 }
 
-// MARK: - JSON with short keys (coach-research docs/SHIPMENT-FORMAT.md)
+// MARK: - JSON with short keys (docs/coach/SHIPMENT-FORMAT.md)
 
 extension Shipment: Codable {
     private enum Keys: String, CodingKey {
@@ -381,7 +381,7 @@ private struct WireSide: Codable {
     }
 }
 
-/// A UUID as 22 characters of base64url: 16 bytes, no padding (coach-research PLAN, decision 21).
+/// A UUID as 22 characters of base64url: 16 bytes, no padding (Coach PLAN, decision 21).
 struct CompactUUID: Codable {
     var uuid: UUID
 

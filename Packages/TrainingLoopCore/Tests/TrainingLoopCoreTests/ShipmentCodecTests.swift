@@ -189,7 +189,7 @@ struct ShipmentCodecTests {
         #expect(throws: ShipmentError.notAShipment) { try ShipmentCodec.shipment(from: url) }
     }
 
-    // MARK: Size (coach-research PLAN: the link is 1000 characters at most, a week is green)
+    // MARK: Size (Coach PLAN: the link is 1000 characters at most, a week is green)
 
     static func week(templates count: Int = 3, exercises: Int = 5, weeks: Int = 1) -> Shipment {
         let notes = ["темп 3-1-1", "локти не разводить", nil, nil, "последний подход до отказа"]

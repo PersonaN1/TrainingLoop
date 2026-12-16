@@ -1,0 +1,970 @@
+<title>Макеты TrainingLoop Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Холст: секции по вкладкам приложения, в каждой ряд телефонов (светлая и тёмная тема) с подписью решения V. */
+:root {
+  --bg: #EEF3F5;
+  --fg: #15242B;
+  --muted: #5A6B73;
+  --line: #D3DEE3;
+  --panel: #FFFFFF;
+  --brand: #0E7C9E;
+  --brand-ink: #0B6684;
+  --coral: #FF6B52;
+  --page-font: "Onest", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --ios-font: -apple-system, "SF Pro Text", "SF Pro", system-ui, "Segoe UI", Roboto, sans-serif;
+  --rounded: ui-rounded, "SF Pro Rounded", "Nunito", -apple-system, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0C1418; --fg: #E4EEF1; --muted: #8FA3AB; --line: #22343B; --panel: #132027; --brand-ink: #5BC0E0; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0C1418; --fg: #E4EEF1; --muted: #8FA3AB; --line: #22343B; --panel: #132027; --brand-ink: #5BC0E0; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--page-font); font-size: 15px; line-height: 1.45; }
+.wrap { padding-inline: 24px; padding-block: 28px 64px; max-width: 1640px; margin: 0 auto; }
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+header.top h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; display: flex; align-items: center; gap: 14px; }
+header.top h1 svg { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+header.top p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.seg-page { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg-page button { font: 500 14px var(--page-font); color: var(--muted); background: none; border: 0; padding: 7px 14px; border-radius: 7px; cursor: pointer; }
+.seg-page button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.seg-page button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 14px 0 0; font-size: 14px; }
+nav.toc a { color: var(--brand-ink); text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+section.area { padding-top: 40px; }
+section.area > h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+section.area > p.lead { margin: 0 0 18px; color: var(--muted); max-width: 70ch; }
+.row-shots { display: flex; flex-wrap: wrap; gap: 36px 40px; align-items: flex-start; }
+.shot { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.shot .phones { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 4px; max-width: calc(100vw - 48px); }
+.shot .cap { max-width: 400px; }
+.shot .cap b { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--brand-ink); margin-right: 6px; }
+.shot .cap span.t { font-weight: 600; }
+.shot .cap p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+body[data-show="light"] .phone.dark:not(.single), body[data-show="dark"] .phone.light:not(.single) { display: none; }
+
+/* ---------- Телефон ---------- */
+.phone {
+  --accent: #0E7C9E; --accent-fill: #0E7C9E; --coral: #FF6B52; --rest: #1E8E52; --green: #1E8E52;
+  flex: none; width: 393px; height: 852px; border-radius: 54px; border: 11px solid #0E1113;
+  position: relative; overflow: hidden; font-family: var(--ios-font); font-size: 17px; line-height: 1.29;
+  -webkit-font-smoothing: antialiased; background: var(--p-bg); color: var(--p-fg);
+  box-shadow: 0 1px 0 1px #2a3034, 0 18px 40px -18px rgba(10, 30, 40, .45);
+}
+.phone.light { --p-bg: #F2F2F7; --p-card: #FFFFFF; --p-fg: #000; --p-sec: rgba(60,60,67,.6); --p-ter: rgba(60,60,67,.3); --p-sep: rgba(60,60,67,.18); --p-fill: rgba(120,120,128,.12); --p-glass: rgba(255,255,255,.72); --accent: #0E7C9E; --coral-text: #D2452E; --red: #FF3B30; --tint: rgba(14,124,158,.09); --green-text: #1E8E52; }
+.phone.dark { --p-bg: #000000; --p-card: #1C1C1E; --p-fg: #FFF; --p-sec: rgba(235,235,245,.6); --p-ter: rgba(235,235,245,.3); --p-sep: rgba(84,84,88,.55); --p-fill: rgba(118,118,128,.24); --p-glass: rgba(40,40,44,.72); --accent: #3FB2D8; --coral-text: #FF7A63; --red: #FF453A; --tint: rgba(63,178,216,.14); --green-text: #34C26E; color-scheme: dark; }
+.phone .scr { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 120px; scrollbar-width: none; }
+.phone .scr::-webkit-scrollbar { display: none; }
+.phone .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; background: #000; border-radius: 20px; z-index: 30; }
+.phone .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 136px; height: 5px; border-radius: 3px; background: var(--p-fg); opacity: .85; z-index: 30; }
+.sb { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; font-weight: 600; font-size: 17px; position: relative; z-index: 5; }
+.sb .ic { display: flex; gap: 6px; align-items: center; }
+.sb svg { height: 12px; fill: currentColor; }
+
+.nav { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 8px; position: relative; }
+.nav .ttl { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; white-space: nowrap; }
+.nav .l, .nav .r { display: flex; gap: 8px; align-items: center; color: var(--accent); }
+.glassbtn { height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px; background: var(--p-glass); backdrop-filter: blur(12px); box-shadow: 0 0 0 .5px var(--p-sep), 0 4px 14px rgba(0,0,0,.06); display: inline-flex; align-items: center; justify-content: center; gap: 4px; color: var(--accent); font-size: 17px; }
+.glassbtn.pill2 { padding: 0 6px; gap: 0; }
+.glassbtn.pill2 > span { padding: 0 10px; display: inline-flex; }
+.glassbtn.on { background: var(--accent-fill); color: #fff; }
+.glassbtn.fill { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.glassbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lt { font-size: 34px; font-weight: 700; letter-spacing: .01em; padding: 2px 16px 10px; line-height: 1.2; }
+.sub { color: var(--p-sec); font-size: 15px; padding: 0 16px 14px; margin-top: -6px; }
+
+.grp { margin: 0 16px 22px; background: var(--p-card); border-radius: 22px; overflow: hidden; }
+.sh { font-size: 13px; color: var(--p-sec); padding: 0 32px 7px; text-transform: uppercase; letter-spacing: .02em; }
+.sf { font-size: 13px; color: var(--p-sec); padding: 0 32px; margin: -14px 0 22px; line-height: 1.35; }
+.r { min-height: 48px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; position: relative; }
+.r + .r::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--p-sep); }
+.r .grow { flex: 1; min-width: 0; }
+.r .v { color: var(--p-sec); white-space: nowrap; }
+.r .chev { color: var(--p-ter); font-size: 20px; line-height: 1; }
+.r .s2 { font-size: 15px; color: var(--p-sec); margin-top: 2px; }
+.r.ac { color: var(--accent); }
+.r.red { color: var(--red); justify-content: center; }
+.tog { width: 51px; height: 31px; border-radius: 16px; background: var(--p-fill); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.tog.on { background: #34C759; }
+.tog.on::after { left: 22px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--tint); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.rnd { font-family: var(--rounded); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Таб-бар iOS 26 */
+.tabbar { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 62px; border-radius: 31px; background: var(--p-glass); backdrop-filter: blur(16px); box-shadow: 0 0 0 .5px var(--p-sep), 0 8px 24px rgba(0,0,0,.12); display: flex; padding: 4px; z-index: 20; }
+.tabbar div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--p-fg); border-radius: 27px; }
+.tabbar div.on { color: var(--accent); background: var(--p-fill); }
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.minibar { position: absolute; left: 16px; right: 16px; bottom: 94px; height: 56px; border-radius: 28px; background: var(--accent-fill); color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; z-index: 19; box-shadow: 0 8px 24px rgba(14,124,158,.35); }
+.minibar .grow { flex: 1; min-width: 0; line-height: 1.2; }
+.minibar .grow b { display: block; font-size: 15px; }
+.minibar .grow span { font-size: 13px; opacity: .85; }
+.minibar .t { font-family: var(--rounded); font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; }
+.minibar .open { width: 40px; height: 40px; border-radius: 20px; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; }
+
+/* Карточка шаблона V5 */
+.cards { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; }
+.tc { background: var(--p-card); border-radius: 22px; padding: 14px 16px; }
+.tc .hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.tc .hd b { font-size: 17px; font-weight: 600; }
+.play { width: 32px; height: 32px; border-radius: 16px; background: var(--accent-fill); display: flex; align-items: center; justify-content: center; flex: none; }
+.play svg { width: 13px; height: 13px; fill: #fff; margin-left: 2px; }
+.tc .ex { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 3px 0; }
+.tc .ex span:last-child { color: var(--p-sec); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tc .ss { border-left: 3px solid var(--accent); padding-left: 9px; margin: 2px 0; }
+.tc .more { font-size: 15px; color: var(--p-sec); padding: 3px 0; }
+.tc .ft { font-size: 13px; color: var(--p-sec); margin-top: 8px; padding-top: 8px; border-top: .5px solid var(--p-sep); }
+
+/* Предпросмотр и редактор V6 */
+.ssec { border-left: 3px solid var(--accent); }
+.sslab { color: var(--accent); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: 0 32px 7px; display: flex; justify-content: space-between; }
+.exh { font-weight: 600; }
+.setline { font-variant-numeric: tabular-nums; }
+.setline .n { color: var(--p-sec); width: 22px; display: inline-block; }
+.ghost { color: var(--p-ter); }
+.pin { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 30px; background: linear-gradient(to bottom, transparent, var(--p-bg) 26%); z-index: 15; display: flex; flex-direction: column; gap: 10px; }
+.bigbtn { height: 52px; border-radius: 26px; background: var(--accent-fill); color: #fff; font-weight: 600; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.bigbtn.sec { background: var(--p-fill); color: var(--accent); }
+.pinrow { display: flex; gap: 10px; }
+.pinrow > * { flex: 1; }
+.summ { text-align: center; font-size: 13px; color: var(--p-sec); font-variant-numeric: tabular-nums; }
+.sheet { position: absolute; inset: 58px 0 0; background: var(--p-bg); border-radius: 34px 34px 0 0; overflow: hidden; box-shadow: 0 -1px 0 var(--p-sep); }
+.sheet-dim { position: absolute; inset: 0; background: #000; opacity: .35; }
+.phone.dark .sheet { background: #1C1C1E; }
+.phone.dark .sheet .grp { background: #2C2C2E; }
+.grab { width: 36px; height: 5px; border-radius: 3px; background: var(--p-ter); margin: 6px auto 4px; }
+.field { margin: 0 16px 22px; background: var(--p-card); border-radius: 22px; padding: 13px 16px; font-size: 17px; }
+
+/* Идущая тренировка V3, V4 */
+.wk-hd { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 8px; gap: 10px; }
+.wk-hd .mid { text-align: center; line-height: 1.15; }
+.wk-hd .mid b { display: block; font-size: 17px; }
+.wk-hd .mid span { font-family: var(--rounded); font-weight: 700; color: var(--p-sec); font-size: 15px; font-variant-numeric: tabular-nums; }
+.blk { margin: 0 16px 12px; background: var(--p-card); border-radius: 22px; padding: 12px 0 8px; position: relative; overflow: hidden; }
+.blk.sset::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); }
+.blk .lab { color: var(--accent); font-size: 13px; font-weight: 600; padding: 0 16px 6px; }
+.blk .exn { display: flex; justify-content: space-between; align-items: center; padding: 2px 16px 6px; font-weight: 600; }
+.blk .exn .dots { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+.blk .exn small { font-weight: 400; color: var(--p-sec); font-size: 13px; }
+.blk + .blk { margin-top: 0; }
+.blk .inner + .inner { border-top: .5px solid var(--p-sep); margin-top: 6px; padding-top: 8px; }
+.sg { display: grid; grid-template-columns: 26px 1fr 66px 54px 34px; align-items: center; gap: 8px; padding: 4px 12px 4px 16px; font-variant-numeric: tabular-nums; font-size: 16px; }
+.sg.h { font-size: 12px; color: var(--p-sec); text-transform: uppercase; letter-spacing: .03em; padding-top: 0; padding-bottom: 2px; }
+.sg.h span:nth-child(3), .sg.h span:nth-child(4) { text-align: center; }
+.sg .n { color: var(--p-sec); font-weight: 600; }
+.sg .pv { color: var(--p-sec); font-size: 14px; white-space: nowrap; }
+.sg .in { height: 32px; border-radius: 9px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.sg .in.pre { color: var(--p-ter); font-weight: 500; }
+.sg .ck { width: 30px; height: 30px; border-radius: 9px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; }
+.sg .ck svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.sg.done .ck { background: var(--accent-fill); }
+.sg.done .in { background: transparent; }
+.sg.cur { background: var(--tint); }
+.sg.cur .in { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--p-card); }
+.addset { color: var(--accent); font-size: 15px; padding: 6px 16px 4px; }
+.collapsed { margin: 0 16px 12px; background: var(--p-card); border-radius: 22px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.collapsed b { font-weight: 600; }
+.collapsed span { color: var(--p-sec); font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.collapsed span i { width: 20px; height: 20px; border-radius: 10px; background: var(--accent-fill); display: inline-flex; align-items: center; justify-content: center; }
+.collapsed span i svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.restbar { position: absolute; left: 10px; right: 10px; bottom: 22px; border-radius: 30px; background: var(--p-glass); backdrop-filter: blur(18px); box-shadow: 0 0 0 .5px var(--p-sep), 0 10px 30px rgba(0,0,0,.18); padding: 12px 14px 12px 20px; z-index: 20; overflow: hidden; }
+.restbar .prog { position: absolute; left: 0; top: 0; height: 4px; background: var(--rest); }
+.restbar .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.restbar .lbl { font-size: 13px; color: var(--green-text); font-weight: 600; }
+.restbar .big { font-family: var(--rounded); font-weight: 700; font-size: 38px; line-height: 1; color: var(--green-text); font-variant-numeric: tabular-nums; }
+.restbar .btns { display: flex; gap: 6px; }
+.restbar .btns span { height: 40px; padding: 0 12px; border-radius: 20px; background: var(--p-fill); display: inline-flex; align-items: center; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.restbar .btns span.g { background: var(--rest); color: #fff; }
+.restbar .nx { font-size: 13px; color: var(--p-sec); margin-top: 8px; }
+
+/* Отдых на весь экран */
+.restfull { background: #1E8E52 !important; color: #fff; }
+.restfull .home { background: #fff; }
+.rf { display: flex; flex-direction: column; align-items: center; padding: 0 24px; }
+.rf .topl { align-self: stretch; display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 15px; opacity: .9; }
+.rf .topl .c { width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+.rf .topl svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rf h3 { margin: 38px 0 0; font-size: 22px; font-weight: 600; }
+.rf .phase { opacity: .85; font-size: 15px; margin-top: 2px; }
+.ring { position: relative; width: 270px; height: 270px; margin-top: 28px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring .t b { font-family: var(--rounded); font-weight: 700; font-size: 84px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ring .t span { opacity: .85; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.rf .ctl { display: flex; align-items: center; gap: 34px; margin-top: 34px; }
+.rf .ctl .s { width: 64px; height: 64px; border-radius: 32px; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--rounded); font-size: 20px; }
+.rf .ctl .m { width: 84px; height: 84px; border-radius: 42px; background: #fff; display: flex; align-items: center; justify-content: center; }
+.rf .ctl .m svg { width: 34px; height: 34px; fill: #1E8E52; }
+.rf .ctl-l { display: flex; gap: 34px; font-size: 13px; opacity: .85; margin-top: 8px; }
+.rf .ctl-l span { width: 64px; text-align: center; }
+.rf .ctl-l span.m { width: 84px; }
+.rf .next { align-self: stretch; margin-top: 36px; background: rgba(255,255,255,.16); border-radius: 22px; padding: 14px 18px; font-size: 15px; }
+.rf .next small { display: block; opacity: .8; font-size: 13px; margin-bottom: 2px; }
+
+/* Итоги V8 */
+.done-ic { width: 64px; height: 64px; border-radius: 32px; background: #1E8E52; margin: 6px auto 12px; display: flex; align-items: center; justify-content: center; }
+.done-ic svg { width: 34px; height: 34px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ctr { text-align: center; }
+.ctr .nm { font-size: 22px; font-weight: 700; }
+.ctr .dur { font-family: var(--rounded); font-weight: 700; font-size: 52px; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.ctr .when { color: var(--p-sec); font-size: 15px; margin-bottom: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px 22px; }
+.tiles.two { grid-template-columns: repeat(2, 1fr); }
+.tile { background: var(--p-card); border-radius: 20px; padding: 12px 14px; min-width: 0; }
+.tile small { display: block; font-size: 13px; color: var(--p-sec); }
+.tile b { font-family: var(--rounded); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; display: block; margin-top: 2px; white-space: nowrap; }
+.tile .d { font-size: 12px; color: var(--p-sec); margin-top: 2px; }
+.rec { color: var(--coral-text); }
+.trophy { color: var(--coral); }
+
+/* История V9 */
+.segc { margin: 0 16px 16px; height: 36px; border-radius: 18px; background: var(--p-fill); display: flex; padding: 2px; }
+.segc span { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; border-radius: 16px; }
+.segc span.on { background: var(--p-card); font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.phone.dark .segc span.on { background: #636366; }
+.hrow .nm { display: flex; justify-content: space-between; font-weight: 600; }
+.hrow .nm i { font-style: normal; font-weight: 600; font-size: 15px; color: var(--coral-text); }
+.hrow .m { font-size: 15px; color: var(--p-sec); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.hrow .e { font-size: 15px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card { margin: 0 16px 14px; background: var(--p-card); border-radius: 22px; padding: 14px 16px; }
+.card h4 { margin: 0 0 10px; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; }
+.card h4 span { color: var(--p-sec); font-weight: 400; }
+.bars { display: flex; align-items: flex-end; gap: 14px; height: 110px; padding-top: 6px; }
+.bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; font-size: 11px; color: var(--p-sec); font-variant-numeric: tabular-nums; }
+.bars i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: var(--accent-fill); }
+.bars i.part { opacity: .45; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.cal .w { color: var(--p-sec); font-size: 11px; }
+.cal span { height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 15px; }
+.cal span.x { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.cal span.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cal span.f { color: var(--p-ter); }
+.hb { display: grid; grid-template-columns: 96px 1fr 26px; align-items: center; gap: 10px; font-size: 14px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.hb i { display: block; height: 10px; border-radius: 5px; background: var(--accent-fill); }
+.hb span:last-child { text-align: right; color: var(--p-sec); }
+
+/* Каталог V10 */
+.search { margin: 0 16px 10px; height: 40px; border-radius: 20px; background: var(--p-fill); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--p-sec); }
+.search svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.chips { display: flex; gap: 8px; padding: 0 16px 14px; }
+.chip { height: 30px; padding: 0 10px 0 12px; border-radius: 15px; background: var(--tint); color: var(--accent); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.menu { position: absolute; top: 104px; right: 16px; width: 250px; border-radius: 24px; background: var(--p-glass); backdrop-filter: blur(24px); box-shadow: 0 0 0 .5px var(--p-sep), 0 18px 48px rgba(0,0,0,.25); z-index: 25; padding: 6px 0; font-size: 16px; }
+.menu .mi { padding: 10px 18px; display: flex; justify-content: space-between; gap: 8px; }
+.menu .mi span { color: var(--p-sec); }
+.menu .sep { height: 7px; background: var(--p-sep); opacity: .4; margin: 4px 0; }
+.updown { font-size: 12px; color: var(--p-sec); margin-left: 4px; }
+
+/* Экран упражнения V7 */
+.ex-meta { color: var(--p-sec); font-size: 15px; padding: 0 16px 14px; margin-top: -6px; }
+.chart b.big { font-family: var(--rounded); font-weight: 700; font-size: 34px; font-variant-numeric: tabular-nums; }
+.chart .chg { color: var(--green-text); font-weight: 600; font-size: 15px; margin-left: 6px; }
+.chart svg { width: 100%; height: 150px; display: block; margin-top: 6px; }
+.chart .per { display: flex; gap: 4px; margin-top: 8px; }
+.chart .per span { flex: 1; text-align: center; font-size: 13px; font-weight: 500; padding: 6px 0; border-radius: 12px; color: var(--p-sec); }
+.chart .per span.on { background: var(--p-fill); color: var(--p-fg); font-weight: 600; }
+.info { display: inline-flex; width: 18px; height: 18px; border-radius: 9px; border: 1.5px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 700; align-items: center; justify-content: center; margin-left: 4px; vertical-align: 1px; font-style: normal; }
+.reps { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.reps small { display: block; color: var(--p-sec); font-size: 12px; }
+.reps b { font-size: 15px; }
+.sheet .grp.formula { padding: 14px 16px; font-size: 15px; }
+.formula .f { font-family: var(--rounded); font-weight: 700; font-size: 19px; margin: 6px 0; }
+.para { padding: 0 20px 14px; font-size: 15px; line-height: 1.45; }
+.para ul { margin: 0; padding-left: 18px; }
+.para li { margin-bottom: 6px; }
+
+/* Экран блокировки V11 */
+.lock { background: radial-gradient(120% 80% at 20% 0%, #2B5876 0%, #182848 45%, #0B1020 100%) !important; color: #fff; }
+.lock .home { background: #fff; }
+.lock .clock { text-align: center; margin-top: 8px; }
+.lock .clock small { display: block; font-size: 18px; font-weight: 600; opacity: .9; }
+.lock .clock b { font-family: var(--rounded); font-size: 92px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.la { margin: 210px 10px 0; border-radius: 26px; padding: 14px 16px 14px; color: #fff; position: relative; overflow: hidden; }
+.la.rest { background: #1E8E52; }
+.la.set { background: #0E7C9E; }
+.la .t1 { display: flex; justify-content: space-between; font-size: 13px; opacity: .9; font-variant-numeric: tabular-nums; }
+.la .mid { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.la .mid small { display: block; font-size: 15px; font-weight: 600; }
+.la .mid b { font-family: var(--rounded); font-weight: 700; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.la .mid b.plan { font-size: 34px; }
+.la .bt { display: flex; gap: 8px; }
+.la .bt span { height: 40px; padding: 0 14px; border-radius: 20px; background: rgba(255,255,255,.22); display: inline-flex; align-items: center; font-weight: 600; font-size: 15px; }
+.la .bt span.w { background: #fff; color: #0E7C9E; padding: 0 18px; }
+.la .nx { font-size: 13px; opacity: .9; margin-top: 10px; }
+.la .pb { height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); margin-top: 10px; overflow: hidden; }
+.la .pb i { display: block; height: 100%; background: #fff; }
+.lock .di-demo { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); z-index: 31; }
+.dis { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+.dis small { color: var(--muted); font-size: 13px; }
+.di { background: #000; color: #fff; border-radius: 22px; height: 37px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 8px; width: 250px; font-family: var(--ios-font); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.di .ring-s { width: 24px; height: 24px; }
+.di .g { color: #4CD77E; }
+.di .b { color: #5FC6EA; }
+.di.min { width: 37px; justify-content: center; padding: 0; }
+.di.exp { flex-direction: column; align-items: stretch; height: auto; width: 360px; border-radius: 40px; padding: 18px 22px 16px; gap: 8px; }
+.di.exp .row1 { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,.7); font-weight: 500; }
+.di.exp .row2 { display: flex; justify-content: space-between; align-items: center; }
+.di.exp .row2 b { font-family: var(--rounded); font-size: 40px; color: #4CD77E; line-height: 1; }
+.di.exp .row2 .bt { display: flex; gap: 8px; }
+.di.exp .row2 .bt span { height: 38px; padding: 0 14px; border-radius: 19px; background: rgba(76,215,126,.22); color: #4CD77E; display: inline-flex; align-items: center; }
+.di.exp .nx { font-size: 13px; color: rgba(255,255,255,.7); font-weight: 500; }
+
+/* Иконка V2 */
+.icons { display: flex; flex-wrap: wrap; gap: 20px; }
+.icobox { display: flex; align-items: flex-end; gap: 22px; padding: 24px 28px; border-radius: 22px; }
+.icobox.l { background: linear-gradient(135deg, #E9EEF2, #CBD9E2); }
+.icobox.d { background: linear-gradient(135deg, #1B2430, #070A0F); }
+.icobox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; }
+.icobox.l figure { color: #3A4A55; }
+.icobox.d figure { color: #AAB7C2; }
+.icobox svg { display: block; }
+
+/* Календарь V16 (1.3) */
+.phone.light { --amber: #C98000; --miss: #C9544B; }
+.phone.dark { --amber: #FFB340; --miss: #EC786F; }
+.dt { width: 6px; height: 6px; border-radius: 3px; display: block; margin: 3px auto 0; }
+.dt.ok { background: var(--green-text); }
+.dt.am { background: var(--amber); }
+.dt.mi { background: var(--miss); }
+.dt.pl { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.dt.no { visibility: hidden; }
+.wks { padding: 10px 8px 12px; }
+.wkh { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 8px; font-size: 15px; }
+.wkh b { font-weight: 600; }
+.wkh span { color: var(--accent); font-size: 20px; letter-spacing: 10px; }
+.wkg, .mcal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-variant-numeric: tabular-nums; }
+.wkg small, .mcal small { font-size: 12px; color: var(--p-sec); display: block; margin-bottom: 4px; }
+.dn { width: 34px; height: 34px; border-radius: 17px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.dn.td { color: var(--accent); font-weight: 700; }
+.dn.sel { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.dn.oth { color: var(--p-ter); }
+.mcal > div { padding: 3px 0 5px; }
+.mhd { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; }
+.mhd b { font-size: 20px; font-weight: 700; }
+.mhd span.ch { color: var(--accent); font-size: 22px; letter-spacing: 14px; }
+.sti { width: 26px; height: 26px; border-radius: 13px; flex: none; display: flex; align-items: center; justify-content: center; }
+.sti svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.sti.pl { box-shadow: inset 0 0 0 2px var(--accent); }
+.sti.ok { background: var(--green-text); }
+.sti.am { background: var(--amber); }
+.sti.mi { background: var(--miss); }
+.sti.wo { background: var(--p-fill); }
+.sti.wo svg { stroke: var(--p-sec); stroke-width: 2.2; }
+.sfrom { color: var(--p-sec); }
+.st-am { color: var(--amber); }
+.st-mi { color: var(--miss); }
+.st-ok { color: var(--green-text); }
+.wd { display: flex; gap: 6px; padding: 12px 16px; }
+.wd span { flex: 1; height: 34px; border-radius: 17px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.wd span.on { background: var(--accent-fill); color: #fff; }
+.stepper { display: inline-flex; border-radius: 9px; background: var(--p-fill); height: 32px; align-items: center; font-size: 20px; color: var(--p-fg); }
+.stepper span { padding: 0 14px; }
+.stepper span + span { border-left: .5px solid var(--p-sep); }
+.alert { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 290px; border-radius: 26px; background: var(--p-glass); backdrop-filter: blur(24px); z-index: 26; text-align: center; overflow: hidden; box-shadow: 0 18px 48px rgba(0,0,0,.3); }
+.phone.light .alert { background: rgba(255,255,255,.94); }
+.phone.dark .alert { background: rgba(44,44,46,.96); }
+.alert .tx { padding: 20px 18px 16px; }
+.alert .tx b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.alert .tx p { margin: 0; font-size: 14px; line-height: 1.35; }
+.alert .bt { display: flex; gap: 8px; padding: 0 14px 14px; }
+.alert .bt span { flex: 1; height: 44px; border-radius: 22px; background: var(--p-fill); display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--accent); }
+.alert .bt span.m { background: var(--accent-fill); color: #fff; font-weight: 600; }
+.lg .r { align-items: flex-start; }
+.lg .dt { width: 12px; height: 12px; border-radius: 6px; margin: 5px 4px 0; flex: none; }
+.lg .dt.pl { box-shadow: inset 0 0 0 2px var(--accent); }
+.tip { margin: 0 16px 22px; background: var(--p-card); border-radius: 22px; padding: 14px 16px; display: flex; gap: 12px; font-size: 15px; }
+.tip svg { width: 24px; height: 24px; flex: none; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tip b { display: block; font-weight: 600; margin-bottom: 2px; }
+.tip p { margin: 0; color: var(--p-sec); }
+.tip .x { color: var(--p-ter); font-size: 18px; line-height: 1; }
+
+@media (max-width: 520px) {
+  .wrap { padding-inline: 16px; }
+  header.top h1 { font-size: 28px; }
+  .shot .phones { max-width: calc(100vw - 32px); }
+}
+@media (prefers-reduced-motion: no-preference) { .seg-page button { transition: background .15s; } }
+
+/* ---------- Coach: дополнения к стилю TrainingLoop ---------- */
+.av { width: 40px; height: 40px; border-radius: 20px; background: var(--tint); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; flex: none; }
+.av.arch { background: var(--p-fill); color: var(--p-sec); }
+.r.dim { opacity: .5; }
+.cpills { display: flex; gap: 8px; padding: 0 16px 12px; }
+/* Нижняя панель режима «Выбрать» — на месте таб-бара, текстовые кнопки (как TrainingLoop V13/V14) */
+.tbar { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 62px; border-radius: 31px; background: var(--p-glass); backdrop-filter: blur(16px); box-shadow: 0 0 0 .5px var(--p-sep), 0 8px 24px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 22px; color: var(--accent); font-size: 17px; z-index: 20; }
+.pick { width: 24px; height: 24px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--p-ter); flex: none; display: flex; align-items: center; justify-content: center; }
+.pick.on { background: var(--accent-fill); box-shadow: none; }
+.pick svg { width: 14px; height: 14px; stroke: #fff; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bigbtn svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bigbtn.sec svg { stroke: var(--accent); }
+.swp { margin: 0 16px 22px; border-radius: 22px; overflow: hidden; display: flex; background: var(--p-card); }
+.swp .body { flex: 1; min-width: 0; }
+.swp .act { width: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #fff; font-size: 13px; font-weight: 600; flex: none; }
+.swp .act svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.swp .act.gray { background: #8E8E93; }
+.swp .act.sea { background: var(--accent-fill); }
+.swp .act.del { background: var(--red); }
+.alert .bt span.red { color: var(--red); }
+.toast { position: absolute; left: 24px; right: 24px; bottom: 108px; border-radius: 22px; background: var(--p-glass); backdrop-filter: blur(20px); box-shadow: 0 0 0 .5px var(--p-sep), 0 10px 30px rgba(0,0,0,.18); padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; z-index: 21; }
+.toast svg { width: 20px; height: 20px; stroke: var(--green-text); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.meter { margin: 0 16px; height: 8px; border-radius: 4px; background: var(--p-fill); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; }
+.mtx { font-size: 13px; padding: 6px 32px 22px; }
+.bubble { margin: 0 16px 22px; background: var(--p-card); border-radius: 20px; padding: 12px 14px; font-size: 15px; line-height: 1.35; }
+.bubble .lnk { color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.err { color: var(--red); }
+.empty { text-align: center; padding: 120px 32px 0; }
+.empty svg.big { width: 56px; height: 56px; stroke: var(--p-ter); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.empty b { display: block; font-size: 22px; font-weight: 700; margin-top: 12px; }
+.empty p { color: var(--p-sec); font-size: 15px; margin: 8px 0 22px; line-height: 1.4; }
+.empty .bigbtn { margin: 0 24px; }
+.empty .lnkbtn { color: var(--accent); margin-top: 16px; font-size: 17px; }
+.ico { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.warn-am { color: var(--amber); }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#0E7C9E"/><rect x="164" y="184" width="594" height="123" fill="#FF6B52"/><rect x="338" y="184" width="123" height="656" fill="#FF6B52"/><rect x="563" y="389" width="123" height="451" fill="#FFFFFF"/><rect x="563" y="717" width="297" height="123" fill="#FFFFFF"/></svg>Макеты TrainingLoop Coach</h1>
+      <p>Экраны Coach v1 по решениям V1–V6 из docs/DESIGN.md, в паре с макетами TrainingLoop. Каждый экран — в светлой и тёмной теме; длинные экраны прокручиваются внутри телефона. Имена и числа — примеры. Иконка — временная, до решения 42.</p>
+    </div>
+    <div class="seg-page" role="group" aria-label="Тема телефонов">
+      <button type="button" data-show="both" aria-pressed="true">Обе темы</button>
+      <button type="button" data-show="light" aria-pressed="false">Светлая</button>
+      <button type="button" data-show="dark" aria-pressed="false">Тёмная</button>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Разделы">
+    <a href="#trainees">Ученики</a><a href="#trainee-form">Новый Ученик</a><a href="#card">Карточка Ученика</a><a href="#shipment">Отправка</a><a href="#library">Библиотека</a><a href="#settings">Настройки</a>
+  </nav>
+
+  <section class="area" id="trainees">
+    <h2>Ученики</h2>
+    <p class="lead">Вкладка-список: имя и ближайшее Занятие, две сортировки вместо Календаря, Архив в конце.</p>
+    <div class="row-shots">
+      <div class="shot" data-t="s-list"><div class="phones"></div><div class="cap"><b>V1</b><span class="t">По имени</span><p>Строка — имя и ближайшее Занятие серым. Меток «не отправлено» нет. Архив — последней строкой.</p></div></div>
+      <div class="shot" data-t="s-sort"><div class="phones"></div><div class="cap"><b>V1</b><span class="t">По ближайшему Занятию</span><p>«Сортировка ▾» в панели, как «Фильтр ▾» в каталоге TrainingLoop. Секции по дням, в конце «Нет Занятий». Каждый Ученик — один раз.</p></div></div>
+      <div class="shot" data-t="s-search"><div class="phones"></div><div class="cap"><b>V1</b><span class="t">Поиск и свайп</span><p>Поиск находит и архивных — отдельной секцией. Свайп влево — «В Архив».</p></div></div>
+      <div class="shot" data-t="s-empty"><div class="phones"></div><div class="cap"><b>V1 · V6</b><span class="t">Первый запуск</span><p>Онбординга нет: приложение открывается здесь. «Из Контактов» сразу открывает выбор контакта.</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="trainee-form">
+    <h2>Новый Ученик и правка</h2>
+    <p class="lead">Лист как форма своего упражнения в TrainingLoop (V10): «Отмена» и «Готово» в панели, крупный заголовок под ней.</p>
+    <div class="row-shots">
+      <div class="shot" data-t="n-new"><div class="phones"></div><div class="cap"><b>V2</b><span class="t">Новый Ученик</span><p>Импорт из Контактов первой строкой. Неверный username — красная строка, «Готово» неактивна.</p></div></div>
+      <div class="shot" data-t="n-edit"><div class="phones"></div><div class="cap"><b>V2</b><span class="t">Правка и удаление</span><p>Тот же лист с ✎ карточки. Внизу «В Архив» и «Удалить Ученика» с подтверждением.</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="card">
+    <h2>Карточка Ученика</h2>
+    <p class="lead">Сверху Занятия недели из полосы, ниже Шаблоны Ученика. Строки и кружки статуса — как Занятия в Календаре TrainingLoop (V16).</p>
+    <div class="row-shots">
+      <div class="shot" data-t="c-card"><div class="phones"></div><div class="cap"><b>V3</b><span class="t">Карточка</span><p>Тап по дню выбирает его; у пустого дня — строка «+ Занятие». Прошедшие приглушены.</p></div></div>
+      <div class="shot" data-t="c-select"><div class="phones"></div><div class="cap"><b>V3</b><span class="t">Выбрать</span><p>Кружки, «Все неотправленные», недели листаются с сохранением отметок. Как «Выбрать» в TrainingLoop: внизу «Ещё ▾» и «Отправить (N)».</p></div></div>
+      <div class="shot" data-t="c-swipe"><div class="phones"></div><div class="cap"><b>V3</b><span class="t">Свайпы и удаление</span><p>Вправо — ручная отметка «Отправлено», влево — «Удалить». У отправленного — подтверждение.</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="shipment">
+    <h2>Отправка</h2>
+    <p class="lead">Лист Отправки из карточки или с экрана Шаблона. Индикатор — словами, без числа символов (PLAN, решение 28).</p>
+    <div class="row-shots">
+      <div class="shot" data-t="o-first"><div class="phones"></div><div class="cap"><b>V4 · V6</b><span class="t">Первая Отправка</span><p>Имени Тренера ещё нет — поле сверху, кнопки неактивны, пока оно пустое.</p></div></div>
+      <div class="shot" data-t="o-send"><div class="phones"></div><div class="cap"><b>V4</b><span class="t">Отправка</span><p>Шаблоны Занятий добавлены сами. Текст вокруг ссылки собирается сам. «Telegram» — если есть @username.</p></div></div>
+      <div class="shot" data-t="o-over"><div class="phones"></div><div class="cap"><b>V4</b><span class="t">Не помещается</span><p>Сверх 1000 символов кнопки неактивны. Свайп влево убирает Занятие из этой Отправки.</p></div></div>
+      <div class="shot" data-t="o-tpl"><div class="phones"></div><div class="cap"><b>V4 · V5</b><span class="t">Экран Шаблона</span><p>Как предпросмотр TrainingLoop V6; внизу «Отправить Шаблон». В ⋯ — «Сохранить в Библиотеку».</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="library">
+    <h2>Библиотека</h2>
+    <p class="lead">Заготовки без Ученика и свои упражнения. Назначенная копия независима (PLAN, решение 34).</p>
+    <div class="row-shots">
+      <div class="shot" data-t="l-list"><div class="phones"></div><div class="cap"><b>V5</b><span class="t">Шаблоны</span><p>Переключатель «Шаблоны | Упражнения». Карточки без ▶.</p></div></div>
+      <div class="shot" data-t="l-tpl"><div class="phones"></div><div class="cap"><b>V5</b><span class="t">Заготовка</span><p>Внизу «Назначить Ученику»; после — плашка «Назначено: …».</p></div></div>
+      <div class="shot" data-t="l-assign"><div class="phones"></div><div class="cap"><b>V5</b><span class="t">Назначить Ученику</span><p>Можно нескольким сразу. Если такое название уже есть — подсказка, копия получит «(2)».</p></div></div>
+      <div class="shot" data-t="l-ex"><div class="phones"></div><div class="cap"><b>V5</b><span class="t">Упражнения</span><p>Каталог TrainingLoop (V10); в подписи только оборудование.</p></div></div>
+    </div>
+  </section>
+
+  <section class="area" id="settings">
+    <h2>Настройки</h2>
+    <p class="lead">По образцу Настроек TrainingLoop (V12): без iCloud, звуков и «Отдыха по умолчанию».</p>
+    <div class="row-shots">
+      <div class="shot" data-t="set"><div class="phones"></div><div class="cap"><b>V6</b><span class="t">Настройки</span><p>Как V12 TrainingLoop плюс «Подпись». До первой Отправки имя — «Не указано».</p></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== V1 ===== -->
+<template id="s-list">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn">Сортировка ▾</span><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Ученики</div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Поиск</div>
+    <div class="grp">
+      <div class="r"><span class="av">АК</span><div class="grow"><div>Анна Котова</div><div class="s2">чт, 18 дек · Ноги</div></div></div>
+      <div class="r"><span class="av">БЛ</span><div class="grow"><div>Борис Лебедев</div><div class="s2">сегодня, 19:00 · Верх</div></div></div>
+      <div class="r"><span class="av">ВС</span><div class="grow"><div>Вера Смирнова</div><div class="s2">пт, 19 дек · Всё тело</div></div></div>
+      <div class="r"><span class="av">ГО</span><div class="grow"><div>Глеб Орлов</div><div class="s2">Нет Занятий</div></div></div>
+      <div class="r"><span class="av">ДК</span><div class="grow"><div>Дарья Ким</div><div class="s2">пн, 22 дек · Ноги</div></div></div>
+      <div class="r"><span class="av">ЕМ</span><div class="grow"><div>Егор Морозов</div><div class="s2">вт, 23 дек, 07:30 · Кардио</div></div></div>
+    </div>
+    <div class="grp"><div class="r"><div class="grow">Архив</div><span class="v">4</span><span class="chev">›</span></div></div>
+  </div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<template id="s-sort">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn on">Сортировка ▾</span><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Ученики</div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Поиск</div>
+    <div class="sh" style="padding-top:8px">Сегодня</div>
+    <div class="grp"><div class="r"><span class="av">БЛ</span><div class="grow"><div>Борис Лебедев</div><div class="s2">19:00 · Верх</div></div></div></div>
+    <div class="sh">Чт, 18 дек</div>
+    <div class="grp"><div class="r"><span class="av">АК</span><div class="grow"><div>Анна Котова</div><div class="s2">Ноги</div></div></div></div>
+    <div class="sh">Пт, 19 дек</div>
+    <div class="grp"><div class="r"><span class="av">ВС</span><div class="grow"><div>Вера Смирнова</div><div class="s2">08:30 · Всё тело</div></div></div></div>
+    <div class="sh">Пн, 22 дек</div>
+    <div class="grp"><div class="r"><span class="av">ДК</span><div class="grow"><div>Дарья Ким</div><div class="s2">Ноги</div></div></div></div>
+    <div class="sh">Нет Занятий</div>
+    <div class="grp"><div class="r"><span class="av">ГО</span><div class="grow"><div>Глеб Орлов</div></div></div></div>
+  </div>
+  <div class="menu" style="top:100px;width:280px"><div class="mi"><span>Сортировка</span></div><div class="mi">По имени</div><div class="mi">По ближайшему Занятию<b style="color:var(--accent)">✓</b></div></div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<template id="s-search">
+  <div class="scr">
+    <div class="sb"></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:6px 16px 14px"><div class="search" style="margin:0;flex:1;color:var(--p-fg)"><svg viewBox="0 0 24 24" style="color:var(--p-sec)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>ко</div><span class="glassbtn">Отмена</span></div>
+    <div class="grp"><div class="r"><span class="av">АК</span><div class="grow"><div>Анна Котова</div><div class="s2">чт, 18 дек · Ноги</div></div></div></div>
+    <div class="sh">В Архиве</div>
+    <div class="grp"><div class="r"><span class="av arch">КК</span><div class="grow"><div style="color:var(--p-sec)">Ксения Коваль</div><div class="s2">в Архиве с 2 нояб</div></div></div></div>
+    <div class="sh" style="padding-top:18px">Свайп влево по строке</div>
+    <div class="swp"><div class="body"><div class="r" style="transform:translateX(-6px)"><span class="av">ВС</span><div class="grow"><div>Вера Смирнова</div><div class="s2">пт, 19 дек · Всё тело</div></div></div></div><div class="act gray"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 001.5 1.5h11a1.5 1.5 0 001.5-1.5v-10M10 12.5h4"/></svg>В Архив</div></div>
+  </div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<template id="s-empty">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Ученики</div>
+    <div class="empty" style="padding-top:110px">
+      <svg class="big" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.6 4.5 4"/></svg>
+      <b>Добавьте первого Ученика</b>
+      <p>Назначьте ему Шаблон из Библиотеки, поставьте Занятия и отправьте ссылкой в Telegram.</p>
+      <div class="bigbtn">Новый Ученик</div>
+      <div class="lnkbtn">Из Контактов</div>
+    </div>
+  </div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<!-- ===== V2 ===== -->
+<template id="n-new">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:40px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div><div class="r"><span class="glassbtn fill" style="opacity:.45">Готово</span></div></div>
+      <div class="lt" style="padding-top:10px">Новый Ученик</div>
+      <div class="grp"><div class="r ac"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8"/></svg><div class="grow">Заполнить из Контактов</div></div></div>
+      <div class="field">Анна Котова</div>
+      <div class="sh">Связь</div>
+      <div class="grp">
+        <div class="r"><span class="v">@</span><div class="grow">анна</div></div>
+        <div class="r"><div class="grow num">+7 912 345-67-89</div></div>
+      </div>
+      <div class="sf err">Username в Telegram — 5–32 латинские буквы, цифры и _</div>
+      <div class="sh">Заметка</div>
+      <div class="grp"><div class="r" style="align-items:flex-start;min-height:92px"><div class="grow">Колено после травмы, без прыжков</div></div></div>
+    </div>
+  </div>
+</template>
+
+<template id="n-edit">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:40px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div><div class="r"><span class="glassbtn fill">Готово</span></div></div>
+      <div class="lt" style="padding-top:10px">Ученик</div>
+      <div class="field">Анна Котова</div>
+      <div class="sh">Связь</div>
+      <div class="grp">
+        <div class="r"><span class="v">@</span><div class="grow">anna_k</div></div>
+        <div class="r"><div class="grow num">+7 912 345-67-89</div></div>
+      </div>
+      <div class="sf">Для кнопки «Telegram» в Отправке — откроет чат с Учеником. Без него — «Поделиться…».</div>
+      <div class="sh">Заметка</div>
+      <div class="grp"><div class="r" style="align-items:flex-start;min-height:72px"><div class="grow">Колено после травмы, без прыжков</div></div></div>
+      <div class="grp"><div class="r ac">В Архив</div><div class="r red">Удалить Ученика</div></div>
+    </div>
+    <div class="sheet-dim" style="z-index:25"></div>
+    <div class="alert"><div class="tx"><b>Удалить Анну Котову?</b><p>Карточка, Шаблоны Ученика и Занятия удалятся со всех ваших устройств. Отправленное у Ученика останется. Если он перестал заниматься — уберите в Архив.</p></div><div class="bt"><span>Отмена</span><span class="red">Удалить</span></div></div>
+  </div>
+</template>
+
+<!-- ===== V3 ===== -->
+<template id="c-card">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"><span class="glassbtn">Выбрать</span><span class="glassbtn pill2"><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></span></div></div>
+    <div class="lt">Анна Котова</div>
+    <div class="cpills"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5M21 4l-3 16-9-6.5M21 4L9 13.5V19l3-3.5"/></svg>Telegram</span><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Позвонить</span></div>
+    <div class="sub">Колено после травмы, без прыжков</div>
+    <div class="sh">Занятия · 15–21 дек</div>
+    <div class="grp wks">
+      <div class="wkh"><b>Декабрь</b><span>‹ ›</span></div>
+      <div class="wkg">
+        <div><small>Пн</small><div class="dn oth">15</div><i class="dt" style="background:var(--p-ter)"></i></div>
+        <div><small>Вт</small><div class="dn td">16</div><i class="dt no"></i></div>
+        <div><small>Ср</small><div class="dn">17</div><i class="dt no"></i></div>
+        <div><small>Чт</small><div class="dn sel">18</div><i class="dt pl"></i></div>
+        <div><small>Пт</small><div class="dn">19</div><i class="dt no"></i></div>
+        <div><small>Сб</small><div class="dn">20</div><i class="dt pl"></i></div>
+        <div><small>Вс</small><div class="dn">21</div><i class="dt no"></i></div>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="r dim"><span class="sti ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="grow">Верх<div class="s2">пн, 15 дек · отправлено 12 дек</div></div></div>
+      <div class="r"><span class="sti am"><svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 18v.01"/></svg></span><div class="grow">Ноги<div class="s2">чт, 18 дек · изменено после отправки</div></div></div>
+      <div class="r"><span class="sti pl"></span><div class="grow">Кардио 30 мин<div class="s2">сб, 20 дек, 10:00 · не отправлено</div></div></div>
+    </div>
+    <div class="sh">Шаблоны</div>
+    <div class="cards">
+      <div class="tc">
+        <div class="hd"><b>Ноги</b></div>
+        <div class="ex"><span>Присед со штангой</span><span>4×8</span></div>
+        <div class="ex"><span>Румынская тяга</span><span>3×10–12</span></div>
+        <div class="ex"><span>Выпады с гантелями</span><span>3×10</span></div>
+        <div class="ex"><span>Жим ногами</span><span>3×12</span></div>
+        <div class="more">…ещё 1</div>
+        <div class="ft">в 6 Занятиях</div>
+      </div>
+      <div class="tc">
+        <div class="hd"><b>Кардио 30 мин</b></div>
+        <div class="ex"><span>Велотренажёр</span><span>1×30 мин</span></div>
+        <div class="ft">в 3 Занятиях</div>
+      </div>
+    </div>
+    <div class="grp"><div class="r ac"><div class="grow">Добавить Шаблон</div></div></div>
+  </div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<template id="c-select">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn">Все неотправленные</span></div><div class="r"><span class="glassbtn fill">Готово</span></div></div>
+    <div class="lt">Выбрано: 2</div>
+    <div class="sh">Занятия · 15–21 дек</div>
+    <div class="grp wks">
+      <div class="wkh"><b>Декабрь</b><span>‹ ›</span></div>
+      <div class="wkg">
+        <div><small>Пн</small><div class="dn oth">15</div><i class="dt" style="background:var(--p-ter)"></i></div>
+        <div><small>Вт</small><div class="dn td">16</div><i class="dt no"></i></div>
+        <div><small>Ср</small><div class="dn">17</div><i class="dt no"></i></div>
+        <div><small>Чт</small><div class="dn sel">18</div><i class="dt pl"></i></div>
+        <div><small>Пт</small><div class="dn">19</div><i class="dt no"></i></div>
+        <div><small>Сб</small><div class="dn">20</div><i class="dt pl"></i></div>
+        <div><small>Вс</small><div class="dn">21</div><i class="dt no"></i></div>
+      </div>
+    </div>
+    <div class="grp">
+      <div class="r dim"><span class="pick"></span><span class="sti ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="grow">Верх<div class="s2">пн, 15 дек · отправлено 12 дек</div></div></div>
+      <div class="r"><span class="pick on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sti am"><svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 18v.01"/></svg></span><div class="grow">Ноги<div class="s2">чт, 18 дек · изменено после отправки</div></div></div>
+      <div class="r"><span class="pick on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sti pl"></span><div class="grow">Кардио 30 мин<div class="s2">сб, 20 дек, 10:00 · не отправлено</div></div></div>
+    </div>
+    <div class="sf" style="margin-top:-12px">Неделю можно листать — отметки сохраняются.</div>
+  </div>
+  <div class="menu" style="top:auto;bottom:92px;left:16px;right:auto;width:240px"><div class="mi">Отметить отправленными</div><div class="mi">Снять отметку</div><div class="sep"></div><div class="mi" style="color:var(--red)">Удалить (2)</div></div>
+  <div class="tbar"><span>Ещё ▾</span><span><b>Отправить (2)</b></span></div>
+</template>
+
+<template id="c-swipe">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span></div></div>
+    <div class="lt">Анна Котова</div>
+    <div class="sh" style="padding-top:10px">Свайп вправо — ручная отметка</div>
+    <div class="swp"><div class="act sea"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Отправлено</div><div class="body"><div class="r"><span class="sti pl"></span><div class="grow">Кардио 30 мин<div class="s2">сб, 20 дек, 10:00 · не отправлено</div></div></div></div></div>
+    <div class="sh">Свайп влево — удалить</div>
+    <div class="swp"><div class="body"><div class="r"><span class="sti am"><svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 18v.01"/></svg></span><div class="grow">Ноги<div class="s2">чт, 18 дек · изменено после отправки</div></div></div></div><div class="act del"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>Удалить</div></div>
+    <div class="sh">Пустой выбранный день</div>
+    <div class="grp"><div class="r ac"><div class="grow">+ Занятие на пт, 19 дек</div></div></div>
+  </div>
+  <div class="sheet-dim" style="z-index:25"></div>
+  <div class="alert"><div class="tx"><b>Удалить Занятие?</b><p>Оно уже отправлено. У Ученика останется, пока он сам его не удалит.</p></div><div class="bt"><span>Отмена</span><span class="red">Удалить</span></div></div>
+  <div class="tabbar" data-on="0"></div>
+</template>
+
+<!-- ===== V4 ===== -->
+<template id="o-first">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:150px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div></div>
+      <div class="lt" style="padding-top:10px">Отправка</div>
+      <div class="sub">Анне Котовой</div>
+      <div class="sh">Ваше имя для Учеников</div>
+      <div class="field ghost">Иван Петров</div>
+      <div class="sf">Ученик увидит в TrainingLoop: «Тренировки от …». Изменить можно в Настройках.</div>
+      <div class="sh">Что уйдёт</div>
+      <div class="grp"><div class="r"><div class="grow">Ноги<div class="s2">чт, 18 дек</div></div></div><div class="r"><div class="grow">Кардио 30 мин<div class="s2">сб, 20 дек</div></div></div></div>
+      <div class="sf">Шаблоны «Ноги», «Кардио 30 мин» добавлены сами.</div>
+      <div class="sh">Комментарий</div>
+      <div class="grp"><div class="r ghost" style="align-items:flex-start;min-height:64px">Например: на этой неделе без прыжков</div></div>
+    </div>
+    <div class="pin" style="opacity:.45"><div class="bigbtn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5M21 4l-3 16-9-6.5M21 4L9 13.5V19l3-3.5"/></svg>Telegram</div><div class="bigbtn sec">Поделиться…</div></div>
+  </div>
+</template>
+
+<template id="o-send">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:150px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div></div>
+      <div class="lt" style="padding-top:10px">Отправка</div>
+      <div class="sub">Анне Котовой</div>
+      <div class="sh">Что уйдёт</div>
+      <div class="grp"><div class="r"><div class="grow">Ноги<div class="s2">чт, 18 дек</div></div></div><div class="r"><div class="grow">Кардио 30 мин<div class="s2">сб, 20 дек</div></div></div></div>
+      <div class="sf">Шаблоны «Ноги», «Кардио 30 мин» добавлены сами.</div>
+      <div class="sh">Комментарий</div>
+      <div class="grp"><div class="r" style="align-items:flex-start;min-height:64px">На этой неделе без прыжков, колено бережём</div></div>
+      <div class="sh">Ссылка</div>
+      <div class="meter"><i style="width:55%;background:var(--green-text)"></i></div>
+      <div class="mtx st-ok">Помещается</div>
+      <div class="sh">Сообщение</div>
+      <div class="bubble">Тренировки на 18–20 дек:<div class="lnk">personan1.github.io/TrainingLoop/s#AhRk3Fq9wLmZ0pTnV7xQ</div></div>
+    </div>
+    <div class="pin"><div class="bigbtn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5M21 4l-3 16-9-6.5M21 4L9 13.5V19l3-3.5"/></svg>Telegram</div><div class="bigbtn sec">Поделиться…</div></div>
+  </div>
+</template>
+
+<template id="o-over">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:150px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div></div>
+      <div class="lt" style="padding-top:10px">Отправка</div>
+      <div class="sub">Дарье Ким</div>
+      <div class="sh">Что уйдёт</div>
+      <div class="grp"><div class="r"><div class="grow">Ноги<div class="s2">пн, 22 дек</div></div></div><div class="r"><div class="grow">Верх<div class="s2">ср, 24 дек</div></div></div><div class="r"><div class="grow">Кардио<div class="s2">пт, 26 дек</div></div></div><div class="r v">…ещё 10 Занятий</div></div>
+      <div class="sf">5 Шаблонов добавлены сами. Свайп влево — убрать Занятие.</div>
+      <div class="sh">Комментарий</div>
+      <div class="grp"><div class="r ghost" style="align-items:flex-start;min-height:52px">Например: на этой неделе без прыжков</div></div>
+      <div class="sh">Ссылка</div>
+      <div class="meter"><i style="width:100%;background:var(--red)"></i></div>
+      <div class="mtx err">Не помещается — уберите часть Занятий</div>
+    </div>
+    <div class="pin" style="opacity:.45"><div class="bigbtn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5M21 4l-3 16-9-6.5M21 4L9 13.5V19l3-3.5"/></svg>Telegram</div><div class="bigbtn sec">Поделиться…</div></div>
+  </div>
+</template>
+
+<template id="o-tpl">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"><span class="glassbtn pill2"><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span></span></div></div>
+    <div class="lt">Ноги</div>
+    <div class="sub">5 упр. · 17 подходов · ~55 мин</div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Присед со штангой</div><div class="s2 num">4 подхода · 8 повт · 60 кг</div><div class="s2">темп 3-1-1</div></div></div></div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Румынская тяга</div><div class="s2 num">3 подхода · 10–12 повт · 40 кг</div></div></div></div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Выпады с гантелями</div><div class="s2 num">3 подхода · 10 повт · 12 кг</div></div></div></div>
+  </div>
+  <div class="menu" style="top:100px"><div class="mi">Сохранить в Библиотеку</div><div class="mi">Дублировать</div><div class="sep"></div><div class="mi" style="color:var(--red)">Удалить</div></div>
+  <div class="pin"><div class="bigbtn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5M21 4l-3 16-9-6.5M21 4L9 13.5V19l3-3.5"/></svg>Отправить Шаблон</div></div>
+</template>
+
+<!-- ===== V5 ===== -->
+<template id="l-list">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Библиотека</div>
+    <div class="segc"><span class="on">Шаблоны</span><span>Упражнения</span></div>
+    <div class="cards">
+      <div class="tc">
+        <div class="hd"><b>Новичок, неделя 1</b></div>
+        <div class="ex"><span>Гоблет-присед</span><span>3×12</span></div>
+        <div class="ex"><span>Тяга верхнего блока</span><span>3×12</span></div>
+        <div class="ex"><span>Жим гантелей лёжа</span><span>3×12</span></div>
+        <div class="ex"><span>Ягодичный мост</span><span>3×15</span></div>
+        <div class="more">…ещё 2</div>
+        <div class="ft">6 упр. · ~45 мин</div>
+      </div>
+      <div class="tc">
+        <div class="hd"><b>Верх, суперсеты</b></div>
+        <div class="ss"><div class="ex"><span>Жим гантелей лёжа</span><span>4×10</span></div><div class="ex"><span>Тяга гантели одной рукой</span><span>4×10</span></div></div>
+        <div class="ex"><span>Жим гантелей сидя</span><span>3×12</span></div>
+        <div class="ft">3 упр. · ~40 мин</div>
+      </div>
+      <div class="tc">
+        <div class="hd"><b>Ноги</b></div>
+        <div class="ex"><span>Присед со штангой</span><span>4×8</span></div>
+        <div class="ex"><span>Румынская тяга</span><span>3×10–12</span></div>
+        <div class="ft">5 упр. · ~55 мин</div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar" data-on="1"></div>
+</template>
+
+<template id="l-tpl">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></div><div class="r"><span class="glassbtn pill2"><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span></span></div></div>
+    <div class="lt">Новичок, неделя 1</div>
+    <div class="sub">6 упр. · 18 подходов · ~45 мин</div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Гоблет-присед</div><div class="s2 num">3 подхода · 12 повт · 12 кг</div></div></div></div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Тяга верхнего блока</div><div class="s2 num">3 подхода · 12 повт · 30 кг</div></div></div></div>
+    <div class="grp"><div class="r"><div class="grow"><div class="exh">Жим гантелей лёжа</div><div class="s2 num">3 подхода · 12 повт · 10 кг</div></div></div></div>
+  </div>
+  <div class="toast"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Назначено: Анна, Борис</div>
+  <div class="pin"><div class="bigbtn"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.8-3.4 3.4-5.5 6.5-5.5 1.2 0 2.3.3 3.3.8M18 14v6M15 17h6"/></svg>Назначить Ученику</div></div>
+</template>
+
+<template id="l-assign">
+  <div class="sb" style="position:relative;z-index:0"></div>
+  <div class="sheet-dim"></div>
+  <div class="sheet">
+    <div class="scr" style="padding-bottom:120px">
+      <div class="grab"></div>
+      <div class="nav"><div class="l"><span class="glassbtn">Отмена</span></div></div>
+      <div class="lt" style="padding-top:10px">Назначить Ученику</div>
+      <div class="sub">«Новичок, неделя 1» — у каждого своя копия</div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Поиск</div>
+      <div class="grp">
+        <div class="r"><span class="pick on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="av">АК</span><div class="grow">Анна Котова</div></div>
+        <div class="r"><span class="pick on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="av">БЛ</span><div class="grow">Борис Лебедев</div></div>
+        <div class="r"><span class="pick"></span><span class="av">ВС</span><div class="grow">Вера Смирнова<div class="s2">уже есть «Новичок, неделя 1»</div></div></div>
+        <div class="r"><span class="pick"></span><span class="av">ГО</span><div class="grow">Глеб Орлов</div></div>
+        <div class="r"><span class="pick"></span><span class="av">ДК</span><div class="grow">Дарья Ким</div></div>
+      </div>
+    </div>
+    <div class="pin"><div class="bigbtn">Назначить (2)</div></div>
+  </div>
+</template>
+
+<template id="l-ex">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"><div class="l"></div><div class="r"><span class="glassbtn">Фильтр ▾</span><span class="glassbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+    <div class="lt">Библиотека</div>
+    <div class="segc"><span>Шаблоны</span><span class="on">Упражнения</span></div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Поиск</div>
+    <div class="sh">Ноги</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Болгарский сплит-присед <span class="badge">Л+П</span><div class="s2">Гантели</div></div><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Гоблет-присед<div class="s2">Гиря или гантель</div></div><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Присед в Смите <span class="badge">своё</span><div class="s2">Тренажёр</div></div><span class="chev">›</span></div>
+    </div>
+    <div class="sh">Спина</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Тяга верхнего блока<div class="s2">Тренажёр</div></div><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Тяга гантели одной рукой <span class="badge">Л+П</span><div class="s2">Гантели</div></div><span class="chev">›</span></div>
+    </div>
+  </div>
+  <div class="tabbar" data-on="1"></div>
+</template>
+
+<!-- ===== V6 ===== -->
+<template id="set">
+  <div class="scr">
+    <div class="sb"></div>
+    <div class="nav"></div>
+    <div class="lt">Настройки</div>
+    <div class="sh">Подпись</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Имя Тренера</div><span class="v">Иван Петров</span><span class="chev">›</span></div>
+    </div>
+    <div class="sf">Так Ученики видят ваши Отправки.</div>
+    <div class="sh">Тренировка</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Единицы веса</div><span class="v" style="color:var(--accent)">кг<span class="updown">⌃⌄</span></span></div>
+    </div>
+    <div class="sh">Экран</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Тема</div><span class="v" style="color:var(--accent)">Системная<span class="updown">⌃⌄</span></span></div>
+    </div>
+    <div class="sh">Упражнения</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Скрытые упражнения</div><span class="v num">3</span><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Архив</div><span class="v num">1</span><span class="chev">›</span></div>
+    </div>
+    <div class="sh">О приложении</div>
+    <div class="grp">
+      <div class="r"><div class="grow">Конфиденциальность</div><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Поддержка</div><span class="chev">›</span></div>
+      <div class="r"><div class="grow">Версия</div><span class="v num">1.0 (1)</span></div>
+    </div>
+  </div>
+  <div class="tabbar" data-on="2"></div>
+</template>
+
+<script>
+(function () {
+  var sbHTML = '<span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="24.5" y="4" width="1.5" height="4" rx=".7" opacity=".4"/></svg></span>';
+  var tabs = [
+    ['Ученики', '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M17 14.2c2.2 0 3.8 1.5 4.4 3.8"/>'],
+    ['Библиотека', '<rect x="4" y="4" width="4.5" height="16" rx="1.2"/><rect x="10" y="4" width="4.5" height="16" rx="1.2"/><path d="M16.5 5.5l3.6-.9 3 14.6-3.6.9z"/>'],
+    ['Настройки', '<path d="M18.78 10.26 L21.08 10.50 L21.08 13.50 L18.78 13.74 L18.03 15.56 L19.48 17.36 L17.36 19.48 L15.56 18.03 L13.74 18.78 L13.50 21.08 L10.50 21.08 L10.26 18.78 L8.44 18.03 L6.64 19.48 L4.52 17.36 L5.97 15.56 L5.22 13.74 L2.92 13.50 L2.92 10.50 L5.22 10.26 L5.97 8.44 L4.52 6.64 L6.64 4.52 L8.44 5.97 L10.26 5.22 L10.50 2.92 L13.50 2.92 L13.74 5.22 L15.56 5.97 L17.36 4.52 L19.48 6.64 L18.03 8.44Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2"/>']
+  ];
+  function tabbar(on) {
+    return tabs.map(function (t, i) {
+      return '<div' + (i === on ? ' class="on"' : '') + '><svg viewBox="0 0 24 24">' + t[1] + '</svg>' + t[0] + '</div>';
+    }).join('');
+  }
+  document.querySelectorAll('.shot[data-t]').forEach(function (shot) {
+    var tpl = document.getElementById(shot.dataset.t);
+    var holder = shot.querySelector('.phones');
+    ['light', 'dark'].forEach(function (th) {
+      var ph = document.createElement('div');
+      ph.className = 'phone ' + th;
+      ph.setAttribute('role', 'img');
+      ph.setAttribute('aria-label', shot.querySelector('.t').textContent + (th === 'dark' ? ', тёмная тема' : ', светлая тема'));
+      ph.appendChild(tpl.content.cloneNode(true));
+      ph.insertAdjacentHTML('beforeend', '<div class="island"></div><div class="home"></div>');
+      ph.querySelectorAll('.sb').forEach(function (s) { s.innerHTML = sbHTML; });
+      ph.querySelectorAll('.tabbar').forEach(function (t) { t.innerHTML = tabbar(+t.dataset.on); });
+      holder.appendChild(ph);
+    });
+  });
+  document.body.classList.add('ready');
+
+  var btns = document.querySelectorAll('.seg-page button');
+  function setShow(v) {
+    document.body.dataset.show = v;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === v)); });
+    try { localStorage.setItem('coach-show', v); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { setShow(b.dataset.show); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('coach-show'); } catch (e) {}
+  setShow(saved || 'both');
+})();
+</script>
