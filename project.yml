@@ -140,6 +140,26 @@ targets:
         group: Coach Shared
       - path: TrainingLoop/Screens/SettingsLabels.swift
         group: Coach Shared
+      - path: TrainingLoop/Components/TemplateParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/CatalogParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/ExerciseTitles.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/KeyboardDismiss.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/HistoryParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/TemplateEditorView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExercisePickerView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExerciseEditorView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExerciseSettings.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/BuiltinSeeding.swift
+        group: Coach Shared
     dependencies:
       - package: TrainingLoopCore
     info:
@@ -169,6 +189,8 @@ targets:
       groups: [coachVersion]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop.coach
+        # Shared TrainingLoop files leave out what Coach has no use for: the running workout, tips (decision 30).
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: COACH $(inherited)
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

@@ -410,3 +410,165 @@ struct SetSheet: View {
                    weightKg: weighted ? WeightInput.kilograms(from: input.weightText, unit: settings.weightUnit) : nil)
     }
 }
+
+/// A template card's exercises (DESIGN V5): up to `maxRows` with "sets×reps", a stripe along a superset,
+/// then "…N more". TrainingLoop's cards show six; Coach's four (Coach DESIGN V3).
+struct TemplateCardExercises: View {
+    let definition: TemplateDefinition
+    let lookup: ExerciseLookup
+    let maxRows: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            ForEach(visibleGroups, id: \.id) { group in
+                HStack(spacing: 8) {
+                    if group.isSuperset {
+                        Capsule().fill(Color.accentColor).frame(width: 3)
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(group.exercises) { exercise in
+                            HStack {
+                                Text(lookup.name(exercise.exerciseID)).lineLimit(1)
+                                Spacer()
+                                Text(SetsSummary(exercise.sets).cardText)
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+                        }
+                    }
+                }
+            }
+            let hidden = definition.exercises.count - maxRows
+            if hidden > 0 {
+                Text("…\(hidden) more").foregroundStyle(.secondary)
+            }
+        }
+        .font(.subheadline)
+    }
+
+    private struct Group {
+        let id: UUID
+        let isSuperset: Bool
+        let exercises: [TemplateExercise]
+    }
+
+    /// Items cut to the first `maxRows` exercises; a superset may be cut in the middle.
+    private var visibleGroups: [Group] {
+        var left = maxRows
+        var groups: [Group] = []
+        for item in definition.items where left > 0 {
+            let shown = Array(item.exercises.prefix(left))
+            left -= shown.count
+            groups.append(Group(id: item.id, isSuperset: item.isSuperset, exercises: shown))
+        }
+        return groups
+    }
+}
+
+enum TemplateEditorTarget: Identifiable {
+    case new
+    case edit(Template)
+
+    enum ID: Hashable {
+        case new
+        case edit(PersistentIdentifier)
+    }
+
+    var id: ID {
+        switch self {
+        case .new: .new
+        case .edit(let template): .edit(template.persistentModelID)
+        }
+    }
+
+    var template: Template? {
+        if case .edit(let template) = self { template } else { nil }
+    }
+}
+
+extension ModelContext {
+    /// A copy right after the original, "Name (2)"; false at the template limit (SPEC D8).
+    func duplicate(_ template: Template) -> Bool {
+        let all = (try? fetch(FetchDescriptor<Template>(sortBy: [SortDescriptor(\.sortIndex)]))) ?? []
+        guard all.count < Limits.maxTemplates else { return false }
+        let name = ExerciseName.copyName(of: template.name, otherNames: all.map(\.name))
+        for other in all where other.sortIndex > template.sortIndex {
+            other.sortIndex += 1
+        }
+        insert(Template(name: name, definition: template.definition, sortIndex: template.sortIndex + 1))
+        saveOrReport()
+        return true
+    }
+}
+
+extension View {
+    /// Shown when adding a template is refused at the limit (SPEC D8).
+    func templateLimitAlert(isPresented: Binding<Bool>) -> some View {
+        alert("Template limit reached", isPresented: isPresented) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("You can keep up to \(Limits.maxTemplates) templates. Delete old ones to add a new one.")
+        }
+    }
+}
+
+/// A template read-only, for a List (DESIGN V6): the summary, then each exercise with its sets, and the rests.
+/// TrainingLoop's preview and Coach's template screens (Coach DESIGN V4, V5).
+struct TemplateContentSections: View {
+    let definition: TemplateDefinition
+    /// "from Alex" above the summary: a coach's template (SPEC D29).
+    var coachName: String?
+    let lookup: ExerciseLookup
+    let unit: WeightUnit
+
+    var body: some View {
+        Section {
+        } header: {
+            VStack(alignment: .leading, spacing: 2) {
+                if let coach = coachName, !coach.isEmpty {
+                    Label("from \(coach)", systemImage: "person.crop.circle")
+                }
+                Text(TemplateFormat.summary(definition))
+                    .monospacedDigit()
+            }
+            .font(.subheadline)
+            .textCase(nil)
+        }
+        ForEach(definition.items) { item in
+            switch item {
+            case .exercise(let exercise):
+                Section {
+                    exerciseRow(exercise)
+                    LabeledContent("Rest", value: TemplateFormat.duration(exercise.restSeconds))
+                        .monospacedDigit()
+                }
+            case .superset(let superset):
+                Section {
+                    ForEach(superset.exercises) { exerciseRow($0) }
+                    LabeledContent("Rest Within Round", value: TemplateFormat.duration(superset.restWithinSeconds))
+                        .monospacedDigit()
+                    LabeledContent("Rest After Round", value: TemplateFormat.duration(superset.restAfterSeconds))
+                        .monospacedDigit()
+                } header: {
+                    let rounds = superset.exercises.map(\.sets.count).max() ?? 0
+                    Text("Superset · \(rounds) rounds")
+                }
+                .listRowBackground(SupersetRowBackground())
+            }
+        }
+    }
+
+    private func exerciseRow(_ item: TemplateExercise) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Text(lookup.name(item.exerciseID)).font(.headline)
+                if lookup[item.exerciseID]?.bySide == true { BothSidesBadge() }
+            }
+            Text(SetsSummary(item.sets).previewText(item.sets, unit: unit,
+                                                    equipment: lookup[item.exerciseID]?.equipment))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
+    }
+}

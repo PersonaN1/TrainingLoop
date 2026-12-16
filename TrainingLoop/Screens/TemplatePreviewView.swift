@@ -22,40 +22,8 @@ struct TemplatePreviewView: View {
         let definition = template.definition
         let lookup = ExerciseLookup(allExercises)
         List {
-            Section {
-            } header: {
-                VStack(alignment: .leading, spacing: 2) {
-                    if let coach = template.coachName, !coach.isEmpty {
-                        Label("from \(coach)", systemImage: "person.crop.circle")
-                    }
-                    Text(TemplateFormat.summary(definition))
-                        .monospacedDigit()
-                }
-                .font(.subheadline)
-                .textCase(nil)
-            }
-            ForEach(definition.items) { item in
-                switch item {
-                case .exercise(let exercise):
-                    Section {
-                        exerciseRow(exercise, lookup: lookup)
-                        LabeledContent("Rest", value: TemplateFormat.duration(exercise.restSeconds))
-                            .monospacedDigit()
-                    }
-                case .superset(let superset):
-                    Section {
-                        ForEach(superset.exercises) { exerciseRow($0, lookup: lookup) }
-                        LabeledContent("Rest Within Round", value: TemplateFormat.duration(superset.restWithinSeconds))
-                            .monospacedDigit()
-                        LabeledContent("Rest After Round", value: TemplateFormat.duration(superset.restAfterSeconds))
-                            .monospacedDigit()
-                    } header: {
-                        let rounds = superset.exercises.map(\.sets.count).max() ?? 0
-                        Text("Superset · \(rounds) rounds")
-                    }
-                    .listRowBackground(SupersetRowBackground())
-                }
-            }
+            TemplateContentSections(definition: definition, coachName: template.coachName, lookup: lookup,
+                                    unit: settings.weightUnit)
         }
         .safeAreaInset(edge: .bottom) {
             Button {
@@ -113,20 +81,6 @@ struct TemplatePreviewView: View {
                 context.delete(template)
                 context.saveOrReport()
             }
-        }
-    }
-
-    private func exerciseRow(_ item: TemplateExercise, lookup: ExerciseLookup) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 6) {
-                Text(lookup.name(item.exerciseID)).font(.headline)
-                if lookup[item.exerciseID]?.bySide == true { BothSidesBadge() }
-            }
-            Text(SetsSummary(item.sets).previewText(item.sets, unit: settings.weightUnit,
-                                                    equipment: lookup[item.exerciseID]?.equipment))
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
         }
     }
 }

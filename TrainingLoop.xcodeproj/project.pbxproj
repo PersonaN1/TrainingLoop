@@ -7,16 +7,26 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		13AE8A95AC2181BE1E022954 /* TemplateParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F06E561B2ACD869211FFC7A /* TemplateParts.swift */; };
+		14AB0BD278E79C25162A3817 /* ExerciseEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8422CA5A09C987E9904BAC2F /* ExerciseEditorView.swift */; };
 		17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765435C7CBAF38D22DF668E9 /* Template.swift */; };
 		346201A490C6E6CF79C60C95 /* SettingsLabels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */; };
 		4D085BD36BC33DC02CF30D83 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 092AF92D26578D4610BD4A09 /* WidgetKit.framework */; };
 		5147689628B56BC7C0C52C4C /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 542F17180FD008090B84A624 /* TrainingLoopCore */; };
+		525A06F07ECCF239F218D9B8 /* BuiltinSeeding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F481D4C2933DDBACACAB89 /* BuiltinSeeding.swift */; };
+		5E7D775A784B97252DE58142 /* TemplateEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */; };
 		7876E337ADEB1F35797798B2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E859114E546168F429260DE /* AppSettings.swift */; };
+		8B88651AC849F9A1B4B4122B /* ExerciseTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD042BDE8C805C130E8EFBED /* ExerciseTitles.swift */; };
+		8D34C5519B2FF1DE1BF55965 /* ExerciseSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0369E6648DB61E614E38C5D /* ExerciseSettings.swift */; };
 		8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CED17EF6B8B8988807DBF17 /* Exercise.swift */; };
 		9C08FC7B1BAC902B55C26C43 /* TrainingLoopWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA7DB379A8B7FC324EE8B043 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 065DD0B85FE8B7DE397B556A /* SwiftUI.framework */; };
+		B0BA01457B27DAEBB12C4DF7 /* HistoryParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CB1F83A08EBDEC097C2DBB /* HistoryParts.swift */; };
+		B8D9652BB59D4ABDC967906A /* CatalogParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013B1F06EC0DF2F07AFA2ED7 /* CatalogParts.swift */; };
 		BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC19DB529BFA79E5D937D3C4 /* Persistence.swift */; };
 		C25295BFA5B885409C7FCC9B /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8572391AD00995C1F22F0344 /* TrainingLoopCore */; };
+		DCFA4962EDB7A9C95C046FFC /* KeyboardDismiss.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288C4ED02C1CF192CE6A8D74 /* KeyboardDismiss.swift */; };
+		E0C31F4570E0B642C710207D /* ExercisePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D6A606DE93FA02CD988086 /* ExercisePickerView.swift */; };
 		EB85E3B63130A3F3F29C05F3 /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0CF91D271CE345AFC789F3EE /* TrainingLoopCore */; };
 /* End PBXBuildFile section */
 
@@ -66,21 +76,31 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		013B1F06EC0DF2F07AFA2ED7 /* CatalogParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CatalogParts.swift; path = TrainingLoop/Components/CatalogParts.swift; sourceTree = "<group>"; };
+		05F481D4C2933DDBACACAB89 /* BuiltinSeeding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BuiltinSeeding.swift; path = TrainingLoop/Models/BuiltinSeeding.swift; sourceTree = "<group>"; };
 		065DD0B85FE8B7DE397B556A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		092AF92D26578D4610BD4A09 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		20D6A606DE93FA02CD988086 /* ExercisePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExercisePickerView.swift; path = TrainingLoop/Screens/ExercisePickerView.swift; sourceTree = "<group>"; };
+		288C4ED02C1CF192CE6A8D74 /* KeyboardDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeyboardDismiss.swift; path = TrainingLoop/Components/KeyboardDismiss.swift; sourceTree = "<group>"; };
 		2CED17EF6B8B8988807DBF17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Exercise.swift; path = TrainingLoop/Models/Exercise.swift; sourceTree = "<group>"; };
 		3017288E85108B40B9693AB9 /* TrainingLoop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TrainingLoop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58CAC8BF77D6ECE9BE6EB2FA /* TrainingLoopCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TrainingLoopCore; path = Packages/TrainingLoopCore; sourceTree = SOURCE_ROOT; };
 		5E859114E546168F429260DE /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppSettings.swift; path = TrainingLoop/App/AppSettings.swift; sourceTree = "<group>"; };
 		723B41D59E61660363358F48 /* TrainingLoopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		765435C7CBAF38D22DF668E9 /* Template.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Template.swift; path = TrainingLoop/Models/Template.swift; sourceTree = "<group>"; };
+		8422CA5A09C987E9904BAC2F /* ExerciseEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseEditorView.swift; path = TrainingLoop/Screens/ExerciseEditorView.swift; sourceTree = "<group>"; };
 		856E2C278CAA7766D9796709 /* CoachTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BC42C6F1653CE654EE39264 /* Coach.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Coach.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F06E561B2ACD869211FFC7A /* TemplateParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TemplateParts.swift; path = TrainingLoop/Components/TemplateParts.swift; sourceTree = "<group>"; };
+		96CB1F83A08EBDEC097C2DBB /* HistoryParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HistoryParts.swift; path = TrainingLoop/Components/HistoryParts.swift; sourceTree = "<group>"; };
 		9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TrainingLoopWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0369E6648DB61E614E38C5D /* ExerciseSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseSettings.swift; path = TrainingLoop/Screens/ExerciseSettings.swift; sourceTree = "<group>"; };
 		A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsLabels.swift; path = TrainingLoop/Screens/SettingsLabels.swift; sourceTree = "<group>"; };
 		AC19DB529BFA79E5D937D3C4 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = TrainingLoop/Models/Persistence.swift; sourceTree = "<group>"; };
+		C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TemplateEditorView.swift; path = TrainingLoop/Screens/TemplateEditorView.swift; sourceTree = "<group>"; };
 		C812D3C90D4B4372DD90DBAC /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		C9A17F40C178D94FEE100057 /* TrainingLoopUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD042BDE8C805C130E8EFBED /* ExerciseTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseTitles.swift; path = TrainingLoop/Components/ExerciseTitles.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -256,10 +276,20 @@
 			isa = PBXGroup;
 			children = (
 				5E859114E546168F429260DE /* AppSettings.swift */,
+				05F481D4C2933DDBACACAB89 /* BuiltinSeeding.swift */,
+				013B1F06EC0DF2F07AFA2ED7 /* CatalogParts.swift */,
 				2CED17EF6B8B8988807DBF17 /* Exercise.swift */,
+				8422CA5A09C987E9904BAC2F /* ExerciseEditorView.swift */,
+				20D6A606DE93FA02CD988086 /* ExercisePickerView.swift */,
+				A0369E6648DB61E614E38C5D /* ExerciseSettings.swift */,
+				FD042BDE8C805C130E8EFBED /* ExerciseTitles.swift */,
+				96CB1F83A08EBDEC097C2DBB /* HistoryParts.swift */,
+				288C4ED02C1CF192CE6A8D74 /* KeyboardDismiss.swift */,
 				AC19DB529BFA79E5D937D3C4 /* Persistence.swift */,
 				A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */,
 				765435C7CBAF38D22DF668E9 /* Template.swift */,
+				C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */,
+				8F06E561B2ACD869211FFC7A /* TemplateParts.swift */,
 			);
 			name = "Coach Shared";
 			sourceTree = "<group>";
@@ -558,10 +588,20 @@
 			buildActionMask = 2147483647;
 			files = (
 				7876E337ADEB1F35797798B2 /* AppSettings.swift in Sources */,
+				525A06F07ECCF239F218D9B8 /* BuiltinSeeding.swift in Sources */,
+				B8D9652BB59D4ABDC967906A /* CatalogParts.swift in Sources */,
 				8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */,
+				14AB0BD278E79C25162A3817 /* ExerciseEditorView.swift in Sources */,
+				E0C31F4570E0B642C710207D /* ExercisePickerView.swift in Sources */,
+				8D34C5519B2FF1DE1BF55965 /* ExerciseSettings.swift in Sources */,
+				8B88651AC849F9A1B4B4122B /* ExerciseTitles.swift in Sources */,
+				B0BA01457B27DAEBB12C4DF7 /* HistoryParts.swift in Sources */,
+				DCFA4962EDB7A9C95C046FFC /* KeyboardDismiss.swift in Sources */,
 				BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */,
 				346201A490C6E6CF79C60C95 /* SettingsLabels.swift in Sources */,
 				17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */,
+				5E7D775A784B97252DE58142 /* TemplateEditorView.swift in Sources */,
+				13AE8A95AC2181BE1E022954 /* TemplateParts.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -730,6 +770,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach;
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "COACH $(inherited)";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -750,6 +791,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach;
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "COACH $(inherited)";
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
