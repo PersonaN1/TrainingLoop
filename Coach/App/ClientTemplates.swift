@@ -86,17 +86,24 @@ extension ModelContext {
         return true
     }
 
-    /// Deletes the template with its link. Saves.
+    /// Deletes the template with its link. Its sessions stay, without a template under its name. Saves.
     func deleteTemplate(_ template: Template) {
         let id = template.id
         for link in allLinks() where link.templateID == id { delete(link) }
+        let sessions = (try? fetch(FetchDescriptor<ClientSession>(predicate: #Predicate { $0.templateID == id }))) ?? []
+        for session in sessions {
+            session.name = template.name
+            session.templateID = nil
+            session.updatedAt = .now
+        }
         delete(template)
         saveOrReport()
     }
 
-    /// Deletes the client with their templates (DESIGN V2). Saves.
+    /// Deletes the client with their templates and sessions (DESIGN V2). Saves.
     func deleteClient(_ client: Client) {
         let clientID = client.id
+        for session in sessions(of: clientID) { delete(session) }
         let links = allLinks().filter { $0.clientID == clientID }
         let templateIDs = Set(links.map(\.templateID))
         for template in allTemplates() where templateIDs.contains(template.id) { delete(template) }

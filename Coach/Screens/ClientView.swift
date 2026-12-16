@@ -3,7 +3,7 @@ import SwiftUI
 import TrainingLoopCore
 
 /// A client's card (DESIGN V3): the name, "Telegram" and "Call" when filled in, the note; ✎ opens the form.
-/// Below, the client's templates and "Add Template". The week of sessions joins in step 5.
+/// Then the week of sessions (`ClientSessionsSection`), then the client's templates and "Add Template".
 struct ClientView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -11,8 +11,12 @@ struct ClientView: View {
     private var allTemplates: [Template]
     @Query private var links: [ClientTemplate]
     @Query private var allExercises: [Exercise]
+    @Query private var allSessions: [ClientSession]
     let client: Client
     @State private var editing = false
+    @State private var selectedDay = CalendarDay(.now, calendar: .current)
+    @State private var newSessionDay: CalendarDay?
+    @State private var editingSession: ClientSession?
     @State private var newTemplate = false
     @State private var pickingFromLibrary = false
     @State private var limitReached = false
@@ -21,6 +25,10 @@ struct ClientView: View {
     @State private var pendingDelete = false
 
     var body: some View {
+        let today = CalendarDay(.now, calendar: .current)
+        let sessions = ClientSchedule.ordered(allSessions.filter { $0.clientID == client.id })
+        let templates = TemplatePlaces(links: links).templates(allTemplates, in: .client(client.id))
+        ScrollViewReader { proxy in
         List {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
@@ -52,14 +60,35 @@ struct ClientView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
             }
-            templatesSection
+            ClientSessionsSection(
+                sessions: sessions,
+                templateNames: Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first }),
+                selectedDay: $selectedDay, today: today,
+                add: { newSessionDay = $0 },
+                open: { editingSession = $0 },
+                delete: { session in
+                    context.delete(session)
+                    context.saveOrReport()
+                })
+            templatesSection(templates, sessions: sessions)
+        }
+        .onChange(of: selectedDay) { _, day in
+            withAnimation { proxy.scrollTo(day.key) }
+        }
         }
         .listRowSpacing(12)
         .navigationTitle(client.name)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button("New Session", systemImage: "plus") { newSessionDay = selectedDay }
                 Button("Edit", systemImage: "pencil") { editing = true }
             }
+        }
+        .sheet(isPresented: Binding(get: { newSessionDay != nil }, set: { if !$0 { newSessionDay = nil } })) {
+            if let day = newSessionDay { ClientSessionView(client: client, day: day) }
+        }
+        .sheet(item: $editingSession) { session in
+            ClientSessionView(client: client, session: session)
         }
         .sheet(isPresented: $newTemplate) {
             TemplateEditorView(template: nil) { context.put($0, in: .client(client.id)) }
@@ -83,14 +112,14 @@ struct ClientView: View {
         }
     }
 
-    /// Template cards as in the Library, without ▶ (DESIGN V3); "No Sessions" until sessions come (step 5).
-    private var templatesSection: some View {
+    /// Template cards as in the Library, without ▶, with "in 6 sessions" or "No Sessions" (DESIGN V3).
+    private func templatesSection(_ templates: [Template], sessions: [ClientSession]) -> some View {
         let lookup = ExerciseLookup(allExercises)
-        let templates = TemplatePlaces(links: links).templates(allTemplates, in: .client(client.id))
+        let counts = Dictionary(grouping: sessions.compactMap(\.templateID), by: { $0 }).mapValues(\.count)
         return Section {
             ForEach(templates, id: \.persistentModelID) { template in
                 NavigationLink(value: template) {
-                    TemplateCard(template: template, lookup: lookup, footer: String(localized: "No Sessions"))
+                    TemplateCard(template: template, lookup: lookup, footer: Self.sessionsFooter(counts[template.id] ?? 0))
                 }
                 .swipeActions {
                     // No destructive role: it would remove the row before the confirmation.
@@ -113,6 +142,12 @@ struct ClientView: View {
         } header: {
             Text("Templates")
         }
+    }
+}
+
+extension ClientView {
+    static func sessionsFooter(_ count: Int) -> String {
+        count == 0 ? String(localized: "No Sessions") : String(localized: "in \(count) sessions")
     }
 }
 

@@ -1,0 +1,213 @@
+import SwiftData
+import SwiftUI
+import TrainingLoopCore
+
+/// The "Session" sheet (PLAN, decision 31; DESIGN V3), short, as TrainingLoop's "New Session" (V16): ✕, the title,
+/// ✓ in one row. One of the client's templates or "No Template" with a name, the date, an optional time; a new
+/// session repeats on weekdays for 1–12 weeks as separate sessions. Changes apply on ✓.
+struct ClientSessionView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    @Query(sort: [SortDescriptor(\Template.sortIndex), SortDescriptor(\Template.createdAt)])
+    private var allTemplates: [Template]
+    @Query private var links: [ClientTemplate]
+
+    let client: Client
+    /// Nil for a new session.
+    let session: ClientSession?
+
+    @State private var templateID: UUID?
+    @State private var name: String
+    @State private var date: Date
+    @State private var hasTime: Bool
+    @State private var time: Date
+    @State private var weekdays: Set<Int> = []
+    @State private var weeks = 4
+    @State private var limitReached = false
+    @State private var confirmingDelete = false
+    @State private var preselected: Bool
+    /// Deleting waits until the sheet is gone, so it never renders a deleted model.
+    @State private var pendingDelete = false
+    private let calendar = Calendar.current
+
+    /// A new session on `day`.
+    init(client: Client, day: CalendarDay) {
+        self.client = client
+        session = nil
+        _name = State(initialValue: "")
+        _date = State(initialValue: day.date(in: .current))
+        _hasTime = State(initialValue: false)
+        _time = State(initialValue: SessionFormat.date(ofMinute: 18 * 60))
+        _preselected = State(initialValue: false)
+    }
+
+    /// Editing `session`.
+    init(client: Client, session: ClientSession) {
+        self.client = client
+        self.session = session
+        _templateID = State(initialValue: session.templateID)
+        _name = State(initialValue: session.name)
+        _date = State(initialValue: session.day.date(in: .current))
+        _hasTime = State(initialValue: session.minuteOfDay != nil)
+        _time = State(initialValue: SessionFormat.date(ofMinute: session.minuteOfDay ?? 18 * 60))
+        _preselected = State(initialValue: true)
+    }
+
+    var body: some View {
+        let templates = TemplatePlaces(links: links).templates(allTemplates, in: .client(client.id))
+        let days = plannedDays
+        NavigationStack {
+            Form {
+                Section {
+                    Picker("Template", selection: $templateID) {
+                        Text("No Template").tag(UUID?.none)
+                        ForEach(templates) { template in
+                            Text(template.name).tag(UUID?.some(template.id))
+                        }
+                    }
+                    .pickerStyle(.navigationLink)
+                    if templateID == nil {
+                        TextField("Name", text: $name)
+                            .onChange(of: name) { name = String(name.prefix(Limits.maxNameLength)) }
+                    }
+                }
+                Section {
+                    DatePicker("Date", selection: $date, displayedComponents: .date)
+                    Toggle("Time", isOn: $hasTime)
+                    if hasTime {
+                        DatePicker("Start Time", selection: $time, displayedComponents: .hourAndMinute)
+                    }
+                }
+                if session == nil {
+                    Section {
+                        SessionWeekdayChips(selection: $weekdays, calendar: calendar)
+                        if !weekdays.isEmpty {
+                            Stepper(value: $weeks, in: 1...Schedule.maxRepeatWeeks) {
+                                LabeledContent("Weeks", value: weeks.formatted())
+                            }
+                        }
+                    } header: {
+                        Text("Repeat")
+                    } footer: {
+                        if !weekdays.isEmpty, let last = days.last {
+                            Text("There will be \(days.count) sessions, until \(SessionFormat.day(last)). Each can be changed on its own.")
+                        }
+                    }
+                } else {
+                    Section {
+                        Button("Delete Session", role: .destructive) { confirmingDelete = true }
+                            .confirmationDialog("Delete this session?", isPresented: $confirmingDelete,
+                                                titleVisibility: .visible) {
+                                Button("Delete", role: .destructive) {
+                                    pendingDelete = true
+                                    dismiss()
+                                }
+                            }
+                    }
+                }
+            }
+            // The first template is the likely choice; "No Template" is one tap away. Once: onAppear runs
+            // again on the way back from the template list.
+            .onAppear {
+                guard !preselected else { return }
+                preselected = true
+                templateID = templates.first?.id
+            }
+            .navigationTitle(session == nil ? "New Session" : "Session")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(session == nil ? "Add" : "Done", systemImage: "checkmark") { save(days, templates) }
+                        .disabled(days.isEmpty || (templateID == nil && trimmedName.isEmpty))
+                }
+            }
+            .onDisappear {
+                guard pendingDelete, let session else { return }
+                pendingDelete = false
+                context.delete(session)
+                context.saveOrReport()
+            }
+            .alert("Session limit reached", isPresented: $limitReached) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("A client can have up to \(Schedule.maxSessions) sessions. Delete old ones to add new ones.")
+            }
+        }
+    }
+
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var plannedDays: [CalendarDay] {
+        let start = CalendarDay(date, calendar: calendar)
+        return session == nil ? ClientSchedule.plannedDays(from: start, weekdays: weekdays, weeks: weeks, calendar: calendar)
+            : [start]
+    }
+
+    private func save(_ days: [CalendarDay], _ templates: [Template]) {
+        let template = templates.first { $0.id == templateID }
+        let title = template?.name ?? trimmedName
+        let minute = hasTime ? SessionFormat.minute(of: time, calendar: calendar) : nil
+        if let session {
+            session.day = days.first ?? session.day
+            session.minuteOfDay = minute
+            session.templateID = template?.id
+            session.name = title
+            session.updatedAt = .now
+        } else {
+            guard ClientSchedule.hasRoom(for: days.count, existing: context.sessions(of: client.id).count) else {
+                limitReached = true
+                return
+            }
+            for day in days {
+                context.insert(ClientSession(clientID: client.id, day: day, minuteOfDay: minute, name: title,
+                                             templateID: template?.id))
+            }
+        }
+        context.saveOrReport()
+        dismiss()
+    }
+
+}
+
+/// Mo … Su as toggles, from the locale's first weekday (as TrainingLoop's "New Session").
+private struct SessionWeekdayChips: View {
+    @Binding var selection: Set<Int>
+    let calendar: Calendar
+
+    var body: some View {
+        let symbols = SessionWeekdays.short(calendar)
+        HStack(spacing: 6) {
+            ForEach(0..<7, id: \.self) { index in
+                // `Calendar` weekdays: 1 = Sunday.
+                let weekday = (calendar.firstWeekday - 1 + index) % 7 + 1
+                let isOn = selection.contains(weekday)
+                Button {
+                    if isOn { selection.remove(weekday) } else { selection.insert(weekday) }
+                } label: {
+                    Text(symbols.indices.contains(index) ? symbols[index] : "")
+                        .font(.footnote.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                        .foregroundStyle(isOn ? Color.white : Color.primary)
+                        .background(isOn ? Color.accentColor : Color(.tertiarySystemFill), in: .capsule)
+                }
+                // Borderless: in a form row, plain buttons all fire on one tap.
+                .buttonStyle(.borderless)
+                .accessibilityAddTraits(isOn ? .isSelected : [])
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+enum SessionWeekdays {
+    /// "Mo Tu …", from the locale's first day of the week.
+    static func short(_ calendar: Calendar) -> [String] {
+        let symbols = calendar.shortStandaloneWeekdaySymbols
+        guard symbols.count == 7 else { return [] }
+        let first = calendar.firstWeekday - 1
+        return Array(symbols[first...] + symbols[..<first]).map(\.capitalizedFirst)
+    }
+}

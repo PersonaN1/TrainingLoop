@@ -1,11 +1,20 @@
 import SwiftData
 import SwiftUI
+import TrainingLoopCore
 
-/// The Clients tab (DESIGN V1): search, clients by name, the archive as the last row. Sorting by the next
-/// session and the session under a name come with sessions (step 5).
+/// How the Clients tab sorts (DESIGN V1); remembered.
+enum ClientsSort: String {
+    case name
+    case nextSession
+}
+
+/// The Clients tab (DESIGN V1): search, clients by name or by their next session, the archive as the last row.
 struct ClientsView: View {
     @Environment(\.modelContext) private var context
     @Query private var clients: [Client]
+    @Query private var sessions: [ClientSession]
+    @Query private var templates: [Template]
+    @AppStorage("clientsSort") private var sort = ClientsSort.name
     @State private var path = NavigationPath()
     @State private var searchText = ""
     @State private var newClient: ClientDraft?
@@ -19,16 +28,29 @@ struct ClientsView: View {
         let searching = !searchText.trimmingCharacters(in: .whitespaces).isEmpty
         let foundActive = active.filter { ClientContact.matches($0, searchText) }
         let foundArchived = searching ? archived.filter { ClientContact.matches($0, searchText) } : []
+        let next = nextSessions
 
         NavigationStack(path: $path) {
             List {
-                ForEach(foundActive) { client in
-                    NavigationLink(value: client) { ClientRow(client: client) }
-                        .swipeActions {
-                            Button("Move to Archive", systemImage: "archivebox") { setArchived(client, true) }
-                                .tint(.gray)
+                switch sort {
+                case .name:
+                    ForEach(foundActive) { client in
+                        activeRow(client, next: next[client.id], showsDay: true)
+                    }
+                case .nextSession:
+                    ForEach(ClientsByDay.sections(foundActive, next: next), id: \.day) { section in
+                        Section {
+                            ForEach(section.clients) { client in
+                                activeRow(client, next: next[client.id], showsDay: false)
+                            }
+                        } header: {
+                            if let day = section.day {
+                                Text(SessionFormat.sectionTitle(day, today: today))
+                            } else {
+                                Text("No Sessions")
+                            }
                         }
-                        .contextMenu { ClientActions(client: client) { setArchived(client, true) } }
+                    }
                 }
                 if searching {
                     if !foundArchived.isEmpty {
@@ -68,7 +90,13 @@ struct ClientsView: View {
             .navigationDestination(for: ClientsArchive.self) { _ in ArchivedClientsView() }
             .navigationDestination(for: Template.self) { TemplateScreen(template: $0) }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Menu("Sort", systemImage: "arrow.up.arrow.down") {
+                        Picker("Sort", selection: $sort) {
+                            Text("By Name").tag(ClientsSort.name)
+                            Text("By Next Session").tag(ClientsSort.nextSession)
+                        }
+                    }
                     Button("New Client", systemImage: "plus") { newClient = ClientDraft() }
                 }
             }
@@ -77,6 +105,31 @@ struct ClientsView: View {
             }
             .background(ContactPicker(isPresented: $pickingContact) { newClient = ClientDraft(contact: $0) })
         }
+    }
+
+    private var today: CalendarDay { CalendarDay(.now, calendar: .current) }
+
+    /// Each client's next session with its title.
+    private var nextSessions: [UUID: NextSession] {
+        let names = Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
+        let today = today
+        return Dictionary(grouping: sessions, by: \.clientID).compactMapValues { own in
+            ClientSchedule.next(own, today: today).map { session in
+                NextSession(day: session.day, minuteOfDay: session.minuteOfDay,
+                            title: session.templateID.flatMap { names[$0] } ?? session.name)
+            }
+        }
+    }
+
+    private func activeRow(_ client: Client, next: NextSession?, showsDay: Bool) -> some View {
+        NavigationLink(value: client) {
+            ClientRow(client: client, detail: next.map { $0.text(showsDay: showsDay, today: today) })
+        }
+        .swipeActions {
+            Button("Move to Archive", systemImage: "archivebox") { setArchived(client, true) }
+                .tint(.gray)
+        }
+        .contextMenu { ClientActions(client: client) { setArchived(client, true) } }
     }
 
     private func setArchived(_ client: Client, _ archived: Bool) {
@@ -119,9 +172,49 @@ private struct ArchivedClientsView: View {
     }
 }
 
-/// Initials, the name, and under it the next session; for now "No sessions", or since when archived.
+/// A client's next session, for the row.
+struct NextSession: Equatable {
+    let day: CalendarDay
+    let minuteOfDay: Int?
+    let title: String
+
+    /// "today, 19:00 · Upper", "Thu, 18 Dec · Legs"; without the day under a day's header: "19:00 · Upper".
+    func text(showsDay: Bool, today: CalendarDay) -> String {
+        var when: [String] = []
+        if showsDay { when.append(SessionFormat.relativeDay(day, today: today)) }
+        if let minuteOfDay { when.append(SessionFormat.time(minuteOfDay)) }
+        return when.isEmpty ? title : when.joined(separator: ", ") + " · " + title
+    }
+}
+
+/// "By Next Session" (DESIGN V1): a section per day of a next session, then "No Sessions" by name.
+enum ClientsByDay {
+    struct Section {
+        /// Nil for "No Sessions".
+        let day: CalendarDay?
+        let clients: [Client]
+    }
+
+    /// `clients` come sorted by name; within a day, clients go by the time of their session, then by name.
+    static func sections(_ clients: [Client], next: [UUID: NextSession]) -> [Section] {
+        let planned = clients.filter { next[$0.id] != nil }
+        let byDay = Dictionary(grouping: planned) { next[$0.id]!.day }
+        var result = byDay.keys.sorted().map { day in
+            Section(day: day, clients: byDay[day]!.enumerated().sorted { a, b in
+                let x = next[a.element.id]?.minuteOfDay ?? -1, y = next[b.element.id]?.minuteOfDay ?? -1
+                return x != y ? x < y : a.offset < b.offset
+            }.map(\.element))
+        }
+        let unplanned = clients.filter { next[$0.id] == nil }
+        if !unplanned.isEmpty { result.append(Section(day: nil, clients: unplanned)) }
+        return result
+    }
+}
+
+/// Initials, the name, and under it the next session, "No Sessions", or since when archived.
 struct ClientRow: View {
     let client: Client
+    var detail: String?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -132,7 +225,7 @@ struct ClientRow: View {
                     if let archivedAt = client.archivedAt {
                         Text("archived \(archivedAt.formatted(.dateTime.day().month(.abbreviated)))")
                     } else {
-                        Text("No Sessions")
+                        Text(detail ?? String(localized: "No Sessions"))
                     }
                 }
                 .font(.subheadline)
