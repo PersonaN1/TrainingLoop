@@ -10,8 +10,13 @@ struct ClientSessionsSection: View {
     let templateNames: [UUID: String]
     @Binding var selectedDay: CalendarDay
     let today: CalendarDay
+    let status: (ClientSession) -> SendStatus
+    /// The chosen sessions while "Select" is on; nil otherwise.
+    let selection: Binding<Set<UUID>>?
     let add: (CalendarDay) -> Void
     let open: (ClientSession) -> Void
+    /// Marks sent (true) or not sent (false).
+    let mark: (ClientSession, Bool) -> Void
     let delete: (ClientSession) -> Void
     private let calendar = Calendar.current
 
@@ -23,20 +28,55 @@ struct ClientSessionsSection: View {
                       marked: Set(sessions.map(\.dayKey)))
             ForEach(days, id: \.self) { day in
                 let daySessions = byDay[day.key] ?? []
-                if daySessions.isEmpty, day == selectedDay {
+                if daySessions.isEmpty, day == selectedDay, selection == nil {
                     Button { add(day) } label: {
                         Label("Session on \(SessionFormat.day(day))", systemImage: "plus")
                     }
                     .id(day.key)
                 }
                 ForEach(Array(daySessions.enumerated()), id: \.element.persistentModelID) { index, session in
-                    Button { open(session) } label: {
-                        ClientSessionRow(session: session, title: title(of: session), isPast: day < today)
+                    let status = status(session)
+                    let isChosen = selection?.wrappedValue.contains(session.id)
+                    Button {
+                        if let selection {
+                            if isChosen == true { selection.wrappedValue.remove(session.id) }
+                            else { selection.wrappedValue.insert(session.id) }
+                        } else {
+                            open(session)
+                        }
+                    } label: {
+                        HStack(spacing: 12) {
+                            if let isChosen {
+                                Image(systemName: isChosen ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(isChosen ? Color.accentColor : .secondary)
+                                    .accessibilityHidden(true)
+                            }
+                            ClientSessionRow(session: session, title: title(of: session), status: status,
+                                             isPast: day < today)
+                        }
                     }
                     .tint(.primary)
+                    .accessibilityAddTraits(isChosen == true ? .isSelected : [])
                     .id(index == 0 ? AnyHashable(day.key) : AnyHashable(session.persistentModelID))
+                    .swipeActions(edge: .leading) {
+                        if selection == nil {
+                            if status.needsSending {
+                                Button("Sent", systemImage: "checkmark") { mark(session, true) }
+                                    .tint(.accentColor)
+                            }
+                            if status != .notSent {
+                                Button("Not Sent", systemImage: "arrow.uturn.backward") { mark(session, false) }
+                                    .tint(.gray)
+                            }
+                        }
+                    }
                     .swipeActions {
-                        Button("Delete", systemImage: "trash", role: .destructive) { delete(session) }
+                        if selection == nil {
+                            // No destructive role: it would remove the row before a confirmation.
+                            Button("Delete", systemImage: "trash") { delete(session) }
+                                .tint(.red)
+                        }
                     }
                 }
             }
@@ -142,19 +182,48 @@ private struct StripDay: View {
     }
 }
 
-/// A session in the card (DESIGN V3), as TrainingLoop's session row: the status ring, the name, "Thu, 18 Dec, 10:00".
-/// Past sessions are muted. Statuses of sending come in step 5B.
+extension Color {
+    /// Green of "sent", as TrainingLoop's "done".
+    static let sessionSent = dynamic(light: 0x1E8E52, dark: 0x34C26E)
+    /// Amber of "changed after sending", as TrainingLoop's "partial" (DESIGN, "needs attention").
+    static let sessionChanged = dynamic(light: 0xC98000, dark: 0xFFB340)
+
+    private static func dynamic(light: Int, dark: Int) -> Color {
+        func color(_ hex: Int) -> UIColor {
+            UIColor(red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
+                    blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        }
+        return Color(UIColor { $0.userInterfaceStyle == .dark ? color(dark) : color(light) })
+    }
+}
+
+/// A session in the card (DESIGN V3), as TrainingLoop's session row: the status icon, the name,
+/// "Thu, 18 Dec, 10:00 · sent 12 Dec". A sea ring while not sent, green ✓ once sent, amber ! when changed since.
+/// Past sessions are muted.
 struct ClientSessionRow: View {
     let session: ClientSession
     let title: String
+    let status: SendStatus
     let isPast: Bool
+
+    /// "Thu, 18 Dec, 10:00".
+    static func when(_ session: ClientSession) -> String {
+        var text = SessionFormat.day(session.day)
+        if let minute = session.minuteOfDay { text += ", " + SessionFormat.time(minute) }
+        return text
+    }
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "circle")
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-                .accessibilityHidden(true)
+            Group {
+                switch status {
+                case .notSent: Image(systemName: "circle").foregroundStyle(Color.accentColor)
+                case .sent: Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.sessionSent)
+                case .changed: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Color.sessionChanged)
+                }
+            }
+            .font(.title3)
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.body.weight(.medium))
@@ -171,9 +240,13 @@ struct ClientSessionRow: View {
     }
 
     private var subtitle: String {
-        var text = SessionFormat.day(session.day)
-        if let minute = session.minuteOfDay { text += ", " + SessionFormat.time(minute) }
-        if session.templateID == nil { text += " · " + String(localized: "no template") }
-        return text
+        var parts = [Self.when(session)]
+        if session.templateID == nil { parts.append(String(localized: "no template")) }
+        switch status {
+        case .notSent: break
+        case .sent(let date): parts.append(SessionFormat.sent(date))
+        case .changed: parts.append(String(localized: "changed after sending"))
+        }
+        return parts.joined(separator: " · ")
     }
 }

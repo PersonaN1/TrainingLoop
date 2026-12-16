@@ -7,8 +7,9 @@ enum CoachShipment {
     /// The shipment of these templates. Built-in exercises go by number; the coach's own are described in full,
     /// each once. An exercise that is no longer stored is left out (the editor shows it as "Unknown Exercise"):
     /// the client couldn't do it anyway.
-    static func make(templates: [Template], exercise: (UUID) -> Exercise?, coachName: String, coachID: UUID?,
-                     comment: String) -> Shipment {
+    /// Sessions go with their template when it is among `templates`; otherwise under their name, without one.
+    static func make(templates: [Template], sessions: [ClientSession] = [], exercise: (UUID) -> Exercise?,
+                     coachName: String, coachID: UUID?, comment: String) -> Shipment {
         var customs: [Shipment.CustomExercise] = []
         var customIndex: [UUID: Int] = [:]
 
@@ -50,9 +51,36 @@ enum CoachShipment {
             return Shipment.Template(id: template.id, name: template.name, items: items)
         }
 
+        let templateIDs = Set(templates.map(\.id))
+        let shippedSessions = ClientSchedule.ordered(sessions).map { session in
+            let templateID = session.templateID.flatMap { templateIDs.contains($0) ? $0 : nil }
+            return Shipment.Session(id: session.id, day: session.day, minuteOfDay: session.minuteOfDay,
+                                    templateID: templateID, name: templateID == nil ? session.name : nil)
+        }
+
         let trimmedComment = comment.trimmingCharacters(in: .whitespacesAndNewlines)
         return Shipment(coachName: coachName, coachID: coachID, comment: trimmedComment.isEmpty ? nil : trimmedComment,
-                        customExercises: customs, templates: shippedTemplates)
+                        customExercises: customs, templates: shippedTemplates, sessions: shippedSessions)
+    }
+
+    /// The templates the sessions use, in the order of `templates` (the client's), each once (decision 35:
+    /// "the templates of the chosen sessions come by themselves").
+    static func templates(of sessions: [ClientSession], among templates: [Template]) -> [Template] {
+        let used = Set(sessions.compactMap(\.templateID))
+        return templates.filter { used.contains($0.id) }
+    }
+
+    /// What a session looks like in a shipment, with its template: the same session and template give the same
+    /// text, any change gives another (decision 36). No name, ID or comment of the coach in it.
+    static func fingerprint(of session: ClientSession, template: Template?, exercise: (UUID) -> Exercise?) -> String? {
+        let shipment = make(templates: template.map { [$0] } ?? [], sessions: [session], exercise: exercise,
+                            coachName: "", coachID: nil, comment: "")
+        return try? ShipmentCodec.payload(for: shipment)
+    }
+
+    /// "Workouts on 18–20 Dec:", the line above the link when sessions go.
+    static func sessionsTitle(days: [CalendarDay]) -> String {
+        String(localized: "Workouts on \(SessionFormat.week(days)):")
     }
 
     /// The message the client gets: a line naming what came, then the link (DESIGN V4). Made here, not edited:
