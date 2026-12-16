@@ -170,18 +170,28 @@ private struct MonthGrid: View {
 
     var body: some View {
         let calendar = snapshot.calendar
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 7), spacing: 4) {
-            ForEach(Array(WeekdaySymbols.short(calendar).enumerated()), id: \.offset) { _, symbol in
-                Text(symbol)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+        let days = cells(calendar)
+        // A plain Grid, not LazyVGrid: a lazy grid in a List row loops UICollectionView's self-sizing
+        // on iOS 18 and crashes the app the first time the Calendar tab shows.
+        Grid(horizontalSpacing: 2, verticalSpacing: 4) {
+            GridRow {
+                ForEach(Array(WeekdaySymbols.short(calendar).enumerated()), id: \.offset) { _, symbol in
+                    Text(symbol)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                }
             }
-            ForEach(Array(cells(calendar).enumerated()), id: \.offset) { _, day in
-                if let day {
-                    DayCell(day: day, isSelected: day == selected, isToday: day == snapshot.today,
-                            mark: snapshot.mark(on: day)) { selected = day }
-                } else {
-                    Color.clear.frame(height: 44)
+            ForEach(Array(stride(from: 0, to: days.count, by: 7)), id: \.self) { start in
+                GridRow {
+                    ForEach(start..<start + 7, id: \.self) { index in
+                        if index < days.count, let day = days[index] {
+                            DayCell(day: day, isSelected: day == selected, isToday: day == snapshot.today,
+                                    mark: snapshot.mark(on: day)) { selected = day }
+                        } else {
+                            Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                        }
+                    }
                 }
             }
         }
