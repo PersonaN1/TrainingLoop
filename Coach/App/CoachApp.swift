@@ -6,6 +6,9 @@ struct CoachApp: App {
     var body: some Scene {
         WindowGroup {
             CoachRootView()
+                .environment(CoachModel.settings)
+                .environment(CoachModel.signature)
+                .preferredColorScheme(CoachModel.settings.theme.colorScheme)
         }
         .modelContainer(CoachModel.container)
     }
@@ -18,6 +21,19 @@ enum CoachModel {
     static let cloudContainerID = "iCloud.io.github.personan1.trainingloop.coach"
 
     static let container: ModelContainer = openStore()
+
+    /// TrainingLoop's settings type: Coach uses its units and theme (DESIGN V6), and the template editor reads it
+    /// later. Synced through Coach's own iCloud key-value store; not in tests.
+    static let settings = AppSettings(cloud: isTesting ? nil : .default)
+    static let signature = CoachSignature(cloud: isTesting ? nil : .default)
+
+    private static var isTesting: Bool {
+        #if DEBUG
+        CoachTestLaunch.isTesting
+        #else
+        false
+        #endif
+    }
 
     /// Synced with the coach's private iCloud database. Without iCloud (signed out, unsigned build)
     /// SwiftData keeps working locally; if the CloudKit store can't open at all, open it locally.

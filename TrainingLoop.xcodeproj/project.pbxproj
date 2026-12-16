@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765435C7CBAF38D22DF668E9 /* Template.swift */; };
+		346201A490C6E6CF79C60C95 /* SettingsLabels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */; };
 		4D085BD36BC33DC02CF30D83 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 092AF92D26578D4610BD4A09 /* WidgetKit.framework */; };
 		5147689628B56BC7C0C52C4C /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 542F17180FD008090B84A624 /* TrainingLoopCore */; };
+		7876E337ADEB1F35797798B2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E859114E546168F429260DE /* AppSettings.swift */; };
 		8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CED17EF6B8B8988807DBF17 /* Exercise.swift */; };
 		9C08FC7B1BAC902B55C26C43 /* TrainingLoopWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA7DB379A8B7FC324EE8B043 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 065DD0B85FE8B7DE397B556A /* SwiftUI.framework */; };
@@ -69,11 +71,13 @@
 		2CED17EF6B8B8988807DBF17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Exercise.swift; path = TrainingLoop/Models/Exercise.swift; sourceTree = "<group>"; };
 		3017288E85108B40B9693AB9 /* TrainingLoop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TrainingLoop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58CAC8BF77D6ECE9BE6EB2FA /* TrainingLoopCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TrainingLoopCore; path = Packages/TrainingLoopCore; sourceTree = SOURCE_ROOT; };
+		5E859114E546168F429260DE /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppSettings.swift; path = TrainingLoop/App/AppSettings.swift; sourceTree = "<group>"; };
 		723B41D59E61660363358F48 /* TrainingLoopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		765435C7CBAF38D22DF668E9 /* Template.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Template.swift; path = TrainingLoop/Models/Template.swift; sourceTree = "<group>"; };
 		856E2C278CAA7766D9796709 /* CoachTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8BC42C6F1653CE654EE39264 /* Coach.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Coach.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TrainingLoopWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SettingsLabels.swift; path = TrainingLoop/Screens/SettingsLabels.swift; sourceTree = "<group>"; };
 		AC19DB529BFA79E5D937D3C4 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = TrainingLoop/Models/Persistence.swift; sourceTree = "<group>"; };
 		C812D3C90D4B4372DD90DBAC /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		C9A17F40C178D94FEE100057 /* TrainingLoopUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -251,8 +255,10 @@
 		3BC602D502F847A180A2C4A3 /* Coach Shared */ = {
 			isa = PBXGroup;
 			children = (
+				5E859114E546168F429260DE /* AppSettings.swift */,
 				2CED17EF6B8B8988807DBF17 /* Exercise.swift */,
 				AC19DB529BFA79E5D937D3C4 /* Persistence.swift */,
+				A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */,
 				765435C7CBAF38D22DF668E9 /* Template.swift */,
 			);
 			name = "Coach Shared";
@@ -551,8 +557,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7876E337ADEB1F35797798B2 /* AppSettings.swift in Sources */,
 				8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */,
 				BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */,
+				346201A490C6E6CF79C60C95 /* SettingsLabels.swift in Sources */,
 				17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
