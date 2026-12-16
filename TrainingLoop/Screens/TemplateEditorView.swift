@@ -74,9 +74,10 @@ struct TemplateEditorView: View {
     }
 
     private var hasChanges: Bool {
-        name != originalName || draft != original || startedAt != originalStart
-            || durationSeconds != originalDuration || note != originalNote
-            || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes
+        // A template has no start or duration: `originalStart` is `.now` again on every rebuild of the view.
+        name != originalName || draft != original
+            || isRecord && (startedAt != originalStart || durationSeconds != originalDuration || note != originalNote
+                || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes)
     }
 
     private var namePrompt: Text {
