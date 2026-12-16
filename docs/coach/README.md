@@ -8,6 +8,10 @@
 `Packages/TrainingLoopCore`, общие модели и экраны берутся из `TrainingLoop/`
 ([ADR 0004](../adr/0004-coach-app-in-trainingloop-repo.md)). Собирается scheme `Coach`.
 
+Запускать Coach в симуляторе — обычной сборкой с подписью: она даёт entitlements iCloud. Сборка с
+`CODE_SIGNING_ALLOWED=NO` (как в CI) годится только для тестов: без entitlements CloudKit останавливает приложение
+при открытии хранилища.
+
 ## Документы
 
 | Файл | О чём |
