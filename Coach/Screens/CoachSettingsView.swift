@@ -3,7 +3,7 @@ import TrainingLoopCore
 
 /// Settings (PLAN, decision 38; DESIGN V6): TrainingLoop's Settings (V12) without the groups Coach has no use for,
 /// plus the coach's signature first. No language row (the system setting, as in TrainingLoop) and no iCloud row.
-/// Hidden exercises and the archive join with the exercise catalog (stage 2, step 2).
+/// Exercises: hidden built-in ones and the archive, the same screens as TrainingLoop's.
 struct CoachSettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(CoachSignature.self) private var signature
@@ -45,6 +45,8 @@ struct CoachSettingsView: View {
                         }
                     }
                 }
+
+                ExerciseSettingsSection()
 
                 Section("About") {
                     Link("Privacy Policy", destination: CoachSupportLinks.privacy)

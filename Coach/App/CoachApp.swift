@@ -20,7 +20,12 @@ enum CoachModel {
     /// Coach's own iCloud container, apart from TrainingLoop's (PLAN, decision 30).
     static let cloudContainerID = "iCloud.io.github.personan1.trainingloop.coach"
 
-    static let container: ModelContainer = openStore()
+    static let container: ModelContainer = {
+        let container = openStore()
+        // The catalog's built-in exercises, as in TrainingLoop: missing ones are added on every launch.
+        BuiltinSeeder.addMissing(container.mainContext)
+        return container
+    }()
 
     /// TrainingLoop's settings type: Coach uses its units and theme (DESIGN V6), and the template editor reads it
     /// later. Synced through Coach's own iCloud key-value store; not in tests.

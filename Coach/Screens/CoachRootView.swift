@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Tabs: Clients · Library · Settings (PLAN, decision 38). Empty for now: each fills in its own step.
+/// Tabs: Clients · Library · Settings (PLAN, decision 38). Clients fill in at step 3.
 struct CoachRootView: View {
     var body: some View {
         TabView {
@@ -24,20 +24,6 @@ struct ClientsView: View {
                 Text("Give them a template from the Library, schedule sessions and send them as a link in Telegram.")
             }
             .navigationTitle("Clients")
-        }
-    }
-}
-
-/// Library (DESIGN V5); the empty state for now.
-struct LibraryView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView {
-                Label("Build Your First Template", systemImage: "list.bullet.rectangle")
-            } description: {
-                Text("A template from the Library can go to any client: they get their own copy.")
-            }
-            .navigationTitle("Library")
         }
     }
 }
