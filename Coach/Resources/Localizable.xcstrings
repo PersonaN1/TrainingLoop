@@ -373,6 +373,16 @@
         }
       }
     },
+    "Add the client's @username in their card, and their chat opens right away." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте @username в карточке Ученика — откроется сразу его чат"
+          }
+        }
+      }
+    },
     "Add the exercises you did, then their sets." : {
       "localizations" : {
         "ru" : {
@@ -389,6 +399,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приводящие"
+          }
+        }
+      }
+    },
+    "Almost at the limit" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почти предел"
           }
         }
       }
@@ -623,6 +643,16 @@
         }
       }
     },
+    "Clients see it in TrainingLoop: “Workouts from …”. You can change it in Settings." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ученик увидит в TrainingLoop: «Тренировки от …». Изменить можно в Настройках."
+          }
+        }
+      }
+    },
     "Clients' copies stay." : {
       "localizations" : {
         "ru" : {
@@ -783,6 +813,16 @@
         }
       }
     },
+    "Doesn't fit — shorten the template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не помещается — сократите Шаблон"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "ru" : {
@@ -933,6 +973,16 @@
         }
       }
     },
+    "Fits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помещается"
+          }
+        }
+      }
+    },
     "For Reps" : {
       "localizations" : {
         "ru" : {
@@ -949,6 +999,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На время"
+          }
+        }
+      }
+    },
+    "For example: no jumps this week" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Например: на этой неделе без прыжков"
           }
         }
       }
@@ -1264,6 +1324,16 @@
         }
       }
     },
+    "Long, but fits" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длинновато, но помещается"
+          }
+        }
+      }
+    },
     "Lower Back" : {
       "localizations" : {
         "ru" : {
@@ -1300,6 +1370,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Объединить в суперсет"
+          }
+        }
+      }
+    },
+    "Message" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщение"
           }
         }
       }
@@ -1864,6 +1944,26 @@
         }
       }
     },
+    "Send" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка"
+          }
+        }
+      }
+    },
+    "Send Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить Шаблон"
+          }
+        }
+      }
+    },
     "Set %lld" : {
       "localizations" : {
         "ru" : {
@@ -1880,6 +1980,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройки"
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться…"
           }
         }
       }
@@ -2086,6 +2196,16 @@
         }
       }
     },
+    "Template %@:" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон %@:"
+          }
+        }
+      }
+    },
     "Template limit reached" : {
       "localizations" : {
         "ru" : {
@@ -2102,6 +2222,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шаблоны"
+          }
+        }
+      }
+    },
+    "Templates %@:" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблоны %@:"
           }
         }
       }
@@ -2286,6 +2416,16 @@
         }
       }
     },
+    "What Goes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что уйдёт"
+          }
+        }
+      }
+    },
     "What to Record in a Set" : {
       "localizations" : {
         "ru" : {
@@ -2352,6 +2492,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно хранить до %lld шаблонов. Удалите старые, чтобы добавить новый."
+          }
+        }
+      }
+    },
+    "Your Name for Clients" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваше имя для Учеников"
           }
         }
       }

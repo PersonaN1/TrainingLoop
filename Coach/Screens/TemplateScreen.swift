@@ -4,23 +4,32 @@ import TrainingLoopCore
 
 /// A template, read-only as TrainingLoop's preview (V6): a Library template (DESIGN V5) or a client's (V4).
 /// ✎ opens the editor; ⋯ holds Duplicate, "Save to Library" for a client's, and Delete. A Library template has
-/// "Assign to Client" at the bottom; a client's gets "Send Template" in step 4.
+/// "Assign to Client" at the bottom; a client's has "Send Template" (DESIGN V4).
 struct TemplateScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(AppSettings.self) private var settings
     @Query private var allExercises: [Exercise]
     @Query private var links: [ClientTemplate]
+    @Query private var clients: [Client]
     let template: Template
     @State private var editing = false
     @State private var assigning = false
+    @State private var sending = false
     @State private var confirmingDelete = false
     @State private var limitReached = false
     @State private var toast: String?
     /// Deleting waits until the screen is gone, so it never renders a deleted model.
     @State private var pendingDelete = false
 
-    private var isLibrary: Bool { TemplatePlaces(links: links).place(of: template) == .library }
+    private var place: TemplatePlace { TemplatePlaces(links: links).place(of: template) }
+    private var isLibrary: Bool { place == .library }
+
+    /// The client whose template this is; nil for a Library template.
+    private var client: Client? {
+        guard case .client(let id) = place else { return nil }
+        return clients.first { $0.id == id }
+    }
 
     var body: some View {
         List {
@@ -32,6 +41,14 @@ struct TemplateScreen: View {
             if isLibrary {
                 Button { assigning = true } label: {
                     Text("Assign to Client").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+            } else if client != nil {
+                Button { sending = true } label: {
+                    Text("Send Template").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -76,6 +93,9 @@ struct TemplateScreen: View {
             AssignToClientsView(template: template) { names in
                 showToast(String(localized: "Assigned: \(names.formatted(.list(type: .and, width: .narrow)))"))
             }
+        }
+        .sheet(isPresented: $sending) {
+            if let client { SendView(client: client, templates: [template]) }
         }
         .templateLimitAlert(isPresented: $limitReached)
         .toast($toast)
