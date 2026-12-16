@@ -253,6 +253,16 @@
         }
       }
     },
+    "A client can have up to %lld sessions. Delete old ones to add new ones." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Ученика может быть до %lld Занятий. Удалите старые, чтобы добавить новые."
+          }
+        }
+      }
+    },
     "A client can have up to %lld templates. Not assigned: %@" : {
       "localizations" : {
         "ru" : {
@@ -299,6 +309,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пресс"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить"
           }
         }
       }
@@ -553,6 +573,26 @@
         }
       }
     },
+    "By Name" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По имени"
+          }
+        }
+      }
+    },
+    "By Next Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По ближайшему Занятию"
+          }
+        }
+      }
+    },
     "Call" : {
       "localizations" : {
         "ru" : {
@@ -713,6 +753,16 @@
         }
       }
     },
+    "Date" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата"
+          }
+        }
+      }
+    },
     "Delete" : {
       "localizations" : {
         "ru" : {
@@ -743,6 +793,16 @@
         }
       }
     },
+    "Delete Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить Занятие"
+          }
+        }
+      }
+    },
     "Delete Set" : {
       "localizations" : {
         "ru" : {
@@ -763,12 +823,22 @@
         }
       }
     },
+    "Delete this session?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить это Занятие?"
+          }
+        }
+      }
+    },
     "Delete this template?" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить этот шаблон?"
+            "value" : "Удалить этот Шаблон?"
           }
         }
       }
@@ -1484,12 +1554,22 @@
         }
       }
     },
+    "New Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новое Занятие"
+          }
+        }
+      }
+    },
     "New Template" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Новый шаблон"
+            "value" : "Новый Шаблон"
           }
         }
       }
@@ -1500,6 +1580,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Новая тренировка"
+          }
+        }
+      }
+    },
+    "Next Week" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая неделя"
           }
         }
       }
@@ -1574,12 +1664,32 @@
         }
       }
     },
+    "No Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без Шаблона"
+          }
+        }
+      }
+    },
     "No hidden exercises" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скрытых упражнений нет"
+          }
+        }
+      }
+    },
+    "No sessions this week." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этой неделе Занятий нет."
           }
         }
       }
@@ -1684,6 +1794,16 @@
         }
       }
     },
+    "Previous Week" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущая неделя"
+          }
+        }
+      }
+    },
     "Primary Group" : {
       "localizations" : {
         "ru" : {
@@ -1760,6 +1880,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Убрать из суперсета"
+          }
+        }
+      }
+    },
+    "Repeat" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторять"
           }
         }
       }
@@ -1964,6 +2094,46 @@
         }
       }
     },
+    "Session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятие"
+          }
+        }
+      }
+    },
+    "Session limit reached" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Достигнут предел Занятий"
+          }
+        }
+      }
+    },
+    "Session on %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятие на %@"
+          }
+        }
+      }
+    },
+    "Sessions · %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занятия · %@"
+          }
+        }
+      }
+    },
     "Set %lld" : {
       "localizations" : {
         "ru" : {
@@ -2044,6 +2214,16 @@
         }
       }
     },
+    "Sort" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сортировка"
+          }
+        }
+      }
+    },
     "Split Superset" : {
       "localizations" : {
         "ru" : {
@@ -2060,6 +2240,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Разделить на Л и П"
+          }
+        }
+      }
+    },
+    "Start Time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начало"
           }
         }
       }
@@ -2196,6 +2386,16 @@
         }
       }
     },
+    "Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон"
+          }
+        }
+      }
+    },
     "Template %@:" : {
       "localizations" : {
         "ru" : {
@@ -2211,7 +2411,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Достигнут предел шаблонов"
+            "value" : "Достигнут предел Шаблонов"
           }
         }
       }
@@ -2286,6 +2486,16 @@
         }
       }
     },
+    "There will be %lld sessions, until %@. Each can be changed on its own." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждое Занятие правится отдельно. Всего: %1$lld, последнее — %2$@"
+          }
+        }
+      }
+    },
     "These exercises already form a superset." : {
       "localizations" : {
         "ru" : {
@@ -2306,12 +2516,32 @@
         }
       }
     },
+    "Time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время"
+          }
+        }
+      }
+    },
     "Today" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сегодня"
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завтра"
           }
         }
       }
@@ -2392,6 +2622,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия"
+          }
+        }
+      }
+    },
+    "Weeks" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недель"
           }
         }
       }
@@ -2491,7 +2731,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Можно хранить до %lld шаблонов. Удалите старые, чтобы добавить новый."
+            "value" : "Можно хранить до %lld Шаблонов. Удалите старые, чтобы добавить новый."
           }
         }
       }
@@ -2563,6 +2803,68 @@
         }
       }
     },
+    "has sessions" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "есть Занятия"
+          }
+        }
+      }
+    },
+    "in %lld sessions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "in %lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "в %lld Занятиях"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "в %lld Занятиях"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "в %lld Занятии"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "в %lld Занятиях"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "kg" : {
       "localizations" : {
         "ru" : {
@@ -2589,6 +2891,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "фнт"
+          }
+        }
+      }
+    },
+    "no template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "без Шаблона"
           }
         }
       }
@@ -2626,6 +2938,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ещё не выполнялась"
+          }
+        }
+      }
+    },
+    "today" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сегодня"
+          }
+        }
+      }
+    },
+    "tomorrow" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "завтра"
           }
         }
       }
