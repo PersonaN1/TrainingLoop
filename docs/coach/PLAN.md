@@ -1,7 +1,7 @@
 # План: TrainingLoop Coach v1
 
-Составлен 25.10.2026 по итогам обсуждения. Термины — по [CONTEXT.md](CONTEXT.md) и
-[глоссарию TrainingLoop](../../CONTEXT.md). Решения с компромиссами — в [adr](../adr).
+Составлен 25.10.2026 по итогам обсуждения. Термины — по общему
+[глоссарию](../../CONTEXT.md). Решения с компромиссами — в [adr](../adr).
 Обновлён 07.12.2026: вышли TrainingLoop 1.0–1.3; статусы шагов Этапа 1 — ниже.
 Обновлён 15.12.2026: обсуждение Этапа 2 — решения 29–42, Этап 2 переписан. Дизайн экранов Coach — [DESIGN.md](DESIGN.md).
 Обновлён 16.12.2026: план переехал из coach-research в `docs/coach/` репозитория TrainingLoop; ADR coach-research 0001 и 0002 — теперь [0003](../adr/0003-shipment-in-link-no-server.md) и [0004](../adr/0004-coach-app-in-trainingloop-repo.md).

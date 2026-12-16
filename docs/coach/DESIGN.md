@@ -1,7 +1,7 @@
 # TrainingLoop Coach — дизайн
 
 > Подтверждённые дизайн-решения Coach v1. Сквозные и функциональные решения — в [PLAN.md](PLAN.md), термины — в
-> [CONTEXT.md](CONTEXT.md). Основа — дизайн TrainingLoop ([TrainingLoop/docs/DESIGN.md](../DESIGN.md)):
+> [CONTEXT.md](../../CONTEXT.md) (раздел «Термины Coach»). Основа — дизайн TrainingLoop ([TrainingLoop/docs/DESIGN.md](../DESIGN.md)):
 > всё, что не оговорено здесь, повторяет его (шрифты, морской `#0E7C9E`, карточки, листы, редактор Шаблона V6,
 > суперсеты V4, полоса недели V16). Коралл в паре означает рекорд (TrainingLoop V7) — в Coach его нет; янтарь —
 > «требует внимания» («частично» в V16, «изменено после отправки» здесь, V3).

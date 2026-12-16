@@ -1,7 +1,7 @@
 # Формат Отправки v1 — детальный дизайн (PLAN, Этап 1, шаг 5)
 
 Принят 07.12.2026, реализован: TrainingLoop `ShipmentCodec` (TECH T14), веб-декодер `TrainingLoop/site/s/shipment.js`. Основан на решениях 5, 21–27 из [PLAN.md](PLAN.md) и на текущих моделях TrainingLoop 1.3
-(`TemplateDefinition`, `Exercise`, `Session`, `BuiltinExercises`). Термины — [CONTEXT.md](CONTEXT.md).
+(`TemplateDefinition`, `Exercise`, `Session`, `BuiltinExercises`). Термины — [CONTEXT.md](../../CONTEXT.md).
 
 ## 1. Ссылка
 

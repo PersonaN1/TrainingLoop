@@ -1,8 +1,8 @@
 # TrainingLoop Coach
 
 Приложение тренера, парное к TrainingLoop: тренер собирает **Шаблоны**, ставит **Занятия** своим **Ученикам** и
-отправляет их ссылкой; Ученик принимает её в TrainingLoop. Термины — [CONTEXT.md](CONTEXT.md) и
-[глоссарий TrainingLoop](../../CONTEXT.md).
+отправляет их ссылкой; Ученик принимает её в TrainingLoop. Термины — в общем
+[глоссарии](../../CONTEXT.md), раздел «Термины Coach».
 
 Код — в этом же репозитории: таргет `Coach` в `project.yml`, папки `Coach/` и `CoachTests/`; общий код —
 `Packages/TrainingLoopCore`, общие модели и экраны берутся из `TrainingLoop/`
@@ -15,7 +15,7 @@
 | [PLAN.md](PLAN.md) | План Coach v1: решения, этапы, что позже |
 | [DESIGN.md](DESIGN.md) | Экраны Coach (V1–V6), макеты — [design/screens.html](design/screens.html) |
 | [SHIPMENT-FORMAT.md](SHIPMENT-FORMAT.md) | Формат ссылки Отправки — общий контракт с TrainingLoop |
-| [CONTEXT.md](CONTEXT.md) | Термины стороны тренера |
+| [CONTEXT.md](../../CONTEXT.md) | Общий глоссарий; термины стороны тренера — раздел «Термины Coach» |
 | [ADR 0003](../adr/0003-shipment-in-link-no-server.md) | Отправка внутри ссылки, без сервера |
 | [ADR 0004](../adr/0004-coach-app-in-trainingloop-repo.md) | Coach живёт в репозитории TrainingLoop |
 
