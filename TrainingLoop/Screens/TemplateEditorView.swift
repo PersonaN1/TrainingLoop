@@ -17,6 +17,8 @@ struct TemplateEditorView: View {
     /// The record being edited or added; nil for a template.
     private let record: EditedRecord?
     private var isRecord: Bool { record != nil }
+    /// Called with a new template once it is in the store; Coach links it to a client.
+    private let onCreate: (Template) -> Void
     private let originalName: String
     private let original: TemplateDefinition
     private let originalStart: Date
@@ -43,17 +45,18 @@ struct TemplateEditorView: View {
     @State private var confirmingDiscard = false
     @State private var weightHistory = Set<UUID>()
 
-    init(template: Template?) {
-        self.init(template: template, record: nil)
+    init(template: Template?, onCreate: @escaping (Template) -> Void = { _ in }) {
+        self.init(template: template, record: nil, onCreate: onCreate)
     }
 
     init(record: EditedRecord) {
-        self.init(template: nil, record: record)
+        self.init(template: nil, record: record, onCreate: { _ in })
     }
 
-    private init(template: Template?, record: EditedRecord?) {
+    private init(template: Template?, record: EditedRecord?, onCreate: @escaping (Template) -> Void) {
         self.template = template
         self.record = record
+        self.onCreate = onCreate
         let definition = record?.definition ?? template?.definition ?? TemplateDefinition()
         originalName = record?.name ?? template?.name ?? ""
         original = definition
@@ -463,7 +466,9 @@ struct TemplateEditorView: View {
             var last = FetchDescriptor<Template>(sortBy: [SortDescriptor(\.sortIndex, order: .reverse)])
             last.fetchLimit = 1
             let sortIndex = ((try? context.fetch(last))?.first?.sortIndex ?? -1) + 1
-            context.insert(Template(name: finalName, definition: draft, sortIndex: sortIndex))
+            let created = Template(name: finalName, definition: draft, sortIndex: sortIndex)
+            context.insert(created)
+            onCreate(created)
         }
         context.saveOrReport()
         dismiss()

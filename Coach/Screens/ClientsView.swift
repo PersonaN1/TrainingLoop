@@ -66,6 +66,7 @@ struct ClientsView: View {
             .navigationTitle("Clients")
             .navigationDestination(for: Client.self) { ClientView(client: $0) }
             .navigationDestination(for: ClientsArchive.self) { _ in ArchivedClientsView() }
+            .navigationDestination(for: Template.self) { TemplateScreen(template: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("New Client", systemImage: "plus") { newClient = ClientDraft() }

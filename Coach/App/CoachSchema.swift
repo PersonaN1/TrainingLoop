@@ -6,7 +6,7 @@ import SwiftData
 enum CoachSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
     static var models: [any PersistentModel.Type] {
-        [Exercise.self, Template.self, Client.self]
+        [Exercise.self, Template.self, Client.self, ClientTemplate.self]
     }
 }
 

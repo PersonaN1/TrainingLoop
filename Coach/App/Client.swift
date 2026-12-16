@@ -61,6 +61,11 @@ enum ClientContact {
         name.split(whereSeparator: \.isWhitespace).prefix(2).compactMap(\.first).map(String.init).joined().uppercased()
     }
 
+    /// The first word of the name, for short notes ("Assigned: Anna, Boris").
+    static func firstName(_ name: String) -> String {
+        name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? name
+    }
+
     /// Search by name, Telegram or phone digits.
     static func matches(_ client: Client, _ search: String) -> Bool {
         let query = search.trimmingCharacters(in: .whitespaces)

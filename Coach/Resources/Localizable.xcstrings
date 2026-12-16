@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "\"%@\" — each gets their own copy" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» — у каждого своя копия"
+          }
+        }
+      }
+    },
     "%@ in %@" : {
       "localizations" : {
         "en" : {
@@ -243,6 +253,16 @@
         }
       }
     },
+    "A client can have up to %lld templates. Not assigned: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Ученика может быть до %lld Шаблонов. Не назначено: %@"
+          }
+        }
+      }
+    },
     "A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute." : {
       "localizations" : {
         "ru" : {
@@ -313,12 +333,32 @@
         }
       }
     },
+    "Add Template" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить Шаблон"
+          }
+        }
+      }
+    },
     "Add Your First Client" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавьте первого Ученика"
+          }
+        }
+      }
+    },
+    "Add clients on the Clients tab." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте Учеников на вкладке «Ученики»."
           }
         }
       }
@@ -393,6 +433,36 @@
         }
       }
     },
+    "Assign (%lld)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назначить (%lld)"
+          }
+        }
+      }
+    },
+    "Assign to Client" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назначить Ученику"
+          }
+        }
+      }
+    },
+    "Assigned: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назначено: %@"
+          }
+        }
+      }
+    },
     "Back" : {
       "localizations" : {
         "ru" : {
@@ -449,6 +519,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Соберите первую заготовку"
+          }
+        }
+      }
+    },
+    "Build templates on the Library tab." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Соберите Шаблоны на вкладке «Библиотека»."
           }
         }
       }
@@ -913,6 +993,16 @@
         }
       }
     },
+    "From Library" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из Библиотеки"
+          }
+        }
+      }
+    },
     "Front Delts" : {
       "localizations" : {
         "ru" : {
@@ -1354,6 +1444,26 @@
         }
       }
     },
+    "No Clients Yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Учеников пока нет"
+          }
+        }
+      }
+    },
+    "No Library Templates" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Библиотеке нет Шаблонов"
+          }
+        }
+      }
+    },
     "No Matching Exercises" : {
       "localizations" : {
         "ru" : {
@@ -1684,6 +1794,26 @@
         }
       }
     },
+    "Save to Library" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить в Библиотеку"
+          }
+        }
+      }
+    },
+    "Saved to Library" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранено в Библиотеку"
+          }
+        }
+      }
+    },
     "Seconds" : {
       "localizations" : {
         "ru" : {
@@ -1790,6 +1920,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подпись"
+          }
+        }
+      }
+    },
+    "Some clients have too many templates" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У некоторых Учеников слишком много Шаблонов"
           }
         }
       }
@@ -2212,6 +2352,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно хранить до %lld шаблонов. Удалите старые, чтобы добавить новый."
+          }
+        }
+      }
+    },
+    "already has \"%@\"" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "уже есть «%@»"
           }
         }
       }
