@@ -115,4 +115,13 @@ struct ClientSessionTests {
         #expect(kept.templateID == nil)
         #expect(kept.name == "Legs")
     }
+
+    /// The date picker stops where a link stops: a day outside `ShipmentCodec.years` would make the link unreadable.
+    @Test func sessionDatesStayWithinWhatALinkCarries() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Moscow")!
+        let range = ClientSessionView.sendableDates(calendar)
+        #expect(CalendarDay(range.lowerBound, calendar: calendar) == CalendarDay(year: 2000, month: 1, day: 1))
+        #expect(CalendarDay(range.upperBound, calendar: calendar) == CalendarDay(year: 2100, month: 12, day: 31))
+    }
 }

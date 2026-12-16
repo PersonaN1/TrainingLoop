@@ -34,6 +34,8 @@ struct ClientView: View {
         let today = CalendarDay(.now, calendar: .current)
         let sessions = ClientSchedule.ordered(allSessions.filter { $0.clientID == client.id })
         let templates = TemplatePlaces(links: links).templates(allTemplates, in: .client(client.id))
+        // One lookup per pass, not one per session row.
+        let lookup = ExerciseLookup(allExercises)
         ScrollViewReader { proxy in
         List {
             Section {
@@ -51,6 +53,7 @@ struct ClientView: View {
                         }
                         .buttonStyle(.bordered)
                         .buttonBorderShape(.capsule)
+                        .disabled(selecting)
                     }
                     if !client.note.isEmpty {
                         Text(client.note)
@@ -70,7 +73,7 @@ struct ClientView: View {
                 sessions: sessions,
                 templateNames: Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first }),
                 selectedDay: $selectedDay, today: today,
-                status: { status(of: $0, templates: templates) },
+                status: { status(of: $0, templates: templates, lookup: lookup) },
                 selection: selecting ? $chosen : nil,
                 add: { newSessionDay = $0 },
                 open: { editingSession = $0 },
@@ -151,21 +154,21 @@ struct ClientView: View {
     }
 
     /// A session's status: its fingerprint now against the one sent.
-    private func status(of session: ClientSession, templates: [Template]) -> SendStatus {
+    private func status(of session: ClientSession, templates: [Template], lookup: ExerciseLookup) -> SendStatus {
         guard session.sentAt != nil else { return .notSent }
-        return SendStatus(session, fingerprint: fingerprint(of: session, templates: templates))
+        return SendStatus(session, fingerprint: fingerprint(of: session, templates: templates, lookup: lookup))
     }
 
-    private func fingerprint(of session: ClientSession, templates: [Template]) -> String? {
-        let lookup = ExerciseLookup(allExercises)
-        return CoachShipment.fingerprint(of: session, template: templates.first { $0.id == session.templateID },
-                                         exercise: { lookup[$0] })
+    private func fingerprint(of session: ClientSession, templates: [Template], lookup: ExerciseLookup) -> String? {
+        CoachShipment.fingerprint(of: session, template: templates.first { $0.id == session.templateID },
+                                  exercise: { lookup[$0] })
     }
 
     /// Marks by hand, both ways (decision 36).
     private func mark(_ sessions: [ClientSession], sent: Bool, templates: [Template]) {
+        let lookup = ExerciseLookup(allExercises)
         for session in sessions {
-            session.markSent(sent ? fingerprint(of: session, templates: templates) : nil)
+            session.markSent(sent ? fingerprint(of: session, templates: templates, lookup: lookup) : nil)
         }
         context.saveOrReport()
     }
@@ -193,9 +196,10 @@ struct ClientView: View {
         let picked = sessions.filter { chosen.contains($0.id) }
         ToolbarItem(placement: .topBarLeading) {
             Button("All Unsent") {
+                let lookup = ExerciseLookup(allExercises)
                 let week = Set(ClientSchedule.week(of: selectedDay).map(\.key))
                 for session in sessions where week.contains(session.dayKey)
-                    && status(of: session, templates: templates).needsSending {
+                    && status(of: session, templates: templates, lookup: lookup).needsSending {
                     chosen.insert(session.id)
                 }
             }
@@ -324,13 +328,15 @@ private struct LibraryPickerView: View {
         if selected.contains(template.id) { selected.remove(template.id) } else { selected.insert(template.id) }
     }
 
-    /// In the Library's order; stops at the client's limit.
+    /// In the Library's order; all or none, so the limit never leaves half the selection added.
     private func add(_ library: [Template]) {
-        for template in library where selected.contains(template.id) {
-            if context.copy(template, to: .client(client.id)) == nil {
-                limitReached = true
-                return
-            }
+        let chosen = library.filter { selected.contains($0.id) }
+        guard context.templates(in: .client(client.id)).count + chosen.count <= Limits.maxTemplates else {
+            limitReached = true
+            return
+        }
+        for template in chosen {
+            _ = context.copy(template, to: .client(client.id))
         }
         dismiss()
     }

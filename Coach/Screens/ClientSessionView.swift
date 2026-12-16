@@ -64,6 +64,9 @@ struct ClientSessionView: View {
                         ForEach(templates) { template in
                             Text(template.name).tag(UUID?.some(template.id))
                         }
+                        if let missing = missingTemplateID(templates) {
+                            Text("\(session?.name ?? "") (unavailable)").tag(UUID?.some(missing))
+                        }
                     }
                     .pickerStyle(.navigationLink)
                     if templateID == nil {
@@ -72,7 +75,7 @@ struct ClientSessionView: View {
                     }
                 }
                 Section {
-                    DatePicker("Date", selection: $date, displayedComponents: .date)
+                    DatePicker("Date", selection: $date, in: Self.sendableDates(calendar), displayedComponents: .date)
                     Toggle("Time", isOn: $hasTime)
                     if hasTime {
                         DatePicker("Start Time", selection: $time, displayedComponents: .hourAndMinute)
@@ -142,22 +145,38 @@ struct ClientSessionView: View {
         }
     }
 
+    /// The session's template when it is no longer the client's (deleted, or from another device not synced yet):
+    /// kept, so editing the date does not drop it.
+    private func missingTemplateID(_ templates: [Template]) -> UUID? {
+        guard let id = session?.templateID, !templates.contains(where: { $0.id == id }) else { return nil }
+        return id
+    }
+
+    /// The days a link can carry (`ShipmentCodec.years`).
+    static func sendableDates(_ calendar: Calendar) -> ClosedRange<Date> {
+        let first = calendar.date(from: DateComponents(year: ShipmentCodec.years.lowerBound, month: 1, day: 1))!
+        let last = calendar.date(from: DateComponents(year: ShipmentCodec.years.upperBound, month: 12, day: 31))!
+        return first...last
+    }
+
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var plannedDays: [CalendarDay] {
         let start = CalendarDay(date, calendar: calendar)
-        return session == nil ? ClientSchedule.plannedDays(from: start, weekdays: weekdays, weeks: weeks, calendar: calendar)
-            : [start]
+        let days = session == nil
+            ? ClientSchedule.plannedDays(from: start, weekdays: weekdays, weeks: weeks, calendar: calendar) : [start]
+        return days.filter { ShipmentCodec.years.contains($0.year) }
     }
 
     private func save(_ days: [CalendarDay], _ templates: [Template]) {
         let template = templates.first { $0.id == templateID }
-        let title = template?.name ?? trimmedName
+        let kept = missingTemplateID(templates).flatMap { $0 == templateID ? $0 : nil }
+        let title = template?.name ?? (kept != nil ? session?.name ?? trimmedName : trimmedName)
         let minute = hasTime ? SessionFormat.minute(of: time, calendar: calendar) : nil
         if let session {
             session.day = days.first ?? session.day
             session.minuteOfDay = minute
-            session.templateID = template?.id
+            session.templateID = template?.id ?? kept
             session.name = title
             session.updatedAt = .now
         } else {
