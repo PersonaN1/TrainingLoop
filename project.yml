@@ -12,12 +12,16 @@ settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "2"
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
+# Each app has its own version and build number. The widget ships inside TrainingLoop and must carry
+# the same version (App Store rule for extensions), so both targets take this group.
+settingGroups:
+  trainingLoopVersion:
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "2"
 packages:
   TrainingLoopCore:
     path: Packages/TrainingLoopCore
@@ -60,6 +64,7 @@ targets:
         # Coach links https://personan1.github.io/TrainingLoop/s#… open the app (TECH T15).
         com.apple.developer.associated-domains: ["applinks:personan1.github.io"]
     settings:
+      groups: [trainingLoopVersion]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop
         TARGETED_DEVICE_FAMILY: "1"
@@ -86,6 +91,7 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
+      groups: [trainingLoopVersion]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop.widgets
         TARGETED_DEVICE_FAMILY: "1"
