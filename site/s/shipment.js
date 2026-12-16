@@ -1,7 +1,8 @@
 // Reads a coach's shipment link: the same format and checks as ShipmentCodec in TrainingLoopCore
 // (docs/TECH.md T14). Tested on the app's own test links: site-tests/shipment.test.mjs.
 
-export const VERSION = 1;
+/** The newest format this page reads. 1: whole IDs (22 characters); 2: coach's ID required, short IDs (8). */
+export const VERSION = 2;
 const MAX_JSON_BYTES = 256 * 1024;
 const NAME_LIMIT = 60;
 const TEXT_LIMIT = 1000;
@@ -34,12 +35,12 @@ export async function decodeShipment(payload, catalogSize) {
   } catch {
     fail("damaged");
   }
-  return check(read(raw), catalogSize);
+  return check(read(raw, bytes[0]), catalogSize);
 }
 
 /** The checked shipment of already unpacked JSON (tests compare links with their expected JSON this way). */
-export function shipmentFromJSON(raw, catalogSize) {
-  return check(read(raw), catalogSize);
+export function shipmentFromJSON(raw, catalogSize, version = 1) {
+  return check(read(raw, version), catalogSize);
 }
 
 function base64url(text) {
@@ -92,15 +93,21 @@ const int = (v, fallback) => (v === undefined && fallback !== undefined ? fallba
 const optNum = (v) => (v === undefined ? undefined : typeof v === "number" ? v : fail("damaged"));
 const arr = (v) => (v === undefined ? [] : Array.isArray(v) ? v : fail("damaged"));
 const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : fail("damaged"));
-const id = (v) => (typeof v === "string" && /^[A-Za-z0-9_-]{22}$/.test(v) ? v : fail("damaged"));
+const ID = { 1: /^[A-Za-z0-9_-]{22}$/, 2: /^[A-Za-z0-9_-]{8}$/ };
+let idPattern = ID[1];
+// Template and session IDs only tie sessions to templates here, so the page keeps them as written.
+const id = (v) => (typeof v === "string" && idPattern.test(v) ? v : fail("damaged"));
 const cut = (s, limit) => (s === undefined ? undefined : [...s].slice(0, limit).join(""));
 const nonEmpty = (s) => (s === "" ? undefined : s);
 
-function read(raw) {
+function read(raw, version) {
   obj(raw);
+  idPattern = ID[version >= 2 ? 2 : 1];
+  const coachId = typeof raw.ci === "string" && ID[1].test(raw.ci) ? raw.ci : undefined;
+  if (version >= 2 && coachId === undefined) fail("damaged");
   return {
     coachName: str(raw.c),
-    coachId: typeof raw.ci === "string" && /^[A-Za-z0-9_-]{22}$/.test(raw.ci) ? raw.ci : undefined,
+    coachId,
     comment: nonEmpty(optStr(raw.k)),
     customExercises: arr(raw.x).map(readCustom),
     templates: arr(raw.t).map(readTemplate),
