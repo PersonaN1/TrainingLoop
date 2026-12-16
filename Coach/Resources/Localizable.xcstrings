@@ -233,6 +233,16 @@
         }
       }
     },
+    "A Telegram username is 5–32 Latin letters, digits and _" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Username в Telegram — 5–32 латинские буквы, цифры и _"
+          }
+        }
+      }
+    },
     "A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute." : {
       "localizations" : {
         "ru" : {
@@ -443,6 +453,16 @@
         }
       }
     },
+    "Call" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позвонить"
+          }
+        }
+      }
+    },
     "Calves" : {
       "localizations" : {
         "ru" : {
@@ -489,6 +509,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Грудь"
+          }
+        }
+      }
+    },
+    "Client" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ученик"
           }
         }
       }
@@ -543,6 +573,16 @@
         }
       }
     },
+    "Contact" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связь"
+          }
+        }
+      }
+    },
     "Create Exercise" : {
       "localizations" : {
         "ru" : {
@@ -569,6 +609,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Удалить"
+          }
+        }
+      }
+    },
+    "Delete %@?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить «%@»?"
+          }
+        }
+      }
+    },
+    "Delete Client" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить Ученика"
           }
         }
       }
@@ -763,6 +823,16 @@
         }
       }
     },
+    "Fill from Contacts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заполнить из Контактов"
+          }
+        }
+      }
+    },
     "Filter" : {
       "localizations" : {
         "ru" : {
@@ -803,6 +873,16 @@
         }
       }
     },
+    "For the \"Telegram\" button when sending: it opens the chat with the client. Without it — \"Share…\"." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для кнопки «Telegram» в Отправке — откроет чат с Учеником. Без него — «Поделиться…»."
+          }
+        }
+      }
+    },
     "Forearms" : {
       "localizations" : {
         "ru" : {
@@ -823,12 +903,32 @@
         }
       }
     },
+    "From Contacts" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из Контактов"
+          }
+        }
+      }
+    },
     "Front Delts" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Передняя дельта"
+          }
+        }
+      }
+    },
+    "Full Name" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя и фамилия"
           }
         }
       }
@@ -849,6 +949,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ягодицы"
+          }
+        }
+      }
+    },
+    "Goals, injuries, membership" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цели, травмы, абонемент"
           }
         }
       }
@@ -909,6 +1019,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Часы"
+          }
+        }
+      }
+    },
+    "In Archive" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Архиве"
+          }
+        }
+      }
+    },
+    "In the archive since %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Архиве с %@"
           }
         }
       }
@@ -1124,6 +1254,16 @@
         }
       }
     },
+    "Move to Archive" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Архив"
+          }
+        }
+      }
+    },
     "Muscle Group" : {
       "localizations" : {
         "ru" : {
@@ -1150,6 +1290,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шея"
+          }
+        }
+      }
+    },
+    "New Client" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый Ученик"
           }
         }
       }
@@ -1194,6 +1344,16 @@
         }
       }
     },
+    "No Archived Clients" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Архиве никого нет"
+          }
+        }
+      }
+    },
     "No Matching Exercises" : {
       "localizations" : {
         "ru" : {
@@ -1210,6 +1370,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нет результатов"
+          }
+        }
+      }
+    },
+    "No Sessions" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет Занятий"
           }
         }
       }
@@ -1300,6 +1470,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Другое"
+          }
+        }
+      }
+    },
+    "Phone" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Телефон"
           }
         }
       }
@@ -1480,6 +1660,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вернуть"
+          }
+        }
+      }
+    },
+    "Restore from Archive" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть из Архива"
           }
         }
       }
@@ -1746,6 +1936,16 @@
         }
       }
     },
+    "Telegram" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telegram"
+          }
+        }
+      }
+    },
     "Template limit reached" : {
       "localizations" : {
         "ru" : {
@@ -1772,6 +1972,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Архив пуст"
+          }
+        }
+      }
+    },
+    "The card, the client's templates and sessions will be deleted from all your devices. What you sent stays with the client. If they stopped training, archive them instead." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карточка, Шаблоны Ученика и Занятия удалятся со всех ваших устройств. Отправленное у Ученика останется. Если он перестал заниматься — уберите в Архив."
           }
         }
       }
@@ -2002,6 +2212,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно хранить до %lld шаблонов. Удалите старые, чтобы добавить новый."
+          }
+        }
+      }
+    },
+    "archived %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "в Архиве с %@"
           }
         }
       }
