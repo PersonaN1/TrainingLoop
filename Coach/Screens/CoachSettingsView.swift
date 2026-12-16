@@ -61,6 +61,8 @@ struct CoachSettingsView: View {
 struct CoachNameView: View {
     @Environment(CoachSignature.self) private var signature
     @State private var draft = ""
+    /// The name when the screen opened: leaving without an edit keeps a name iCloud brought meanwhile.
+    @State private var original = ""
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -80,9 +82,12 @@ struct CoachNameView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             draft = signature.name
+            original = signature.name
             focused = true
         }
-        .onDisappear { signature.rename(draft) }
+        .onDisappear {
+            if draft != original { signature.rename(draft) }
+        }
     }
 }
 
