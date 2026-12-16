@@ -136,6 +136,10 @@ targets:
         group: Coach Shared
       - path: TrainingLoop/Models/Persistence.swift
         group: Coach Shared
+      - path: TrainingLoop/App/AppSettings.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/SettingsLabels.swift
+        group: Coach Shared
     dependencies:
       - package: TrainingLoopCore
     info:

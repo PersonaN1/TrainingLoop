@@ -41,13 +41,3 @@ struct LibraryView: View {
         }
     }
 }
-
-/// Settings (DESIGN V6); empty for now.
-struct CoachSettingsView: View {
-    var body: some View {
-        NavigationStack {
-            Form {}
-                .navigationTitle("Settings")
-        }
-    }
-}

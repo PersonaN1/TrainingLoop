@@ -162,15 +162,6 @@ enum SupportLinks {
     static let support = URL(string: "https://personan1.github.io/TrainingLoop/support/")!
 }
 
-extension WeightUnit {
-    var title: String {
-        switch self {
-        case .kg: String(localized: "Kilograms")
-        case .lb: String(localized: "Pounds")
-        }
-    }
-}
-
 extension SoundSet {
     var title: String {
         switch self {
@@ -178,24 +169,6 @@ extension SoundSet {
         case .marimba: String(localized: "Marimba")
         case .note: String(localized: "sound.note", defaultValue: "Note")
         }
-    }
-}
-
-extension AppSettings.Theme {
-    var title: String {
-        switch self {
-        case .system: String(localized: "System")
-        case .light: String(localized: "Light")
-        case .dark: String(localized: "Dark")
-        }
-    }
-}
-
-extension Bundle {
-    var versionString: String {
-        let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        return "\(version) (\(build))"
     }
 }
 
