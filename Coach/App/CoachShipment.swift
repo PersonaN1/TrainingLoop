@@ -85,12 +85,17 @@ enum CoachShipment {
 
     /// The message the client gets: a line naming what came, then the link (DESIGN V4). Made here, not edited:
     /// after "Telegram" it sits in the input field, where the coach can add to it.
-    static func message(templateNames: [String], link: String) -> String {
-        let names = templateNames.map { "«\($0)»" }.formatted(.list(type: .and))
+    static func message(templateNames: [String], link: String, locale: Locale = .current) -> String {
+        let names = templateNames.map { quoted($0, locale: locale) }.formatted(.list(type: .and))
         let title = templateNames.count == 1
             ? String(localized: "Template \(names):")
             : String(localized: "Templates \(names):")
         return title + "\n" + link
+    }
+
+    /// A name in the quotes of the language: «Legs» in Russian, “Legs” in English.
+    static func quoted(_ name: String, locale: Locale = .current) -> String {
+        (locale.quotationBeginDelimiter ?? "“") + name + (locale.quotationEndDelimiter ?? "”")
     }
 
     /// `t.me/<username>?text=…`: Telegram opens the client's chat with the message in the input field.

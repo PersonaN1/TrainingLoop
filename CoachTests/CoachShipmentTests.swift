@@ -85,8 +85,9 @@ struct CoachShipmentTests {
 
     @Test func messageNamesTheTemplatesAboveTheLink() {
         let link = "https://example.org/s#x"
-        #expect(CoachShipment.message(templateNames: ["Legs"], link: link).hasSuffix("«Legs»:\n" + link))
-        #expect(CoachShipment.message(templateNames: ["Legs", "Arms"], link: link).contains("«Arms»"))
+        #expect(CoachShipment.message(templateNames: ["Legs"], link: link, locale: Locale(identifier: "ru_RU")).hasSuffix("«Legs»:\n" + link))
+        #expect(CoachShipment.message(templateNames: ["Legs", "Arms"], link: link, locale: Locale(identifier: "ru_RU")).contains("«Arms»"))
+        #expect(CoachShipment.quoted("Arms", locale: Locale(identifier: "en_US")) == "“Arms”")
     }
 
     @Test func telegramLinkOpensTheChatWithTheTextTypedIn() throws {

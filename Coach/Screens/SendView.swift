@@ -130,7 +130,7 @@ struct SendView: View {
     /// The sessions as in the card, swipe to leave one out; under them the templates that come along.
     private var sessionsSection: some View {
         let names = Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
-        let usedNames = shippedTemplates.map { "«\($0.name)»" }
+        let usedNames = shippedTemplates.map { CoachShipment.quoted($0.name) }
         return Section {
             ForEach(sending) { session in
                 VStack(alignment: .leading, spacing: 2) {

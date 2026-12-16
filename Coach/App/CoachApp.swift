@@ -30,6 +30,9 @@ enum CoachModel {
         // The catalog's built-in exercises, as in TrainingLoop: missing ones are added on every launch.
         BuiltinSeeder.addMissing(container.mainContext)
         CoachMaintenance.run(container.mainContext)
+        #if DEBUG
+        SampleCoach.insertIfRequested(container.mainContext, signature: signature)
+        #endif
         return container
     }()
 

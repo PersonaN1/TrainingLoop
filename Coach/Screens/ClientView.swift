@@ -64,7 +64,7 @@ struct ClientView: View {
                     }
                 }
                 .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                // Default row insets: with none the list clipped the left of the capsules and of a note's first letter.
             }
             ClientSessionsSection(
                 sessions: sessions,
