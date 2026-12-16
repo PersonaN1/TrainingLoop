@@ -64,7 +64,7 @@ enum AppModel {
     }()
 
     /// Runs maintenance after iCloud imports; none under tests.
-    static let syncObserver: SyncObserver? = storeConfigurations.isEmpty ? SyncObserver(container: container) : nil
+    static let syncObserver: SyncObserver? = storeConfigurations.isEmpty ? SyncObserver(container: container) { SyncMaintenance.run($0, afterImport: $1) } : nil
 
     /// Synced with the user's private iCloud database. Without iCloud (signed out, unsigned build)
     /// SwiftData keeps working locally; if the CloudKit store can't open at all, open it locally.

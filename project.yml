@@ -160,6 +160,10 @@ targets:
         group: Coach Shared
       - path: TrainingLoop/Models/BuiltinSeeding.swift
         group: Coach Shared
+      - path: TrainingLoop/Models/ExerciseCopies.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/SyncObserver.swift
+        group: Coach Shared
     dependencies:
       - package: TrainingLoopCore
     info:

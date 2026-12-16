@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct CoachApp: App {
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some Scene {
         WindowGroup {
             CoachRootView()
@@ -11,6 +13,9 @@ struct CoachApp: App {
                 .preferredColorScheme(CoachModel.settings.theme.colorScheme)
         }
         .modelContainer(CoachModel.container)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { CoachModel.syncObserver?.schedule() }
+        }
     }
 }
 
@@ -24,8 +29,13 @@ enum CoachModel {
         let container = openStore()
         // The catalog's built-in exercises, as in TrainingLoop: missing ones are added on every launch.
         BuiltinSeeder.addMissing(container.mainContext)
+        CoachMaintenance.run(container.mainContext)
         return container
     }()
+
+    /// Merges what iCloud brings from the coach's other devices; none under tests.
+    static let syncObserver: SyncObserver? = isTesting
+        ? nil : SyncObserver(container: container) { context, _ in CoachMaintenance.run(context) }
 
     /// TrainingLoop's settings type: Coach uses its units and theme (DESIGN V6), and the template editor reads it
     /// later. Synced through Coach's own iCloud key-value store; not in tests.

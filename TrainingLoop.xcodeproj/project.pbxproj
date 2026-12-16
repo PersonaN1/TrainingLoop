@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01D44370491B4C7F4C85C96C /* ExerciseCopies.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DECADEF6FCE19D94D44E666 /* ExerciseCopies.swift */; };
 		13AE8A95AC2181BE1E022954 /* TemplateParts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F06E561B2ACD869211FFC7A /* TemplateParts.swift */; };
 		14AB0BD278E79C25162A3817 /* ExerciseEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8422CA5A09C987E9904BAC2F /* ExerciseEditorView.swift */; };
 		17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765435C7CBAF38D22DF668E9 /* Template.swift */; };
@@ -15,6 +16,7 @@
 		5147689628B56BC7C0C52C4C /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 542F17180FD008090B84A624 /* TrainingLoopCore */; };
 		525A06F07ECCF239F218D9B8 /* BuiltinSeeding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F481D4C2933DDBACACAB89 /* BuiltinSeeding.swift */; };
 		5E7D775A784B97252DE58142 /* TemplateEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */; };
+		6FE93C3164B90C68370AF134 /* SyncObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBC26923899C36F932723C8B /* SyncObserver.swift */; };
 		7876E337ADEB1F35797798B2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E859114E546168F429260DE /* AppSettings.swift */; };
 		8B88651AC849F9A1B4B4122B /* ExerciseTitles.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD042BDE8C805C130E8EFBED /* ExerciseTitles.swift */; };
 		8D34C5519B2FF1DE1BF55965 /* ExerciseSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0369E6648DB61E614E38C5D /* ExerciseSettings.swift */; };
@@ -84,6 +86,7 @@
 		288C4ED02C1CF192CE6A8D74 /* KeyboardDismiss.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeyboardDismiss.swift; path = TrainingLoop/Components/KeyboardDismiss.swift; sourceTree = "<group>"; };
 		2CED17EF6B8B8988807DBF17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Exercise.swift; path = TrainingLoop/Models/Exercise.swift; sourceTree = "<group>"; };
 		3017288E85108B40B9693AB9 /* TrainingLoop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TrainingLoop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DECADEF6FCE19D94D44E666 /* ExerciseCopies.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseCopies.swift; path = TrainingLoop/Models/ExerciseCopies.swift; sourceTree = "<group>"; };
 		58CAC8BF77D6ECE9BE6EB2FA /* TrainingLoopCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TrainingLoopCore; path = Packages/TrainingLoopCore; sourceTree = SOURCE_ROOT; };
 		5E859114E546168F429260DE /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppSettings.swift; path = TrainingLoop/App/AppSettings.swift; sourceTree = "<group>"; };
 		723B41D59E61660363358F48 /* TrainingLoopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -100,6 +103,7 @@
 		C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TemplateEditorView.swift; path = TrainingLoop/Screens/TemplateEditorView.swift; sourceTree = "<group>"; };
 		C812D3C90D4B4372DD90DBAC /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		C9A17F40C178D94FEE100057 /* TrainingLoopUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EBC26923899C36F932723C8B /* SyncObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SyncObserver.swift; path = TrainingLoop/Models/SyncObserver.swift; sourceTree = "<group>"; };
 		FD042BDE8C805C130E8EFBED /* ExerciseTitles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseTitles.swift; path = TrainingLoop/Components/ExerciseTitles.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -279,6 +283,7 @@
 				05F481D4C2933DDBACACAB89 /* BuiltinSeeding.swift */,
 				013B1F06EC0DF2F07AFA2ED7 /* CatalogParts.swift */,
 				2CED17EF6B8B8988807DBF17 /* Exercise.swift */,
+				3DECADEF6FCE19D94D44E666 /* ExerciseCopies.swift */,
 				8422CA5A09C987E9904BAC2F /* ExerciseEditorView.swift */,
 				20D6A606DE93FA02CD988086 /* ExercisePickerView.swift */,
 				A0369E6648DB61E614E38C5D /* ExerciseSettings.swift */,
@@ -287,6 +292,7 @@
 				288C4ED02C1CF192CE6A8D74 /* KeyboardDismiss.swift */,
 				AC19DB529BFA79E5D937D3C4 /* Persistence.swift */,
 				A9A76EDECABED3C4D731DD52 /* SettingsLabels.swift */,
+				EBC26923899C36F932723C8B /* SyncObserver.swift */,
 				765435C7CBAF38D22DF668E9 /* Template.swift */,
 				C294D7D5DBE71C1732AAD2E8 /* TemplateEditorView.swift */,
 				8F06E561B2ACD869211FFC7A /* TemplateParts.swift */,
@@ -591,6 +597,7 @@
 				525A06F07ECCF239F218D9B8 /* BuiltinSeeding.swift in Sources */,
 				B8D9652BB59D4ABDC967906A /* CatalogParts.swift in Sources */,
 				8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */,
+				01D44370491B4C7F4C85C96C /* ExerciseCopies.swift in Sources */,
 				14AB0BD278E79C25162A3817 /* ExerciseEditorView.swift in Sources */,
 				E0C31F4570E0B642C710207D /* ExercisePickerView.swift in Sources */,
 				8D34C5519B2FF1DE1BF55965 /* ExerciseSettings.swift in Sources */,
@@ -599,6 +606,7 @@
 				DCFA4962EDB7A9C95C046FFC /* KeyboardDismiss.swift in Sources */,
 				BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */,
 				346201A490C6E6CF79C60C95 /* SettingsLabels.swift in Sources */,
+				6FE93C3164B90C68370AF134 /* SyncObserver.swift in Sources */,
 				17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */,
 				5E7D775A784B97252DE58142 /* TemplateEditorView.swift in Sources */,
 				13AE8A95AC2181BE1E022954 /* TemplateParts.swift in Sources */,
