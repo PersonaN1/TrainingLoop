@@ -102,6 +102,10 @@ struct ClientSessionView: View {
                                     pendingDelete = true
                                     dismiss()
                                 }
+                            } message: {
+                                if session?.sentAt != nil {
+                                    Text("It was sent already. The client keeps it until they delete it themselves.")
+                                }
                             }
                     }
                 }

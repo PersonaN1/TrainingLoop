@@ -423,6 +423,16 @@
         }
       }
     },
+    "All Unsent" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все неотправленные"
+          }
+        }
+      }
+    },
     "Almost at the limit" : {
       "localizations" : {
         "ru" : {
@@ -653,6 +663,16 @@
         }
       }
     },
+    "Clear Mark" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снять отметку"
+          }
+        }
+      }
+    },
     "Client" : {
       "localizations" : {
         "ru" : {
@@ -783,6 +803,68 @@
         }
       }
     },
+    "Delete %lld sessions?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld session?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld sessions?"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld Занятия?"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld Занятий?"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld Занятие?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Удалить %lld Занятия?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete (%lld)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить (%lld)"
+          }
+        }
+      }
+    },
     "Delete Client" : {
       "localizations" : {
         "ru" : {
@@ -879,6 +961,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Экран"
+          }
+        }
+      }
+    },
+    "Doesn't fit — remove some sessions" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не помещается — уберите часть Занятий"
           }
         }
       }
@@ -1263,6 +1355,16 @@
         }
       }
     },
+    "It was sent already. The client keeps it until they delete it themselves." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оно уже отправлено. У Ученика останется, пока он сам его не удалит."
+          }
+        }
+      }
+    },
     "It's used in templates, so it moves to the archive. You can restore it in Settings." : {
       "localizations" : {
         "ru" : {
@@ -1394,6 +1496,16 @@
         }
       }
     },
+    "Long — easier to send a week at a time" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длинновато — удобнее отправлять по неделе"
+          }
+        }
+      }
+    },
     "Long, but fits" : {
       "localizations" : {
         "ru" : {
@@ -1430,6 +1542,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренажёр"
+          }
+        }
+      }
+    },
+    "Mark as Sent" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметить отправленными"
           }
         }
       }
@@ -1694,6 +1816,16 @@
         }
       }
     },
+    "Not Sent" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправлено"
+          }
+        }
+      }
+    },
     "Not Set" : {
       "localizations" : {
         "ru" : {
@@ -1860,6 +1992,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прямая мышца живота"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать"
           }
         }
       }
@@ -2074,6 +2216,16 @@
         }
       }
     },
+    "Selected: %lld" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрано: %lld"
+          }
+        }
+      }
+    },
     "Send" : {
       "localizations" : {
         "ru" : {
@@ -2084,12 +2236,32 @@
         }
       }
     },
+    "Send (%lld)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить (%lld)"
+          }
+        }
+      }
+    },
     "Send Template" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отправить Шаблон"
+          }
+        }
+      }
+    },
+    "Sent" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлено"
           }
         }
       }
@@ -2210,6 +2382,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "У некоторых Учеников слишком много Шаблонов"
+          }
+        }
+      }
+    },
+    "Some were sent already. The client keeps them until they delete them themselves." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часть уже отправлена. У Ученика они останутся, пока он сам их не удалит."
           }
         }
       }
@@ -2396,6 +2578,16 @@
         }
       }
     },
+    "Template %@ comes along." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон %@ добавлен сам."
+          }
+        }
+      }
+    },
     "Template %@:" : {
       "localizations" : {
         "ru" : {
@@ -2422,6 +2614,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шаблоны"
+          }
+        }
+      }
+    },
+    "Templates %@ come along." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблоны %@ добавлены сами."
           }
         }
       }
@@ -2696,6 +2898,16 @@
         }
       }
     },
+    "Workouts on %@:" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировки на %@:"
+          }
+        }
+      }
+    },
     "Yes" : {
       "localizations" : {
         "ru" : {
@@ -2762,6 +2974,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "в Архиве с %@"
+          }
+        }
+      }
+    },
+    "changed after sending" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "изменено после отправки"
           }
         }
       }
@@ -2921,6 +3143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ещё не делали"
+          }
+        }
+      }
+    },
+    "sent %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "отправлено %@"
           }
         }
       }

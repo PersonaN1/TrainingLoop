@@ -18,6 +18,10 @@ final class ClientSession {
     var templateID: UUID?
     var createdAt: Date = Date.now
     var updatedAt: Date = Date.now
+    /// When it was last sent, or marked sent by hand (decision 36); nil while not sent.
+    var sentAt: Date?
+    /// `CoachShipment.fingerprint` of what was sent: the session with its template. Another one now means "changed".
+    var sentFingerprint: String?
 
     init(clientID: UUID, day: CalendarDay, minuteOfDay: Int? = nil, name: String, templateID: UUID? = nil) {
         self.clientID = clientID
@@ -30,6 +34,33 @@ final class ClientSession {
     var day: CalendarDay {
         get { CalendarDay(key: dayKey) }
         set { dayKey = newValue.key }
+    }
+}
+
+/// Where a session stands with sending (decision 36).
+enum SendStatus: Equatable {
+    case notSent
+    case sent(Date)
+    /// Sent, then the session or its template changed; an edit that brings everything back clears it.
+    case changed
+
+    init(_ session: ClientSession, fingerprint: String?) {
+        if let sentAt = session.sentAt {
+            self = session.sentFingerprint == fingerprint ? .sent(sentAt) : .changed
+        } else {
+            self = .notSent
+        }
+    }
+
+    /// Not sent, or changed since: what "All Unsent" picks.
+    var needsSending: Bool { self == .notSent || self == .changed }
+}
+
+extension ClientSession {
+    /// Marks the session sent now, as `fingerprint`; nil clears the mark.
+    func markSent(_ fingerprint: String?) {
+        sentAt = fingerprint == nil ? nil : .now
+        sentFingerprint = fingerprint
     }
 }
 
@@ -85,11 +116,17 @@ enum SessionFormat {
         date(ofMinute: minuteOfDay, calendar: calendar).formatted(date: .omitted, time: .shortened)
     }
 
-    /// "15–21 Dec", the week in the card's header.
+    /// "15–21 Dec", the week in the card's header; one day alone is "Thu, 18 Dec".
     static func week(_ days: [CalendarDay], calendar: Calendar = .current) -> String {
-        guard let first = days.first, let last = days.last else { return "" }
+        guard let first = days.min(), let last = days.max() else { return "" }
+        if first == last { return day(first, calendar: calendar) }
         return (first.date(in: calendar)..<last.date(in: calendar))
             .formatted(.interval.day().month(.abbreviated))
+    }
+
+    /// "sent 12 Dec".
+    static func sent(_ date: Date) -> String {
+        String(localized: "sent \(date.formatted(.dateTime.day().month(.abbreviated)))")
     }
 
     /// "today", "tomorrow" or "Thu, 18 Dec", for the client row.

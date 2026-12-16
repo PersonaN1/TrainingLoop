@@ -17,6 +17,12 @@ struct ClientView: View {
     @State private var selectedDay = CalendarDay(.now, calendar: .current)
     @State private var newSessionDay: CalendarDay?
     @State private var editingSession: ClientSession?
+    /// "Select" (DESIGN V3): circles at the sessions, a bottom bar instead of the tab bar.
+    @State private var selecting = false
+    @State private var chosen = Set<UUID>()
+    /// Waiting for "Delete" in the confirmation.
+    @State private var sessionsToDelete: [ClientSession] = []
+    @State private var sessionsToSend: [ClientSession] = []
     @State private var newTemplate = false
     @State private var pickingFromLibrary = false
     @State private var limitReached = false
@@ -64,24 +70,56 @@ struct ClientView: View {
                 sessions: sessions,
                 templateNames: Dictionary(templates.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first }),
                 selectedDay: $selectedDay, today: today,
+                status: { status(of: $0, templates: templates) },
+                selection: selecting ? $chosen : nil,
                 add: { newSessionDay = $0 },
                 open: { editingSession = $0 },
-                delete: { session in
-                    context.delete(session)
-                    context.saveOrReport()
-                })
-            templatesSection(templates, sessions: sessions)
+                mark: { session, sent in mark([session], sent: sent, templates: templates) },
+                delete: { askToDelete([$0]) })
+            if !selecting {
+                templatesSection(templates, sessions: sessions)
+            }
         }
         .onChange(of: selectedDay) { _, day in
             withAnimation { proxy.scrollTo(day.key) }
         }
         }
         .listRowSpacing(12)
-        .navigationTitle(client.name)
+        .navigationTitle(selecting ? String(localized: "Selected: \(chosen.count)") : client.name)
+        .navigationBarBackButtonHidden(selecting)
+        .toolbar(selecting ? .hidden : .visible, for: .tabBar)
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button("New Session", systemImage: "plus") { newSessionDay = selectedDay }
-                Button("Edit", systemImage: "pencil") { editing = true }
+            if selecting {
+                selectionToolbar(sessions: sessions, templates: templates)
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    if !sessions.isEmpty {
+                        Button("Select") { selecting = true }
+                    }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("New Session", systemImage: "plus") { newSessionDay = selectedDay }
+                    Button("Edit", systemImage: "pencil") { editing = true }
+                }
+            }
+        }
+        .confirmationDialog(sessionsToDelete.count == 1 ? String(localized: "Delete this session?")
+                            : String(localized: "Delete \(sessionsToDelete.count) sessions?"),
+                            isPresented: Binding(get: { !sessionsToDelete.isEmpty },
+                                                 set: { if !$0 { sessionsToDelete = [] } }),
+                            titleVisibility: .visible) {
+            Button("Delete", role: .destructive) { delete(sessionsToDelete) }
+        } message: {
+            if sessionsToDelete.contains(where: { $0.sentAt != nil }) {
+                Text(sessionsToDelete.count == 1
+                     ? "It was sent already. The client keeps it until they delete it themselves."
+                     : "Some were sent already. The client keeps them until they delete them themselves.")
+            }
+        }
+        .sheet(isPresented: Binding(get: { !sessionsToSend.isEmpty }, set: { if !$0 { sessionsToSend = [] } })) {
+            SendView(client: client, sessions: sessionsToSend, clientTemplates: templates) {
+                selecting = false
+                chosen = []
             }
         }
         .sheet(isPresented: Binding(get: { newSessionDay != nil }, set: { if !$0 { newSessionDay = nil } })) {
@@ -109,6 +147,80 @@ struct ClientView: View {
             guard pendingDelete else { return }
             pendingDelete = false
             context.deleteClient(client)
+        }
+    }
+
+    /// A session's status: its fingerprint now against the one sent.
+    private func status(of session: ClientSession, templates: [Template]) -> SendStatus {
+        guard session.sentAt != nil else { return .notSent }
+        return SendStatus(session, fingerprint: fingerprint(of: session, templates: templates))
+    }
+
+    private func fingerprint(of session: ClientSession, templates: [Template]) -> String? {
+        let lookup = ExerciseLookup(allExercises)
+        return CoachShipment.fingerprint(of: session, template: templates.first { $0.id == session.templateID },
+                                         exercise: { lookup[$0] })
+    }
+
+    /// Marks by hand, both ways (decision 36).
+    private func mark(_ sessions: [ClientSession], sent: Bool, templates: [Template]) {
+        for session in sessions {
+            session.markSent(sent ? fingerprint(of: session, templates: templates) : nil)
+        }
+        context.saveOrReport()
+    }
+
+    /// One session not sent goes at once; sent ones and several ask first (decision 37).
+    private func askToDelete(_ sessions: [ClientSession]) {
+        if sessions.count == 1, sessions[0].sentAt == nil {
+            delete(sessions)
+        } else {
+            sessionsToDelete = sessions
+        }
+    }
+
+    private func delete(_ sessions: [ClientSession]) {
+        let ids = Set(sessions.map(\.id))
+        chosen.subtract(ids)
+        for session in sessions { context.delete(session) }
+        context.saveOrReport()
+        sessionsToDelete = []
+    }
+
+    /// "Select": "All Unsent" and "Done" on top; "More" and "Send (N)" at the bottom (DESIGN V3).
+    @ToolbarContentBuilder
+    private func selectionToolbar(sessions: [ClientSession], templates: [Template]) -> some ToolbarContent {
+        let picked = sessions.filter { chosen.contains($0.id) }
+        ToolbarItem(placement: .topBarLeading) {
+            Button("All Unsent") {
+                let week = Set(ClientSchedule.week(of: selectedDay).map(\.key))
+                for session in sessions where week.contains(session.dayKey)
+                    && status(of: session, templates: templates).needsSending {
+                    chosen.insert(session.id)
+                }
+            }
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Done") {
+                selecting = false
+                chosen = []
+            }
+        }
+        ToolbarItem(placement: .bottomBar) {
+            HStack {
+                Menu("More") {
+                    Button("Mark as Sent", systemImage: "checkmark") { mark(picked, sent: true, templates: templates) }
+                    Button("Clear Mark", systemImage: "arrow.uturn.backward") {
+                        mark(picked, sent: false, templates: templates)
+                    }
+                    Button("Delete (\(picked.count))", systemImage: "trash", role: .destructive) { askToDelete(picked) }
+                }
+                .disabled(picked.isEmpty)
+                Spacer()
+                Button("Send (\(picked.count))") { sessionsToSend = picked }
+                    .fontWeight(.semibold)
+                    .disabled(picked.isEmpty)
+            }
         }
     }
 
