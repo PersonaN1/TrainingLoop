@@ -7,10 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765435C7CBAF38D22DF668E9 /* Template.swift */; };
 		4D085BD36BC33DC02CF30D83 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 092AF92D26578D4610BD4A09 /* WidgetKit.framework */; };
 		5147689628B56BC7C0C52C4C /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 542F17180FD008090B84A624 /* TrainingLoopCore */; };
+		8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CED17EF6B8B8988807DBF17 /* Exercise.swift */; };
 		9C08FC7B1BAC902B55C26C43 /* TrainingLoopWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA7DB379A8B7FC324EE8B043 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 065DD0B85FE8B7DE397B556A /* SwiftUI.framework */; };
+		BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC19DB529BFA79E5D937D3C4 /* Persistence.swift */; };
+		C25295BFA5B885409C7FCC9B /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8572391AD00995C1F22F0344 /* TrainingLoopCore */; };
 		EB85E3B63130A3F3F29C05F3 /* TrainingLoopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0CF91D271CE345AFC789F3EE /* TrainingLoopCore */; };
 /* End PBXBuildFile section */
 
@@ -21,6 +25,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 048EFA868D2CE61A0D26EC74;
 			remoteInfo = TrainingLoop;
+		};
+		9EF25668A466E5B531196AFE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E2C4872AA1F6955EAB064CA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B8B6D88CBCECAED5F08AFA;
+			remoteInfo = Coach;
 		};
 		BF5D0DECD6900FC6D181B993 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -55,10 +66,15 @@
 /* Begin PBXFileReference section */
 		065DD0B85FE8B7DE397B556A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		092AF92D26578D4610BD4A09 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		2CED17EF6B8B8988807DBF17 /* Exercise.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Exercise.swift; path = TrainingLoop/Models/Exercise.swift; sourceTree = "<group>"; };
 		3017288E85108B40B9693AB9 /* TrainingLoop.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TrainingLoop.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58CAC8BF77D6ECE9BE6EB2FA /* TrainingLoopCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TrainingLoopCore; path = Packages/TrainingLoopCore; sourceTree = SOURCE_ROOT; };
 		723B41D59E61660363358F48 /* TrainingLoopTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		765435C7CBAF38D22DF668E9 /* Template.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Template.swift; path = TrainingLoop/Models/Template.swift; sourceTree = "<group>"; };
+		856E2C278CAA7766D9796709 /* CoachTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoachTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8BC42C6F1653CE654EE39264 /* Coach.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Coach.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B8BE3149EA0DCDD555C56DF /* TrainingLoopWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TrainingLoopWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC19DB529BFA79E5D937D3C4 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Persistence.swift; path = TrainingLoop/Models/Persistence.swift; sourceTree = "<group>"; };
 		C812D3C90D4B4372DD90DBAC /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		C9A17F40C178D94FEE100057 /* TrainingLoopUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TrainingLoopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -78,6 +94,13 @@
 			);
 			target = CE3FFDB7B04B0DB2A86617B5 /* TrainingLoopWidgets */;
 		};
+		DDDBF26A3859FE5E462FD85D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A1B8B6D88CBCECAED5F08AFA /* Coach */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -88,6 +111,18 @@
 			explicitFolders = (
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		5710262D8F026F902731E0BD /* Coach */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DDDBF26A3859FE5E462FD85D /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = Coach;
 			sourceTree = "<group>";
 		};
 		78A80FE15CFA99D2ADC3730A /* TrainingLoopUITests */ = {
@@ -109,6 +144,15 @@
 			explicitFolders = (
 			);
 			path = TrainingLoop;
+			sourceTree = "<group>";
+		};
+		9CCB801B495C8B624F77555A /* CoachTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = CoachTests;
 			sourceTree = "<group>";
 		};
 		E31F9EA33B5FD25C063C6B67 /* TrainingLoopTests */ = {
@@ -153,12 +197,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F73AEB247D31A5E1EE0DD9ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C25295BFA5B885409C7FCC9B /* TrainingLoopCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		15C74246D43D0120BDF2048C /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				8BC42C6F1653CE654EE39264 /* Coach.app */,
+				856E2C278CAA7766D9796709 /* CoachTests.xctest */,
 				3017288E85108B40B9693AB9 /* TrainingLoop.app */,
 				723B41D59E61660363358F48 /* TrainingLoopTests.xctest */,
 				C9A17F40C178D94FEE100057 /* TrainingLoopUITests.xctest */,
@@ -170,6 +224,9 @@
 		25A98715A72E69B199AF329A = {
 			isa = PBXGroup;
 			children = (
+				5710262D8F026F902731E0BD /* Coach */,
+				3BC602D502F847A180A2C4A3 /* Coach Shared */,
+				9CCB801B495C8B624F77555A /* CoachTests */,
 				C61294B34B32F73C676D22A9 /* Config */,
 				44AFB57E1A29FE7D60E0ABC8 /* Packages */,
 				179050CCCBCE936E2E9E7F96 /* Shared */,
@@ -189,6 +246,16 @@
 				092AF92D26578D4610BD4A09 /* WidgetKit.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		3BC602D502F847A180A2C4A3 /* Coach Shared */ = {
+			isa = PBXGroup;
+			children = (
+				2CED17EF6B8B8988807DBF17 /* Exercise.swift */,
+				AC19DB529BFA79E5D937D3C4 /* Persistence.swift */,
+				765435C7CBAF38D22DF668E9 /* Template.swift */,
+			);
+			name = "Coach Shared";
 			sourceTree = "<group>";
 		};
 		44AFB57E1A29FE7D60E0ABC8 /* Packages */ = {
@@ -234,6 +301,51 @@
 			);
 			productName = TrainingLoop;
 			productReference = 3017288E85108B40B9693AB9 /* TrainingLoop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5AC30DEB56AD25F2DDA9B5E8 /* CoachTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F2D070E61151624CFE3DAC1 /* Build configuration list for PBXNativeTarget "CoachTests" */;
+			buildPhases = (
+				FCEA65E78E0AB04BEFF43BDE /* Sources */,
+				331327AD78432E88D8592AAA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CCD8FADE5BEDC99DA611280D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				9CCB801B495C8B624F77555A /* CoachTests */,
+			);
+			name = CoachTests;
+			packageProductDependencies = (
+			);
+			productName = CoachTests;
+			productReference = 856E2C278CAA7766D9796709 /* CoachTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A1B8B6D88CBCECAED5F08AFA /* Coach */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14E41999B0E5716BC69F6186 /* Build configuration list for PBXNativeTarget "Coach" */;
+			buildPhases = (
+				E9734F8B639907FA8EC776B6 /* Sources */,
+				4ECE619BF8BE4FB19C87EEB8 /* Resources */,
+				F73AEB247D31A5E1EE0DD9ED /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5710262D8F026F902731E0BD /* Coach */,
+			);
+			name = Coach;
+			packageProductDependencies = (
+				8572391AD00995C1F22F0344 /* TrainingLoopCore */,
+			);
+			productName = Coach;
+			productReference = 8BC42C6F1653CE654EE39264 /* Coach.app */;
 			productType = "com.apple.product-type.application";
 		};
 		B11C71C3438317C87F3FF135 /* TrainingLoopTests */ = {
@@ -316,6 +428,12 @@
 					048EFA868D2CE61A0D26EC74 = {
 						ProvisioningStyle = Automatic;
 					};
+					5AC30DEB56AD25F2DDA9B5E8 = {
+						ProvisioningStyle = Automatic;
+					};
+					A1B8B6D88CBCECAED5F08AFA = {
+						ProvisioningStyle = Automatic;
+					};
 					B11C71C3438317C87F3FF135 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -349,11 +467,27 @@
 				CE3FFDB7B04B0DB2A86617B5 /* TrainingLoopWidgets */,
 				B11C71C3438317C87F3FF135 /* TrainingLoopTests */,
 				D43863C2E7DFD0ED6DFDD604 /* TrainingLoopUITests */,
+				A1B8B6D88CBCECAED5F08AFA /* Coach */,
+				5AC30DEB56AD25F2DDA9B5E8 /* CoachTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		331327AD78432E88D8592AAA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4ECE619BF8BE4FB19C87EEB8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B7E1B8E1E1EDEF49BD3A4331 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -413,6 +547,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E9734F8B639907FA8EC776B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F9A50739E27CA4184BAC687 /* Exercise.swift in Sources */,
+				BD795914A6428CAE2E93D9DB /* Persistence.swift in Sources */,
+				17AEEF5C8D9452BCEF0FD1CC /* Template.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FCEA65E78E0AB04BEFF43BDE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -431,9 +582,31 @@
 			target = CE3FFDB7B04B0DB2A86617B5 /* TrainingLoopWidgets */;
 			targetProxy = BF5D0DECD6900FC6D181B993 /* PBXContainerItemProxy */;
 		};
+		CCD8FADE5BEDC99DA611280D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B8B6D88CBCECAED5F08AFA /* Coach */;
+			targetProxy = 9EF25668A466E5B531196AFE /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		109683E42402B3BE971CECE0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Coach.app/Coach";
+			};
+			name = Release;
+		};
 		2806ED8AFB67F9F42A6F89BD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -530,6 +703,46 @@
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = TrainingLoop;
+			};
+			name = Debug;
+		};
+		33E3A4BC6BBF6281529D62BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Coach/Coach.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Coach/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		438E9510FCCC16CFEF01F540 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Coach/Coach.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Coach/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -690,6 +903,23 @@
 			};
 			name = Release;
 		};
+		EE7C6DF0944569545E2976C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.personan1.trainingloop.coach.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Coach.app/Coach";
+			};
+			name = Debug;
+		};
 		EE85AB9764F416930647CBE9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -719,11 +949,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		14E41999B0E5716BC69F6186 /* Build configuration list for PBXNativeTarget "Coach" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				438E9510FCCC16CFEF01F540 /* Debug */,
+				33E3A4BC6BBF6281529D62BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		3A34A0658A64D56651B1FDDE /* Build configuration list for PBXProject "TrainingLoop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				8EA758F5EB3E0B5F397F707F /* Debug */,
 				2E8752B505F4A931F8A79A50 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5F2D070E61151624CFE3DAC1 /* Build configuration list for PBXNativeTarget "CoachTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE7C6DF0944569545E2976C3 /* Debug */,
+				109683E42402B3BE971CECE0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -770,6 +1018,10 @@
 			productName = TrainingLoopCore;
 		};
 		542F17180FD008090B84A624 /* TrainingLoopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TrainingLoopCore;
+		};
+		8572391AD00995C1F22F0344 /* TrainingLoopCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = TrainingLoopCore;
 		};

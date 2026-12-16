@@ -1,0 +1,54 @@
+import SwiftData
+import SwiftUI
+
+@main
+struct CoachApp: App {
+    var body: some Scene {
+        WindowGroup {
+            CoachRootView()
+        }
+        .modelContainer(CoachModel.container)
+    }
+}
+
+/// App-wide objects, created once: SwiftUI may build the App more than once.
+@MainActor
+enum CoachModel {
+    /// Coach's own iCloud container, apart from TrainingLoop's (PLAN, decision 30).
+    static let cloudContainerID = "iCloud.io.github.personan1.trainingloop.coach"
+
+    static let container: ModelContainer = openStore()
+
+    /// Synced with the coach's private iCloud database. Without iCloud (signed out, unsigned build)
+    /// SwiftData keeps working locally; if the CloudKit store can't open at all, open it locally.
+    private static func openStore() -> ModelContainer {
+        let schema = Schema(versionedSchema: CoachSchemaV1.self)
+        func open(_ configuration: ModelConfiguration) throws -> ModelContainer {
+            try ModelContainer(for: schema, migrationPlan: CoachMigrationPlan.self, configurations: configuration)
+        }
+        #if DEBUG
+        if CoachTestLaunch.isTesting {
+            do { return try open(ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)) } catch {
+                fatalError("Can't open the test store: \(error)")
+            }
+        }
+        #endif
+        do {
+            return try open(ModelConfiguration(schema: schema, cloudKitDatabase: .private(cloudContainerID)))
+        } catch {
+            Persistence.logger.error("iCloud store unavailable, opening locally: \(String(describing: error), privacy: .public)")
+        }
+        do {
+            return try open(ModelConfiguration(schema: schema, cloudKitDatabase: .none))
+        } catch {
+            fatalError("Can't open the store: \(error)")
+        }
+    }
+}
+
+#if DEBUG
+/// Debug builds only: hosted unit tests keep off the simulator's real store.
+enum CoachTestLaunch {
+    static let isTesting = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+}
+#endif
