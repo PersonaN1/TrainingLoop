@@ -153,6 +153,8 @@
 6. **Выпуск** (решения 39, 40, 42). Название, иконка, страницы `site/coach/` (страница, privacy — «данные не
    собираются», support), скриншоты, описание «работает в паре с TrainingLoop»; гусь в TrainingLoop одновременно.
    Сначала TestFlight для знакомых тренеров (решение 29), затем App Store.
+   - Страницы `site/coach/` (главная, privacy, support; ru/en) и тексты App Store ([APPSTORE.md](APPSTORE.md)) —
+     ✅ черновик 17.12.2026. Ждут: подтверждения названия, иконки (на страницах её пока нет), скриншотов.
    - Склейка встроенных упражнений между устройствами — ✅ сделана 16.12.2026: каждое устройство засевает каталог
      до синхронизации iCloud, копии склеиваются при запуске, при возврате в приложение и после импорта
      (`ExerciseCopies` — общая с `Deduplication` TrainingLoop часть, `CoachMaintenance`, общий `SyncObserver`).
@@ -191,6 +193,9 @@
   в App Store заняты; PlanLoop в App Store не найден, но есть planloop.io — проверить резервированием в App Store
   Connect. Вариант: в App Store «TrainingLoop Coach», под иконкой «CoachLoop» — подпись под иконкой уникальной
   быть не обязана.
+  _17.12.2026:_ «TrainingLoop Coach» в App Store не найден ни в одной из 13 стран (поиск iTunes Search API);
+  «Loop Coach», «CoachLoop», «CoachLoopApp» заняты. Предложено: в App Store «TrainingLoop Coach», под иконкой
+  «Coach» (так уже в `project.yml`) — Apple может отклонить подпись, сильно отличающуюся от названия.
 
 ## Проверено
 
