@@ -6,7 +6,6 @@ import TrainingLoopCore
 /// with the coach's own exercises. "+" adds to the section showing.
 struct LibraryView: View {
     @Environment(\.modelContext) private var context
-    @Query private var templates: [Template]
     @State private var mode = Mode.templates
     @State private var editor: TemplateEditorTarget?
     @State private var exerciseEditor: ExerciseDraft?
@@ -24,7 +23,7 @@ struct LibraryView: View {
                 }
             }
             .navigationTitle("Library")
-            .navigationDestination(for: Template.self) { LibraryTemplateView(template: $0) }
+            .navigationDestination(for: Template.self) { TemplateScreen(template: $0) }
             .navigationDestination(for: Exercise.self) { LibraryExerciseView(exercise: $0) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -53,7 +52,7 @@ struct LibraryView: View {
     }
 
     private func addTemplate() {
-        if templates.count >= Limits.maxTemplates { templateLimitReached = true } else { editor = .new }
+        if context.hasRoom(in: .library) { editor = .new } else { templateLimitReached = true }
     }
 
     private func addExercise() {
@@ -71,7 +70,8 @@ private struct LibraryTemplateList<Picker: View>: View {
     @Environment(\.modelContext) private var context
     /// Two devices can give templates the same index; the older one goes first (TrainingLoop TECH T13).
     @Query(sort: [SortDescriptor(\Template.sortIndex), SortDescriptor(\Template.createdAt)])
-    private var templates: [Template]
+    private var allTemplates: [Template]
+    @Query private var links: [ClientTemplate]
     @Query private var allExercises: [Exercise]
     let modePicker: Picker
     let add: () -> Void
@@ -80,6 +80,7 @@ private struct LibraryTemplateList<Picker: View>: View {
 
     var body: some View {
         let lookup = ExerciseLookup(allExercises)
+        let templates = TemplatePlaces(links: links).templates(allTemplates, in: .library)
         List {
             Section {
             } header: {
@@ -87,14 +88,14 @@ private struct LibraryTemplateList<Picker: View>: View {
             }
             ForEach(templates, id: \.persistentModelID) { template in
                 NavigationLink(value: template) {
-                    LibraryTemplateCard(template: template, lookup: lookup)
+                    TemplateCard(template: template, lookup: lookup, footer: LibraryFormat.footer(template.definition))
                 }
                 .swipeActions {
                     // No destructive role: it would remove the row before the confirmation.
                     Button("Delete", systemImage: "trash") { pendingDelete = template.persistentModelID }
                         .tint(.red)
                     Button("Duplicate", systemImage: "plus.square.on.square") {
-                        if !context.duplicate(template) { limitReached = true }
+                        if !context.duplicateInPlace(template) { limitReached = true }
                     }
                     .tint(.gray)
                 }
@@ -106,10 +107,7 @@ private struct LibraryTemplateList<Picker: View>: View {
                     ),
                     titleVisibility: .visible
                 ) {
-                    Button("Delete", role: .destructive) {
-                        context.delete(template)
-                        context.saveOrReport()
-                    }
+                    Button("Delete", role: .destructive) { context.deleteTemplate(template) }
                 } message: {
                     Text("Clients' copies stay.")
                 }
@@ -132,16 +130,18 @@ private struct LibraryTemplateList<Picker: View>: View {
     }
 }
 
-private struct LibraryTemplateCard: View {
+/// A template card (DESIGN V3, V5): the name, up to 4 exercises, a gray footer.
+struct TemplateCard: View {
     let template: Template
     let lookup: ExerciseLookup
+    let footer: String
 
     var body: some View {
         let definition = template.definition
         VStack(alignment: .leading, spacing: 10) {
             Text(template.name).font(.headline)
             TemplateCardExercises(definition: definition, lookup: lookup, maxRows: 4)
-            Text(LibraryFormat.footer(definition))
+            Text(footer)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
