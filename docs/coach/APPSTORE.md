@@ -149,7 +149,7 @@ English, в поле App Review Information → Notes:
 
 ## Иконка и скриншоты
 
-- Иконка — гусь в кепке с блокнотом (решение 42), ещё не нарисована. На страницах `site/coach/` иконки пока нет; когда будет — `site/coach/icon.png` и `<img>` в шапке, как у TrainingLoop.
+- Иконка — гусь-тренер в коралловой кепке с планшетом на наклонной коралловой C, фон морской (решение 42), в стиле гуся-бегуна TrainingLoop. Исходник и сборка — `docs/coach/icon/` (`make_icon.py` → `AppIcon.svg`, `build.sh` пишет `AppIcon.png` 1024 без альфы и `site/coach/icon.png` 512). На сайте — `<img>` в шапке и favicon страниц `site/coach/`.
 - Скриншоты — 6 на язык. Исходные 1320×2868 (PNG без прозрачности) — в `docs/coach/appstore/en/` и `docs/coach/appstore/ru/`; для App Store Connect (слот iPhone 6,3″ принимает только 1206×2622 или 1179×2556) — копии ровно 1206×2622 в `docs/coach/appstore/en-upload/` и `ru-upload/`. В том же порядке:
   1. `1-clients.png` — Ученики по дню ближайшего Занятия.
   2. `2-client.png` — карточка Ученика: неделя, статусы «отправлено» и «изменено после отправки», Шаблоны.
