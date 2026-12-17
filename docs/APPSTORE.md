@@ -88,6 +88,13 @@ TrainingLoop — дневник силовых тренировок для iPhon
 
 Вопросы и предложения: t.me/setnewloop
 
+**Что нового в 1.5** (поле «Что нового»; 1.4 была только в TestFlight):
+
+• Тренировки от тренера. Тренер в приложении TrainingLoop Coach присылает ссылку — нажмите на неё, и его шаблоны и занятия появятся у вас: занятия в календаре на нужных днях, готовые к старту.
+• Новая иконка.
+• Язык приложения можно выбрать в Настройках.
+• Исправлена сетка месяца в календаре.
+
 **Что нового в 1.3** (поле «Что нового»):
 
 • Календарь. Планируйте занятия по дням — по шаблону или свободные, с повтором по дням недели. Видно, что проведено, пропущено или перенесено. Неделя с отметками — вверху вкладки «Тренировки».
@@ -166,6 +173,13 @@ EXERCISES AND SETTINGS
 Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up. Your data stays on your iPhone and in your iCloud.
 
 Questions and suggestions: t.me/setnewloop
+
+**What's New in 1.5** (1.4 was TestFlight only):
+
+• Workouts from your coach. Your coach sends a link from the TrainingLoop Coach app — tap it, and their templates and sessions land in your app: the sessions on the right days in your calendar, ready to start.
+• A new icon.
+• Choose the app's language in Settings.
+• The calendar's month grid is fixed.
 
 **What's New in 1.3:**
 
