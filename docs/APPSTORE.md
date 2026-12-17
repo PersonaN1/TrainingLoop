@@ -88,6 +88,13 @@ TrainingLoop — дневник силовых тренировок для iPhon
 
 Вопросы и предложения: t.me/setnewloop
 
+**Что нового в 1.5** (поле «Что нового»; 1.4 была только в TestFlight):
+
+• Тренировки от тренера. Тренер в приложении TrainingLoop Coach присылает ссылку — нажмите на неё, и его шаблоны и занятия появятся у вас: занятия в календаре на нужных днях, готовые к старту.
+• Новая иконка.
+• Язык приложения можно выбрать в Настройках.
+• Исправлена сетка месяца в календаре.
+
 **Что нового в 1.3** (поле «Что нового»):
 
 • Календарь. Планируйте занятия по дням — по шаблону или свободные, с повтором по дням недели. Видно, что проведено, пропущено или перенесено. Неделя с отметками — вверху вкладки «Тренировки».
@@ -167,6 +174,13 @@ Free, no limits: every feature is available right away — no subscriptions, pai
 
 Questions and suggestions: t.me/setnewloop
 
+**What's New in 1.5** (1.4 was TestFlight only):
+
+• Workouts from your coach. Your coach sends a link from the TrainingLoop Coach app — tap it, and their templates and sessions land in your app: the sessions on the right days in your calendar, ready to start.
+• A new icon.
+• Choose the app's language in Settings.
+• The calendar's month grid is fixed.
+
 **What's New in 1.3:**
 
 • Calendar. Plan sessions by day — from a template or free, repeating on chosen weekdays. See what was done, missed or moved. The week with its dots sits at the top of the Workouts tab.
@@ -218,5 +232,6 @@ English, в поле App Review Information → Notes:
 4. `4-chart.png` — график упражнения и рекорды.
 5. `5-history.png` — история тренировок с числом рекордов.
 6. `6-summary.png` — сводка за месяц: тоннаж по неделям, календарь.
+7. `7-from-coach.png` — «От тренера»: ссылка тренера открыта в TrainingLoop, шаблоны и занятия перед принятием (с 1.5; тот же снимок, что `6-from-coach.png` в `docs/coach/appstore/`, как его снять — в `docs/coach/APPSTORE.md`).
 
 Сняты в симуляторе iPhone 18 Pro Max (iOS 27), время в статус-баре 9:41, язык системы совпадает с языком снимков. Данные — отладочная история за 10 недель: Debug-сборка с аргументом запуска `-SampleHistory YES` на чистой установке (`TrainingLoop/Models/SampleHistory.swift`). Подсказки (D25) на снимках не нужны: аргумент `-hideTips` прячет их все, `-showAllTips` — показывает все сразу. Уменьшенные JPG для сайта и README — в `site/screens/`.
