@@ -1,6 +1,6 @@
 import Foundation
 
-/// Taking a coach's shipment in (SPEC D29, TECH T15; coach-research PLAN, decisions 5, 7, 23, 27). Works on plain
+/// Taking a coach's shipment in (SPEC D29, TECH T15; Coach PLAN, decisions 5, 7, 23, 27). Works on plain
 /// values, so every rule is tested without a store: the app describes its store as a `Store`, shows the `Plan` on
 /// the preview screen and applies its `operations(choices:)`.
 ///

@@ -14,7 +14,7 @@ public enum ShipmentError: Error, Hashable, Sendable {
 }
 
 /// A shipment as a link: `https://personan1.github.io/TrainingLoop/s#` + base64url of [format version] + raw DEFLATE of the
-/// JSON (TECH T14, coach-research docs/SHIPMENT-FORMAT.md). The part after `#` never reaches a server.
+/// JSON (TECH T14, docs/coach/SHIPMENT-FORMAT.md). The part after `#` never reaches a server.
 ///
 /// Formats: 1 — template and session IDs are whole UUIDs (22 characters); 2 — the coach's ID `ci` is required and the
 /// IDs are short (8 characters), turned back into UUIDs under it (`UUID.underCoach`). A link with the coach's ID is
@@ -23,7 +23,7 @@ public enum ShipmentCodec {
     /// The newest format this version reads.
     public static let version: UInt8 = 2
     public static let linkPrefix = "https://personan1.github.io/TrainingLoop/s#"
-    /// Characters a link may take (coach-research PLAN): a longer one can't be sent; the coach splits the shipment.
+    /// Characters a link may take (Coach PLAN): a longer one can't be sent; the coach splits the shipment.
     public static let linkBudget = 1000
     /// Up to here the link is green: a week of three templates of five exercises with the coach's note fits.
     public static let greenUpTo = 700
@@ -31,6 +31,8 @@ public enum ShipmentCodec {
     public static let yellowUpTo = 850
     /// Unpacked JSON larger than this is refused; a full week of templates is under 10 KB.
     static let maxJSONBytes = 256 * 1024
+    /// The years a session's day may fall in; the receiver rejects a link with any other.
+    public static let years = 2000...2100
 
     static let nameLimit = 60
     static let textLimit = 1000
@@ -229,7 +231,7 @@ private extension CalendarDay {
     var isValid: Bool {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!
-        return (2000...2100).contains(year) && CalendarDay(date(in: calendar), calendar: calendar) == self
+        return ShipmentCodec.years.contains(year) && CalendarDay(date(in: calendar), calendar: calendar) == self
     }
 }
 

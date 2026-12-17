@@ -4,7 +4,8 @@ import TrainingLoopCore
 
 /// Template editor sheet (SPEC D3–D5, DESIGN V6): works on a copy, writes only on Done.
 /// The same sheet edits a workout in History or adds one by hand (D16): then it has the start, length
-/// and note, and no rest, and an empty weight means no weight.
+/// and note, and no rest, and an empty weight means no weight. Coach shares this file and edits templates only:
+/// a record comes in as an `EditedRecord`, made from a `Workout` in RecordEditing.swift.
 struct TemplateEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -13,9 +14,11 @@ struct TemplateEditorView: View {
 
     /// nil creates a new template.
     let template: Template?
-    /// The record being edited, or nil.
-    let record: Workout?
-    let isRecord: Bool
+    /// The record being edited or added; nil for a template.
+    private let record: EditedRecord?
+    private var isRecord: Bool { record != nil }
+    /// Called with a new template once it is in the store; Coach links it to a client.
+    private let onCreate: (Template) -> Void
     private let originalName: String
     private let original: TemplateDefinition
     private let originalStart: Date
@@ -42,47 +45,39 @@ struct TemplateEditorView: View {
     @State private var confirmingDiscard = false
     @State private var weightHistory = Set<UUID>()
 
-    init(template: Template?) {
-        self.init(template: template, record: nil, isRecord: false)
+    init(template: Template?, onCreate: @escaping (Template) -> Void = { _ in }) {
+        self.init(template: template, record: nil, onCreate: onCreate)
     }
 
-    /// nil adds a finished workout to History.
-    init(record: Workout?) {
-        self.init(template: nil, record: record, isRecord: true)
+    init(record: EditedRecord) {
+        self.init(template: nil, record: record, onCreate: { _ in })
     }
 
-    private init(template: Template?, record: Workout?, isRecord: Bool) {
+    private init(template: Template?, record: EditedRecord?, onCreate: @escaping (Template) -> Void) {
         self.template = template
         self.record = record
-        self.isRecord = isRecord
+        self.onCreate = onCreate
         let definition = record?.definition ?? template?.definition ?? TemplateDefinition()
         originalName = record?.name ?? template?.name ?? ""
         original = definition
-        // A workout added by hand: an hour that ended at the last full minute.
-        let minute = Date(timeIntervalSinceReferenceDate: (Date.now.timeIntervalSinceReferenceDate / 60).rounded(.down) * 60)
-        originalStart = record?.startedAt ?? minute.addingTimeInterval(-3600)
-        originalDuration = record?.durationSeconds ?? 3600
+        originalStart = record?.startedAt ?? .now
+        originalDuration = record?.durationSeconds ?? 0
         originalNote = record?.note ?? ""
         _name = State(initialValue: originalName)
         _draft = State(initialValue: definition)
         _startedAt = State(initialValue: originalStart)
         _durationSeconds = State(initialValue: originalDuration)
         _note = State(initialValue: originalNote)
-        var notes: [UUID: String] = [:]
-        if let record {
-            // `definition` lists the exercises in the entries' order.
-            for (exercise, entry) in zip(definition.exercises, record.orderedEntries) where !entry.note.isEmpty {
-                notes[exercise.id] = entry.note
-            }
-        }
+        let notes = record?.exerciseNotes ?? [:]
         originalExerciseNotes = notes
         _exerciseNotes = State(initialValue: notes)
     }
 
     private var hasChanges: Bool {
-        name != originalName || draft != original || startedAt != originalStart
-            || durationSeconds != originalDuration || note != originalNote
-            || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes
+        // A template has no start or duration: `originalStart` is `.now` again on every rebuild of the view.
+        name != originalName || draft != original
+            || isRecord && (startedAt != originalStart || durationSeconds != originalDuration || note != originalNote
+                || exerciseNotes.filter { !$0.value.isEmpty } != originalExerciseNotes)
     }
 
     private var namePrompt: Text {
@@ -456,7 +451,7 @@ struct TemplateEditorView: View {
     }
 
     private func save() {
-        if isRecord { return saveRecord() }
+        if let record { return saveRecord(record) }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName: String
         if trimmed.isEmpty {
@@ -472,20 +467,46 @@ struct TemplateEditorView: View {
             var last = FetchDescriptor<Template>(sortBy: [SortDescriptor(\.sortIndex, order: .reverse)])
             last.fetchLimit = 1
             let sortIndex = ((try? context.fetch(last))?.first?.sortIndex ?? -1) + 1
-            context.insert(Template(name: finalName, definition: draft, sortIndex: sortIndex))
+            let created = Template(name: finalName, definition: draft, sortIndex: sortIndex)
+            context.insert(created)
+            onCreate(created)
         }
         context.saveOrReport()
         dismiss()
     }
 
     /// Writes the record, or adds it to History (D16); records and "last done" follow.
-    private func saveRecord() {
+    private func saveRecord(_ record: EditedRecord) {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = trimmed.isEmpty ? (originalName.isEmpty ? String(localized: "Free Workout") : originalName) : trimmed
-        context.saveRecord(record, name: finalName, note: note, startedAt: startedAt, durationSeconds: durationSeconds,
-                           contents: draft, original: original,
-                           exerciseNotes: draft.exercises.map { exerciseNotes[$0.id] ?? "" })
+        record.save(context, EditedRecord.Edit(name: finalName, note: note, startedAt: startedAt,
+                                               durationSeconds: durationSeconds, contents: draft, original: original,
+                                               exerciseNotes: draft.exercises.map { exerciseNotes[$0.id] ?? "" }))
         dismiss()
+    }
+}
+
+/// A History record in the editor (D16): what it starts from, and how the edit is written back.
+/// TrainingLoop makes one from a `Workout` (RecordEditing.swift); Coach keeps no records.
+struct EditedRecord {
+    var name: String
+    var definition: TemplateDefinition
+    var startedAt: Date
+    var durationSeconds: Int
+    var note: String
+    /// Exercise comments by the definition's exercise IDs (D7).
+    var exerciseNotes: [UUID: String]
+    let save: @MainActor (ModelContext, Edit) -> Void
+
+    struct Edit {
+        let name: String
+        let note: String
+        let startedAt: Date
+        let durationSeconds: Int
+        let contents: TemplateDefinition
+        let original: TemplateDefinition
+        /// In the order of `contents`' exercises.
+        let exerciseNotes: [String]
     }
 }
 

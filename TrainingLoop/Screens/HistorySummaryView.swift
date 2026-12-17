@@ -260,8 +260,3 @@ private struct MonthCalendar: View {
         return result
     }
 }
-
-extension String {
-    /// "октябрь 2026" → "Октябрь 2026".
-    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
-}

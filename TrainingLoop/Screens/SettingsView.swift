@@ -7,10 +7,6 @@ import TrainingLoopCore
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(WorkoutController.self) private var workouts
-    @Query(filter: #Predicate<Exercise> { $0.isHidden && $0.builtinKey != nil })
-    private var hidden: [Exercise]
-    @Query(filter: #Predicate<Exercise> { $0.isArchived && $0.builtinKey == nil })
-    private var archived: [Exercise]
 
     var body: some View {
         @Bindable var settings = settings
@@ -71,18 +67,7 @@ struct SettingsView: View {
                     Text("The week at the top of the Workouts tab. The Calendar tab stays either way.")
                 }
 
-                Section("Exercises") {
-                    NavigationLink {
-                        HiddenExercisesView()
-                    } label: {
-                        LabeledContent("Hidden Exercises", value: hidden.count.formatted())
-                    }
-                    NavigationLink {
-                        ArchivedExercisesView()
-                    } label: {
-                        LabeledContent("Archive", value: archived.count.formatted())
-                    }
-                }
+                ExerciseSettingsSection()
 
                 Section("About") {
                     Link("Privacy Policy", destination: SupportLinks.privacy)
@@ -102,73 +87,10 @@ struct SettingsView: View {
     }
 }
 
-/// Built-in exercises hidden from the catalog (SPEC D8); unhiding returns them.
-private struct HiddenExercisesView: View {
-    @Environment(\.modelContext) private var context
-    @Query(filter: #Predicate<Exercise> { $0.isHidden && $0.builtinKey != nil })
-    private var exercises: [Exercise]
-
-    var body: some View {
-        ExerciseRestoreList(exercises: exercises, emptyText: "No hidden exercises", actionTitle: "Show") { exercise in
-            exercise.isHidden = false
-            context.saveOrReport()
-        }
-        .navigationTitle("Hidden Exercises")
-    }
-}
-
-/// Custom exercises deleted after they reached the history (SPEC D8); restoring returns them to the catalog.
-private struct ArchivedExercisesView: View {
-    @Environment(\.modelContext) private var context
-    @Query(filter: #Predicate<Exercise> { $0.isArchived && $0.builtinKey == nil })
-    private var exercises: [Exercise]
-
-    var body: some View {
-        ExerciseRestoreList(exercises: exercises, emptyText: "The archive is empty", actionTitle: "Restore") { exercise in
-            exercise.isArchived = false
-            context.saveOrReport()
-        }
-        .navigationTitle("Archive")
-    }
-}
-
-private struct ExerciseRestoreList: View {
-    let exercises: [Exercise]
-    let emptyText: LocalizedStringKey
-    let actionTitle: LocalizedStringKey
-    let restore: (Exercise) -> Void
-
-    var body: some View {
-        let sorted = exercises.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-        List(sorted) { exercise in
-            HStack {
-                Text(exercise.name)
-                Spacer()
-                Button(actionTitle) { restore(exercise) }
-                    .buttonStyle(.borderless)
-            }
-        }
-        .overlay {
-            if exercises.isEmpty {
-                ContentUnavailableView(emptyText, systemImage: "tray")
-            }
-        }
-    }
-}
-
 /// Pages in the project's GitHub Pages site (TECH T9).
 enum SupportLinks {
     static let privacy = URL(string: "https://personan1.github.io/TrainingLoop/privacy/")!
     static let support = URL(string: "https://personan1.github.io/TrainingLoop/support/")!
-}
-
-extension WeightUnit {
-    var title: String {
-        switch self {
-        case .kg: String(localized: "Kilograms")
-        case .lb: String(localized: "Pounds")
-        }
-    }
 }
 
 extension SoundSet {
@@ -178,24 +100,6 @@ extension SoundSet {
         case .marimba: String(localized: "Marimba")
         case .note: String(localized: "sound.note", defaultValue: "Note")
         }
-    }
-}
-
-extension AppSettings.Theme {
-    var title: String {
-        switch self {
-        case .system: String(localized: "System")
-        case .light: String(localized: "Light")
-        case .dark: String(localized: "Dark")
-        }
-    }
-}
-
-extension Bundle {
-    var versionString: String {
-        let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        return "\(version) (\(build))"
     }
 }
 

@@ -28,7 +28,7 @@ enum IncomingShipment: Identifiable {
     }
 }
 
-/// What the coach sent and what taking it in will do, with one button (coach-research PLAN, decision 6).
+/// What the coach sent and what taking it in will do, with one button (Coach PLAN, decision 6).
 struct ShipmentPreviewView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss

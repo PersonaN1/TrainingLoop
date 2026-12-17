@@ -63,6 +63,8 @@ html.js [data-lang]:not(.shown) { display: none; }
   border-radius: 10px; padding: 8px 14px; font-size: 14px; font-weight: 600;
 }
 .telegram .button, .sibling .button { margin-top: 4px; }
+.coach h2 { display: flex; align-items: center; gap: 12px; }
+.coach h2 img { border-radius: 9px; flex: none; }
 .store { margin-top: 16px; }
 .store + .store { margin-top: 8px; }
 .install { margin-top: 12px; }

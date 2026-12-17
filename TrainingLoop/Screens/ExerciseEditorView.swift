@@ -41,11 +41,13 @@ struct ExerciseDraft: Identifiable {
 }
 
 /// New or edited custom exercise (DESIGN V10). A built-in exercise gets its muscles, sides and note:
-/// `BuiltinExerciseEditorView`.
+/// `BuiltinExerciseEditorView`. Coach shares this file: it has no running workout and no tips (`COACH`).
 struct ExerciseEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    #if !COACH
     @Environment(WorkoutController.self) private var workouts
+    #endif
     @Query private var allExercises: [Exercise]
     @State private var draft: ExerciseDraft
     /// The type can't change once the exercise is in history (SPEC D8), nor while the running workout
@@ -84,7 +86,9 @@ struct ExerciseEditorView: View {
                         Picker("Exercise Type", selection: $draft.measure) {
                             ForEach(Measure.allCases, id: \.self) { Text($0.title).tag($0) }
                         }
+                        #if !COACH
                         .popoverTip(ExerciseTypesTip(), arrowEdge: .top)
+                        #endif
                     }
                     Toggle("With Weight", isOn: $draft.weighted)
                 } header: {
@@ -136,9 +140,12 @@ struct ExerciseEditorView: View {
                 guard let exercise = draft.exercise else { return }
                 if context.hasHistory(exercise) {
                     measureLock = .history
-                } else if workouts.uses(exercise.id) {
+                }
+                #if !COACH
+                if measureLock == nil, workouts.uses(exercise.id) {
                     measureLock = .workout
                 }
+                #endif
             }
         }
     }
@@ -163,7 +170,9 @@ struct ExerciseEditorView: View {
         exercise.note = draft.note.trimmingCharacters(in: .whitespacesAndNewlines)
         if draft.exercise == nil { context.insert(exercise) }
         context.saveOrReport()
+        #if !COACH
         workouts.refit(context: context)
+        #endif
         onSave(exercise)
         dismiss()
     }
@@ -262,7 +271,9 @@ struct FlowLayout: Layout {
 struct BuiltinExerciseEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    #if !COACH
     @Environment(WorkoutController.self) private var workouts
+    #endif
     let exercise: Exercise
     @State private var muscles: Set<Muscle>
     @State private var bySide: Bool
@@ -309,7 +320,9 @@ struct BuiltinExerciseEditorView: View {
                         exercise.bySide = bySide
                         exercise.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
                         context.saveOrReport()
+                        #if !COACH
                         workouts.refit(context: context)
+                        #endif
                         dismiss()
                     }
                 }

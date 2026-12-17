@@ -1,7 +1,8 @@
 import SwiftUI
 import TrainingLoopCore
 
-/// Text for the history list, a workout record and the summary (DESIGN V9).
+/// Text for the history list, a workout record and the summary (DESIGN V9). Coach shares this file
+/// (the template editor): a workout's line is in HistoryView.swift.
 enum HistoryFormat {
     /// "52 min", "1 hr, 5 min"; a zero hour is left out.
     static func duration(_ seconds: Int) -> String {
@@ -28,13 +29,6 @@ enum HistoryFormat {
         case .kg: String(localized: "\(value) kg")
         case .lb: String(localized: "\(value) lb")
         }
-    }
-
-    /// "18:05 · 52 min · 4,220 kg".
-    static func meta(_ workout: Workout, unit: WeightUnit) -> String {
-        [workout.startedAt.formatted(date: .omitted, time: .shortened),
-         duration(workout.durationSeconds),
-         volume(workout.totalVolumeKg, unit: unit)].joined(separator: " · ")
     }
 
     /// "Today", "Yesterday", "Wednesday, 14 October"; the year only when it isn't this one.
@@ -70,4 +64,9 @@ struct StatTile: View {
         .padding(14)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18))
     }
+}
+
+extension String {
+    /// "октябрь 2026" → "Октябрь 2026".
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

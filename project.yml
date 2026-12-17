@@ -20,8 +20,11 @@ settings:
 # the same version (App Store rule for extensions), so both targets take this group.
 settingGroups:
   trainingLoopVersion:
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.5"
+    CURRENT_PROJECT_VERSION: "1"
+  coachVersion:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
 packages:
   TrainingLoopCore:
     path: Packages/TrainingLoopCore
@@ -120,6 +123,93 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop.uitests
         GENERATE_INFOPLIST_FILE: YES
+  # TrainingLoop Coach (PLAN, decisions 30 and 44): its own folder, plus TrainingLoop's source files it shares.
+  Coach:
+    type: application
+    platform: iOS
+    sources:
+      - path: Coach
+        type: syncedFolder
+      - path: TrainingLoop/Models/Exercise.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/Template.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/Persistence.swift
+        group: Coach Shared
+      - path: TrainingLoop/App/AppSettings.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/SettingsLabels.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/TemplateParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/CatalogParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/ExerciseTitles.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/KeyboardDismiss.swift
+        group: Coach Shared
+      - path: TrainingLoop/Components/HistoryParts.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/TemplateEditorView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExercisePickerView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExerciseEditorView.swift
+        group: Coach Shared
+      - path: TrainingLoop/Screens/ExerciseSettings.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/BuiltinSeeding.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/ExerciseCopies.swift
+        group: Coach Shared
+      - path: TrainingLoop/Models/SyncObserver.swift
+        group: Coach Shared
+    dependencies:
+      - package: TrainingLoopCore
+    info:
+      path: Coach/Info.plist
+      properties:
+        CFBundleDisplayName: Coach
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ru]
+        UILaunchScreen: {}
+        UIBackgroundModes: [remote-notification]
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    # iCloud: SwiftData in the private CloudKit database of Coach's own container + the key-value store.
+    entitlements:
+      path: Coach/Coach.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers: [iCloud.io.github.personan1.trainingloop.coach]
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+    settings:
+      groups: [coachVersion]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop.coach
+        # Shared TrainingLoop files leave out what Coach has no use for: the running workout, tips (decision 30).
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: COACH $(inherited)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  CoachTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CoachTests
+        type: syncedFolder
+    dependencies:
+      - target: Coach
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.personan1.trainingloop.coach.tests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   TrainingLoop:
     build:
@@ -132,5 +222,17 @@ schemes:
       targets:
         - TrainingLoopTests
         - TrainingLoopUITests
+    archive:
+      config: Release
+  Coach:
+    build:
+      targets:
+        Coach: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CoachTests
     archive:
       config: Release
