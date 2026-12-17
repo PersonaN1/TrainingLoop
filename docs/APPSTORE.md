@@ -232,5 +232,6 @@ English, в поле App Review Information → Notes:
 4. `4-chart.png` — график упражнения и рекорды.
 5. `5-history.png` — история тренировок с числом рекордов.
 6. `6-summary.png` — сводка за месяц: тоннаж по неделям, календарь.
+7. `7-from-coach.png` — «От тренера»: ссылка тренера открыта в TrainingLoop, шаблоны и занятия перед принятием (с 1.5; тот же снимок, что `6-from-coach.png` в `docs/coach/appstore/`, как его снять — в `docs/coach/APPSTORE.md`).
 
 Сняты в симуляторе iPhone 18 Pro Max (iOS 27), время в статус-баре 9:41, язык системы совпадает с языком снимков. Данные — отладочная история за 10 недель: Debug-сборка с аргументом запуска `-SampleHistory YES` на чистой установке (`TrainingLoop/Models/SampleHistory.swift`). Подсказки (D25) на снимках не нужны: аргумент `-hideTips` прячет их все, `-showAllTips` — показывает все сразу. Уменьшенные JPG для сайта и README — в `site/screens/`.
