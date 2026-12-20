@@ -130,3 +130,21 @@ struct TemplatePlaces {
         templates.filter { self.place(of: $0) == place }
     }
 }
+
+/// What the Session sheet offers (DESIGN V3): the client's templates, then Library templates. Picking a Library
+/// one copies it to the client on save, so no "assign" step comes first. A Library template whose name the client
+/// already has is left out: the client's one may be tuned, and a second copy would only be "… (2)".
+struct TemplateChoices {
+    let client: [Template]
+    let library: [Template]
+
+    init(places: TemplatePlaces, templates: [Template], clientID: UUID) {
+        client = places.templates(templates, in: .client(clientID))
+        let names = Set(client.map(\.name))
+        library = places.templates(templates, in: .library).filter { !names.contains($0.name) }
+    }
+
+    func isLibrary(_ id: UUID?) -> Bool {
+        library.contains { $0.id == id }
+    }
+}

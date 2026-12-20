@@ -283,6 +283,16 @@
         }
       }
     },
+    "A copy will be added to the client’s templates." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копия добавится в Шаблоны Ученика."
+          }
+        }
+      }
+    },
     "A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute." : {
       "localizations" : {
         "ru" : {
@@ -669,6 +679,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Грудь"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
           }
         }
       }
@@ -1411,6 +1431,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Килограммы"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вид"
           }
         }
       }
@@ -2668,6 +2698,16 @@
         }
       }
     },
+    "The client gets their own copy: change weights and reps in it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Ученика будет своя копия: веса и повторы меняйте в ней."
+          }
+        }
+      }
+    },
     "The type can't change while the exercise is in the running workout." : {
       "localizations" : {
         "ru" : {
@@ -2894,6 +2934,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "С отягощением"
+          }
+        }
+      }
+    },
+    "With exercises the session gets its own template among the client’s." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С упражнениями у Занятия появится свой Шаблон среди Шаблонов Ученика."
           }
         }
       }

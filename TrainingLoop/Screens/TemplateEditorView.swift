@@ -45,8 +45,10 @@ struct TemplateEditorView: View {
     @State private var confirmingDiscard = false
     @State private var weightHistory = Set<UUID>()
 
-    init(template: Template?, onCreate: @escaping (Template) -> Void = { _ in }) {
+    /// `name` starts a new template with it (Coach: a session's name becomes its template's).
+    init(template: Template?, name: String = "", onCreate: @escaping (Template) -> Void = { _ in }) {
         self.init(template: template, record: nil, onCreate: onCreate)
+        if template == nil, !name.isEmpty { _name = State(initialValue: name) }
     }
 
     init(record: EditedRecord) {

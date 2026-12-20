@@ -100,8 +100,17 @@ struct ClientView: View {
                         Button("Select") { selecting = true }
                     }
                 }
-                ToolbarItemGroup(placement: .topBarTrailing) {
+                // Separate buttons, not one glass capsule (iOS 26), as elsewhere in the app.
+                if #available(iOS 26, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("New Session", systemImage: "plus") { newSessionDay = selectedDay }
+                }
+                if #available(iOS 26, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Edit", systemImage: "pencil") { editing = true }
                 }
             }
