@@ -663,6 +663,16 @@
         }
       }
     },
+    "Changed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменено"
+          }
+        }
+      }
+    },
     "Check the spelling or try a different search." : {
       "localizations" : {
         "ru" : {
@@ -3038,16 +3048,6 @@
         }
       }
     },
-    "changed after sending" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "изменено после отправки"
-          }
-        }
-      }
-    },
     "custom" : {
       "localizations" : {
         "ru" : {
@@ -3203,16 +3203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ещё не делали"
-          }
-        }
-      }
-    },
-    "sent %@" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "отправлено %@"
           }
         }
       }

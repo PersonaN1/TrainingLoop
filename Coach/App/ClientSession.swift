@@ -124,11 +124,6 @@ enum SessionFormat {
             .formatted(.interval.day().month(.abbreviated))
     }
 
-    /// "sent 12 Dec".
-    static func sent(_ date: Date) -> String {
-        String(localized: "sent \(date.formatted(.dateTime.day().month(.abbreviated)))")
-    }
-
     /// "today", "tomorrow" or "Thu, 18 Dec", for the client row.
     static func relativeDay(_ day: CalendarDay, today: CalendarDay, calendar: Calendar = .current) -> String {
         if day == today { return String(localized: "today") }
