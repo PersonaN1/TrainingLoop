@@ -143,6 +143,10 @@ English, в поле App Review Information → Notes:
 > 5. Open the link in Safari to see the web page; with TrainingLoop installed it opens the From Coach screen there.
 > 6. Back in Coach, the sessions show "Sent" in green. Change a session's time: it shows "Changed" in amber.
 
+## Заголовок страницы продукта
+
+`docs/coach/appstore/header-3840x1646.png` — 3840×1646, PNG без альфы: иконка Coach, «TrainingLoop Coach» и «Workouts for Your Clients» в той же раскладке, что заголовок TrainingLoop (`docs/appstore/header-3840x1646.png`). Вкладка **Заголовок**. Вкладку **Результаты поиска** оставить пустой.
+
 ## Иконка и скриншоты
 
 - Иконка — гусь-тренер в коралловой кепке с планшетом на наклонной коралловой C, фон морской (решение 42), в стиле гуся-бегуна TrainingLoop. Исходник и сборка — `docs/coach/icon/` (`make_icon.py` → `AppIcon.svg`, `build.sh` пишет `AppIcon.png` 1024 без альфы и `site/coach/icon.png` 512). На сайте — `<img>` в шапке и favicon страниц `site/coach/`.
