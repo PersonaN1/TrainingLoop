@@ -283,6 +283,16 @@
         }
       }
     },
+    "A copy will be added to the client’s templates." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копия добавится в Шаблоны Ученика."
+          }
+        }
+      }
+    },
     "A set runs for a set time, and you record the reps done in it — for example, push-ups in a minute." : {
       "localizations" : {
         "ru" : {
@@ -653,6 +663,16 @@
         }
       }
     },
+    "Changed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменено"
+          }
+        }
+      }
+    },
     "Check the spelling or try a different search." : {
       "localizations" : {
         "ru" : {
@@ -669,6 +689,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Грудь"
+          }
+        }
+      }
+    },
+    "Choose" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать"
           }
         }
       }
@@ -1061,6 +1091,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Изменить упражнение"
+          }
+        }
+      }
+    },
+    "Edit Exercises" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить упражнения"
+          }
+        }
+      }
+    },
+    "Edits change the workout in every session it is in." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правка меняет тренировку во всех Занятиях с ней."
           }
         }
       }
@@ -2668,6 +2718,16 @@
         }
       }
     },
+    "The client gets their own copy: change weights and reps in it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У Ученика будет своя копия: веса и повторы меняйте в ней."
+          }
+        }
+      }
+    },
     "The type can't change while the exercise is in the running workout." : {
       "localizations" : {
         "ru" : {
@@ -2988,16 +3048,6 @@
         }
       }
     },
-    "changed after sending" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "изменено после отправки"
-          }
-        }
-      }
-    },
     "custom" : {
       "localizations" : {
         "ru" : {
@@ -3153,16 +3203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ещё не делали"
-          }
-        }
-      }
-    },
-    "sent %@" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "отправлено %@"
           }
         }
       }

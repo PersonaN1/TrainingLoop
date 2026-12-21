@@ -43,7 +43,7 @@
 
 **Промотекст:**
 
-Ученики, их шаблоны и занятия на неделю — в одном месте. Отправьте неделю тренировок одной ссылкой в Telegram. Бесплатно, без подписок и рекламы.
+Ученики, шаблоны тренировок и занятия на неделю — в одном месте. Отправьте неделю тренировок одной ссылкой. Бесплатно, без подписок и рекламы.
 
 **Ключевые слова:**
 
@@ -51,10 +51,10 @@
 
 **Описание:**
 
-TrainingLoop Coach — приложение для персональных тренеров. Ведите учеников, составляйте им шаблоны, ставьте занятия на неделю и отправляйте их одной ссылкой. Ученик нажимает ссылку — и тренировки появляются в его TrainingLoop на нужных днях.
+TrainingLoop Coach — приложение для персональных тренеров. Ведите учеников, составляйте им шаблоны, ставьте занятия на неделю и отправляйте их одной ссылкой. Ученик нажимает на ссылку — и тренировки появляются в его TrainingLoop.
 
 УЧЕНИКИ
-• Имя, Telegram, телефон и заметка; добавляйте вручную или из Контактов.
+• Имя, телефон и заметка; добавляйте вручную или из Контактов.
 • Сортировка по имени или по ближайшему занятию: видно, кто тренируется сегодня и завтра.
 • Позвонить или написать в Telegram — прямо из карточки.
 • Архив для тех, кто на паузе.
@@ -65,19 +65,17 @@ TrainingLoop Coach — приложение для персональных тр
 • Шаблон из Библиотеки копируется ученику — подстройте его под ученика, Библиотека останется прежней.
 
 ЗАНЯТИЯ
-• Полоса недели в карточке ученика: занятия на нужные дни, со временем или без.
+• Календарь тренировок в карточке ученика.
 • Повтор по дням недели на несколько недель.
-• Занятие по шаблону ученика или просто с названием.
+• Тренировка для занятия — из шаблонов ученика, из Библиотеки.
 
 ОТПРАВКА
-• Выберите занятия — шаблоны, которые в них нужны, добавятся сами.
+• Выберите занятия для отправки.
 • Комментарий к отправке, кнопки «Telegram» и «Поделиться…».
-• Полоса подскажет, если ссылка становится слишком длинной: удобнее отправлять по неделе.
-• Шаблон без занятий отправляется со своего экрана.
 • У каждого занятия видно: не отправлено, отправлено или изменено после отправки. «Все неотправленные» выбирают, что нужно отправить.
 
 У УЧЕНИКА
-Ученику нужен бесплатный TrainingLoop 1.4 или новее на iPhone. Ссылка открывает экран «От тренера»: ваше имя, комментарий, шаблоны и занятия. Одно нажатие «Принять» — и тренировки в его календаре. Пришлёте изменённый шаблон — TrainingLoop покажет, что тренер его изменил. Тренировки ученик записывает как обычно: прошлый раз, таймер отдыха, рекорды и графики.
+Ученику нужен бесплатный TrainingLoop 1.5 или новее на iPhone. Ссылка открывает экран «От тренера»: ваше имя, комментарий, шаблоны и занятия. Одно нажатие «Принять» — и тренировки в его календаре. Пришлёте изменённый шаблон — TrainingLoop покажет, что тренер его изменил. Тренировки ученик записывает как обычно: прошлый раз, таймер отдыха, рекорды и графики.
 
 Бесплатно и без ограничений: все функции доступны сразу — без подписок, платных дополнений, рекламы и регистрации, и для вас, и для учеников. Данные хранятся на вашем iPhone и в вашем iCloud, синхронизируются между вашими устройствами.
 
@@ -91,7 +89,7 @@ TrainingLoop Coach — приложение для персональных тр
 
 **Promotional text:**
 
-Your clients, their templates and this week's sessions in one place. Send a week of workouts as one link in Telegram. Free, no subscriptions, no ads.
+Your clients, workout templates and this week's sessions in one place. Send a week of workouts as one link. Free, no subscriptions, no ads.
 
 **Keywords:**
 
@@ -99,10 +97,10 @@ personal,trainer,pt,program,plan,schedule,training,gym,fitness,exercise,coaching
 
 **Description:**
 
-TrainingLoop Coach is an app for personal trainers. Keep your clients, build templates for them, put sessions on the week and send them as one link. Your client taps the link, and the workouts land in their TrainingLoop on the right days.
+TrainingLoop Coach is an app for personal trainers. Keep your clients, build templates for them, put sessions on the week and send them as one link. Your client taps the link, and the workouts appear in their TrainingLoop.
 
 CLIENTS
-• Name, Telegram, phone and a note; add them by hand or from Contacts.
+• Name, phone and a note; add them by hand or from Contacts.
 • Sort by name or by the next session: see who trains today and tomorrow.
 • Call or message in Telegram right from the card.
 • An archive for clients who paused.
@@ -113,19 +111,17 @@ LIBRARY AND TEMPLATES
 • Copy a template from the Library to a client and adjust it for them; the Library stays as it was.
 
 SESSIONS
-• A week strip in each client's card: sessions on the days you want, with or without a time.
+• A workout calendar in each client's card.
 • Repeat on chosen weekdays for several weeks.
-• A session from the client's template or just with a name.
+• A session's workout: one of the client's templates or one from the Library.
 
 SENDING
-• Pick sessions; the templates they need come along by themselves.
+• Pick the sessions to send.
 • A comment for the client, with Telegram and Share… buttons.
-• A bar shows when the link gets too long: sending a week at a time works best.
-• Send a template without sessions from its own screen.
 • Every session shows whether it is not sent, sent, or changed after sending. All Unsent picks what needs sending.
 
 FOR YOUR CLIENT
-Your client needs the free TrainingLoop 1.4 or later on iPhone. The link opens a From Coach screen: your name, your comment, the templates and sessions. One tap on Accept and the workouts are in their calendar. Send a changed template, and TrainingLoop shows that the coach changed it. Your client logs workouts as usual: last time's numbers, the rest timer, records and charts.
+Your client needs the free TrainingLoop 1.5 or later on iPhone. The link opens a From Coach screen: your name, your comment, the templates and sessions. One tap on Accept and the workouts are in their calendar. Send a changed template, and TrainingLoop shows that the coach changed it. Your client logs workouts as usual: last time's numbers, the rest timer, records and charts.
 
 Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up, for you or your clients. Your data stays on your iPhone and in your iCloud, and syncs between your devices.
 
@@ -142,10 +138,14 @@ English, в поле App Review Information → Notes:
 > How to test:
 > 1. On the Clients tab, tap + and add a client (a name is enough; "From Contacts" uses the system contact picker, no permission is needed).
 > 2. Open the client, tap Add Template → From Library and pick a template, or → New Template to create one.
-> 3. In the week strip, pick a day and tap "Session on …". Choose the template; optionally turn on Repeat for weekdays.
+> 3. In the week strip, pick a day and tap "Session on …". Tap Workout and pick one (the client's, from the Library, or New Workout); optionally turn on Repeat for weekdays.
 > 4. Tap Select, then All Unsent, then Send. The Send screen shows the sessions and the templates that come along. Tap Share… and choose Copy to get the link.
 > 5. Open the link in Safari to see the web page; with TrainingLoop installed it opens the From Coach screen there.
-> 6. Back in Coach, the sessions are marked sent (green check). Change a session's time: it turns amber, "changed after sending".
+> 6. Back in Coach, the sessions show "Sent" in green. Change a session's time: it shows "Changed" in amber.
+
+## Заголовок страницы продукта
+
+`docs/coach/appstore/header-3840x1646.png` — 3840×1646, PNG без альфы: иконка Coach, «TrainingLoop Coach» и «Workouts for Your Clients» в той же раскладке, что заголовок TrainingLoop (`docs/appstore/header-3840x1646.png`). Вкладка **Заголовок**. Вкладку **Результаты поиска** оставить пустой.
 
 ## Иконка и скриншоты
 

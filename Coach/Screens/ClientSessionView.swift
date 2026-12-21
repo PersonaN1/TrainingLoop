@@ -3,8 +3,9 @@ import SwiftUI
 import TrainingLoopCore
 
 /// The "Session" sheet (PLAN, decision 31; DESIGN V3), short, as TrainingLoop's "New Session" (V16): ✕, the title,
-/// ✓ in one row. One of the client's templates or "No Template" with a name, the date, an optional time; a new
-/// session repeats on weekdays for 1–12 weeks as separate sessions. Changes apply on ✓.
+/// ✓ in one row. A workout (one of the client's templates, a Library one copied to the client on ✓, or a new one made
+/// right there; decision 47), the date, an optional time; a new session repeats on weekdays for 1–12 weeks as
+/// separate sessions. Changes apply on ✓. Old sessions with a name only keep it.
 struct ClientSessionView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -17,13 +18,14 @@ struct ClientSessionView: View {
     let session: ClientSession?
 
     @State private var templateID: UUID?
-    @State private var name: String
     @State private var date: Date
     @State private var hasTime: Bool
     @State private var time: Date
     @State private var weekdays: Set<Int> = []
     @State private var weeks = 4
     @State private var limitReached = false
+    @State private var templateLimitReached = false
+    @State private var editing: Template?
     @State private var confirmingDelete = false
     @State private var preselected: Bool
     /// Deleting waits until the sheet is gone, so it never renders a deleted model.
@@ -34,7 +36,6 @@ struct ClientSessionView: View {
     init(client: Client, day: CalendarDay) {
         self.client = client
         session = nil
-        _name = State(initialValue: "")
         _date = State(initialValue: day.date(in: .current))
         _hasTime = State(initialValue: false)
         _time = State(initialValue: SessionFormat.date(ofMinute: 18 * 60))
@@ -46,7 +47,6 @@ struct ClientSessionView: View {
         self.client = client
         self.session = session
         _templateID = State(initialValue: session.templateID)
-        _name = State(initialValue: session.name)
         _date = State(initialValue: session.day.date(in: .current))
         _hasTime = State(initialValue: session.minuteOfDay != nil)
         _time = State(initialValue: SessionFormat.date(ofMinute: session.minuteOfDay ?? 18 * 60))
@@ -54,24 +54,33 @@ struct ClientSessionView: View {
     }
 
     var body: some View {
-        let templates = TemplatePlaces(links: links).templates(allTemplates, in: .client(client.id))
+        let choices = TemplateChoices(places: TemplatePlaces(links: links), templates: allTemplates,
+                                      clientID: client.id)
         let days = plannedDays
         NavigationStack {
             Form {
                 Section {
-                    Picker("Template", selection: $templateID) {
-                        Text("No Template").tag(UUID?.none)
-                        ForEach(templates) { template in
-                            Text(template.name).tag(UUID?.some(template.id))
-                        }
-                        if let missing = missingTemplateID(templates) {
-                            Text("\(session?.name ?? "") (unavailable)").tag(UUID?.some(missing))
+                    // Own list, not a `Picker`: in a navigation-link picker section headers render as rows.
+                    NavigationLink {
+                        SessionTemplateList(choices: choices, client: client, selection: $templateID)
+                    } label: {
+                        LabeledContent("Workout", value: selectedName(choices))
+                    }
+                    if let template = choices.client.first(where: { $0.id == templateID }) {
+                        let count = context.sessions(of: client.id).count { $0.templateID == template.id }
+                        Button { editing = template } label: {
+                            LabeledContent {
+                                if count > 0 { Text("in \(count) sessions") }
+                            } label: {
+                                Label("Edit Exercises", systemImage: "pencil")
+                            }
                         }
                     }
-                    .pickerStyle(.navigationLink)
-                    if templateID == nil {
-                        TextField("Name", text: $name)
-                            .onChange(of: name) { name = String(name.prefix(Limits.maxNameLength)) }
+                } footer: {
+                    if choices.isLibrary(templateID) {
+                        Text("A copy will be added to the client’s templates.")
+                    } else if choices.client.contains(where: { $0.id == templateID }) {
+                        Text("Edits change the workout in every session it is in.")
                     }
                 }
                 Section {
@@ -113,12 +122,11 @@ struct ClientSessionView: View {
                     }
                 }
             }
-            // The first template is the likely choice; "No Template" is one tap away. Once: onAppear runs
-            // again on the way back from the template list.
+            // The first template is the likely choice. Once: onAppear runs again on the way back from the list.
             .onAppear {
                 guard !preselected else { return }
                 preselected = true
-                templateID = templates.first?.id
+                templateID = choices.client.first?.id
             }
             .navigationTitle(session == nil ? "New Session" : "Session")
             .navigationBarTitleDisplayMode(.inline)
@@ -127,8 +135,8 @@ struct ClientSessionView: View {
                     Button("Cancel", systemImage: "xmark") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(session == nil ? "Add" : "Done", systemImage: "checkmark") { save(days, templates) }
-                        .disabled(days.isEmpty || (templateID == nil && trimmedName.isEmpty))
+                    Button(session == nil ? "Add" : "Done", systemImage: "checkmark") { save(days, choices) }
+                        .disabled(days.isEmpty || (templateID == nil && !keepsName))
                 }
             }
             .onDisappear {
@@ -137,6 +145,8 @@ struct ClientSessionView: View {
                 context.delete(session)
                 context.saveOrReport()
             }
+            .templateLimitAlert(isPresented: $templateLimitReached)
+            .sheet(item: $editing) { TemplateEditorView(template: $0) }
             .alert("Session limit reached", isPresented: $limitReached) {
                 Button("OK", role: .cancel) {}
             } message: {
@@ -147,8 +157,8 @@ struct ClientSessionView: View {
 
     /// The session's template when it is no longer the client's (deleted, or from another device not synced yet):
     /// kept, so editing the date does not drop it.
-    private func missingTemplateID(_ templates: [Template]) -> UUID? {
-        guard let id = session?.templateID, !templates.contains(where: { $0.id == id }) else { return nil }
+    private func missingTemplateID(_ choices: TemplateChoices) -> UUID? {
+        guard let id = session?.templateID, !choices.client.contains(where: { $0.id == id }) else { return nil }
         return id
     }
 
@@ -159,7 +169,17 @@ struct ClientSessionView: View {
         return first...last
     }
 
-    private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private func selectedName(_ choices: TemplateChoices) -> String {
+        if let template = (choices.client + choices.library).first(where: { $0.id == templateID }) { return template.name }
+        if templateID != nil, templateID == missingTemplateID(choices) {
+            return String(localized: "\(session?.name ?? "") (unavailable)")
+        }
+        if keepsName, let session { return session.name }
+        return String(localized: "Choose")
+    }
+
+    /// An old session with a name only (before decision 47) and no workout picked since: saved as it was.
+    private var keepsName: Bool { templateID == nil && session != nil && session?.templateID == nil }
 
     private var plannedDays: [CalendarDay] {
         let start = CalendarDay(date, calendar: calendar)
@@ -168,10 +188,24 @@ struct ClientSessionView: View {
         return days.filter { ShipmentCodec.years.contains($0.year) }
     }
 
-    private func save(_ days: [CalendarDay], _ templates: [Template]) {
-        let template = templates.first { $0.id == templateID }
-        let kept = missingTemplateID(templates).flatMap { $0 == templateID ? $0 : nil }
-        let title = template?.name ?? (kept != nil ? session?.name ?? trimmedName : trimmedName)
+    private func save(_ days: [CalendarDay], _ choices: TemplateChoices) {
+        if session == nil,
+           !ClientSchedule.hasRoom(for: days.count, existing: context.sessions(of: client.id).count) {
+            limitReached = true
+            return
+        }
+        var template = choices.client.first { $0.id == templateID }
+        if template == nil, let original = choices.library.first(where: { $0.id == templateID }) {
+            // Copied only now, so a cancelled sheet leaves nothing behind.
+            guard let copy = context.copy(original, to: .client(client.id)) else {
+                templateLimitReached = true
+                return
+            }
+            template = copy
+            templateID = copy.id
+        }
+        let kept = missingTemplateID(choices).flatMap { $0 == templateID ? $0 : nil }
+        let title = template?.name ?? session?.name ?? ""
         let minute = hasTime ? SessionFormat.minute(of: time, calendar: calendar) : nil
         if let session {
             session.day = days.first ?? session.day
@@ -180,10 +214,6 @@ struct ClientSessionView: View {
             session.name = title
             session.updatedAt = .now
         } else {
-            guard ClientSchedule.hasRoom(for: days.count, existing: context.sessions(of: client.id).count) else {
-                limitReached = true
-                return
-            }
             for day in days {
                 context.insert(ClientSession(clientID: client.id, day: day, minuteOfDay: minute, name: title,
                                              templateID: template?.id))
@@ -193,6 +223,69 @@ struct ClientSessionView: View {
         dismiss()
     }
 
+}
+
+/// The Session sheet's workout list (DESIGN V3): "New Workout", the client's templates, then the Library.
+/// A tap picks and goes back; a new workout becomes the client's template and is picked.
+private struct SessionTemplateList: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
+    let choices: TemplateChoices
+    let client: Client
+    @Binding var selection: UUID?
+    @State private var creating = false
+    @State private var created = false
+    @State private var limitReached = false
+
+    var body: some View {
+        List {
+            Section {
+                Button("New Workout", systemImage: "plus") {
+                    if context.hasRoom(in: .client(client.id)) { creating = true } else { limitReached = true }
+                }
+            }
+            if !choices.client.isEmpty {
+                Section(client.name) {
+                    ForEach(choices.client) { row($0.name, id: $0.id) }
+                }
+            }
+            if !choices.library.isEmpty {
+                Section {
+                    ForEach(choices.library) { row($0.name, id: $0.id) }
+                } header: {
+                    Text("Library")
+                } footer: {
+                    Text("The client gets their own copy: change weights and reps in it.")
+                }
+            }
+        }
+        .navigationTitle("Workout")
+        .navigationBarTitleDisplayMode(.inline)
+        .templateLimitAlert(isPresented: $limitReached)
+        .sheet(isPresented: $creating, onDismiss: { if created { dismiss() } }) {
+            TemplateEditorView(template: nil) { template in
+                context.put(template, in: .client(client.id))
+                selection = template.id
+                created = true
+            }
+        }
+    }
+
+    private func row(_ name: String, id: UUID?) -> some View {
+        Button {
+            selection = id
+            dismiss()
+        } label: {
+            HStack {
+                Text(name).foregroundStyle(Color.primary)
+                Spacer()
+                if selection == id {
+                    Image(systemName: "checkmark").foregroundStyle(Color.accentColor).fontWeight(.semibold)
+                }
+            }
+        }
+        .accessibilityAddTraits(selection == id ? .isSelected : [])
+    }
 }
 
 /// Mo … Su as toggles, from the locale's first weekday (as TrainingLoop's "New Session").

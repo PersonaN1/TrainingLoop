@@ -197,9 +197,9 @@ extension Color {
     }
 }
 
-/// A session in the card (DESIGN V3), as TrainingLoop's session row: the status icon, the name,
-/// "Thu, 18 Dec, 10:00 · sent 12 Dec". A sea ring while not sent, green ✓ once sent, amber ! when changed since.
-/// Past sessions are muted.
+/// A session in the card (DESIGN V3): the name, "Thu, 18 Dec, 10:00" under it, the status in words on the right
+/// ("Not Sent" in sea, "Sent" in green with the date under it, "Changed" in amber), so in selection mode the only
+/// circle is the checkbox (2026-12-21). Past sessions are muted.
 struct ClientSessionRow: View {
     let session: ClientSession
     let title: String
@@ -215,15 +215,6 @@ struct ClientSessionRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Group {
-                switch status {
-                case .notSent: Image(systemName: "circle").foregroundStyle(Color.accentColor)
-                case .sent: Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.sessionSent)
-                case .changed: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Color.sessionChanged)
-                }
-            }
-            .font(.title3)
-            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.body.weight(.medium))
@@ -233,7 +224,19 @@ struct ClientSessionRow: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: 8)
+            VStack(alignment: .trailing, spacing: 2) {
+                switch status {
+                case .notSent: Text("Not Sent").foregroundStyle(Color.accentColor)
+                case .sent(let date):
+                    Text("Sent").foregroundStyle(Color.sessionSent)
+                    Text(date.formatted(.dateTime.day().month(.abbreviated))).foregroundStyle(.secondary)
+                case .changed: Text("Changed").foregroundStyle(Color.sessionChanged)
+                }
+            }
+            .font(.footnote)
+            .lineLimit(1)
+            .fixedSize()
         }
         .opacity(isPast ? 0.55 : 1)
         .accessibilityElement(children: .combine)
@@ -242,11 +245,6 @@ struct ClientSessionRow: View {
     private var subtitle: String {
         var parts = [Self.when(session)]
         if session.templateID == nil { parts.append(String(localized: "no template")) }
-        switch status {
-        case .notSent: break
-        case .sent(let date): parts.append(SessionFormat.sent(date))
-        case .changed: parts.append(String(localized: "changed after sending"))
-        }
         return parts.joined(separator: " · ")
     }
 }

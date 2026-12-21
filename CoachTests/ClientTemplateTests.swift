@@ -84,4 +84,18 @@ struct ClientTemplateTests {
         #expect(try context.fetch(FetchDescriptor<ClientTemplate>()).map(\.clientID) == [boris.id])
         #expect(context.templates(in: .library).map(\.name) == ["Beginner"])
     }
+
+    @Test func sessionChoicesOfferTheLibraryWithoutNamesTheClientHas() throws {
+        let beginner = libraryTemplate("Beginner", index: 0)
+        let strength = libraryTemplate("Strength", index: 1)
+        let anna = client("Anna")
+        let copy = try #require(context.copy(beginner, to: .client(anna.id)))
+        let choices = TemplateChoices(places: TemplatePlaces(links: try context.fetch(FetchDescriptor<ClientTemplate>())),
+                                      templates: try context.fetch(FetchDescriptor<Template>()), clientID: anna.id)
+        #expect(choices.client.map(\.id) == [copy.id])
+        #expect(choices.library.map(\.id) == [strength.id])
+        #expect(choices.isLibrary(strength.id))
+        #expect(!choices.isLibrary(copy.id))
+        #expect(!choices.isLibrary(nil))
+    }
 }
