@@ -67,7 +67,7 @@ TrainingLoop Coach — приложение для персональных тр
 ЗАНЯТИЯ
 • Полоса недели в карточке ученика: занятия на нужные дни, со временем или без.
 • Повтор по дням недели на несколько недель.
-• Занятие по шаблону ученика или просто с названием.
+• Тренировка для занятия — из шаблонов ученика, из Библиотеки или новая прямо в листе занятия.
 
 ОТПРАВКА
 • Выберите занятия — шаблоны, которые в них нужны, добавятся сами.
@@ -115,7 +115,7 @@ LIBRARY AND TEMPLATES
 SESSIONS
 • A week strip in each client's card: sessions on the days you want, with or without a time.
 • Repeat on chosen weekdays for several weeks.
-• A session from the client's template or just with a name.
+• A session's workout: one of the client's templates, one from the Library, or a new one made right there.
 
 SENDING
 • Pick sessions; the templates they need come along by themselves.
@@ -142,10 +142,10 @@ English, в поле App Review Information → Notes:
 > How to test:
 > 1. On the Clients tab, tap + and add a client (a name is enough; "From Contacts" uses the system contact picker, no permission is needed).
 > 2. Open the client, tap Add Template → From Library and pick a template, or → New Template to create one.
-> 3. In the week strip, pick a day and tap "Session on …". Choose the template; optionally turn on Repeat for weekdays.
+> 3. In the week strip, pick a day and tap "Session on …". Tap Workout and pick one (the client's, from the Library, or New Workout); optionally turn on Repeat for weekdays.
 > 4. Tap Select, then All Unsent, then Send. The Send screen shows the sessions and the templates that come along. Tap Share… and choose Copy to get the link.
 > 5. Open the link in Safari to see the web page; with TrainingLoop installed it opens the From Coach screen there.
-> 6. Back in Coach, the sessions are marked sent (green check). Change a session's time: it turns amber, "changed after sending".
+> 6. Back in Coach, the sessions show "Sent" in green. Change a session's time: it shows "Changed" in amber.
 
 ## Иконка и скриншоты
 
