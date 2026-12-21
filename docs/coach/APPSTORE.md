@@ -77,7 +77,7 @@ TrainingLoop Coach — приложение для персональных тр
 • У каждого занятия видно: не отправлено, отправлено или изменено после отправки. «Все неотправленные» выбирают, что нужно отправить.
 
 У УЧЕНИКА
-Ученику нужен бесплатный TrainingLoop 1.4 или новее на iPhone. Ссылка открывает экран «От тренера»: ваше имя, комментарий, шаблоны и занятия. Одно нажатие «Принять» — и тренировки в его календаре. Пришлёте изменённый шаблон — TrainingLoop покажет, что тренер его изменил. Тренировки ученик записывает как обычно: прошлый раз, таймер отдыха, рекорды и графики.
+Ученику нужен бесплатный TrainingLoop 1.5 или новее на iPhone. Ссылка открывает экран «От тренера»: ваше имя, комментарий, шаблоны и занятия. Одно нажатие «Принять» — и тренировки в его календаре. Пришлёте изменённый шаблон — TrainingLoop покажет, что тренер его изменил. Тренировки ученик записывает как обычно: прошлый раз, таймер отдыха, рекорды и графики.
 
 Бесплатно и без ограничений: все функции доступны сразу — без подписок, платных дополнений, рекламы и регистрации, и для вас, и для учеников. Данные хранятся на вашем iPhone и в вашем iCloud, синхронизируются между вашими устройствами.
 
@@ -125,7 +125,7 @@ SENDING
 • Every session shows whether it is not sent, sent, or changed after sending. All Unsent picks what needs sending.
 
 FOR YOUR CLIENT
-Your client needs the free TrainingLoop 1.4 or later on iPhone. The link opens a From Coach screen: your name, your comment, the templates and sessions. One tap on Accept and the workouts are in their calendar. Send a changed template, and TrainingLoop shows that the coach changed it. Your client logs workouts as usual: last time's numbers, the rest timer, records and charts.
+Your client needs the free TrainingLoop 1.5 or later on iPhone. The link opens a From Coach screen: your name, your comment, the templates and sessions. One tap on Accept and the workouts are in their calendar. Send a changed template, and TrainingLoop shows that the coach changed it. Your client logs workouts as usual: last time's numbers, the rest timer, records and charts.
 
 Free, no limits: every feature is available right away — no subscriptions, paid extras, ads or sign-up, for you or your clients. Your data stays on your iPhone and in your iCloud, and syncs between your devices.
 
