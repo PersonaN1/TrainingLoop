@@ -1085,6 +1085,26 @@
         }
       }
     },
+    "Edit Exercises" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить упражнения"
+          }
+        }
+      }
+    },
+    "Edits change the workout in every session it is in." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правка меняет тренировку во всех Занятиях с ней."
+          }
+        }
+      }
+    },
     "Equipment" : {
       "localizations" : {
         "ru" : {
@@ -1431,16 +1451,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Килограммы"
-          }
-        }
-      }
-    },
-    "Kind" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вид"
           }
         }
       }
@@ -2934,16 +2944,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "С отягощением"
-          }
-        }
-      }
-    },
-    "With exercises the session gets its own template among the client’s." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "С упражнениями у Занятия появится свой Шаблон среди Шаблонов Ученика."
           }
         }
       }
